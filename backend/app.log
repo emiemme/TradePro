@@ -1,0 +1,883 @@
+2026-01-06 23:19:35,803 - app.core.logging - INFO - Getting indicators for symbol: AAPL
+2026-01-06 23:19:36,609 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-06 23:19:36,845 - app.core.logging - INFO - Successfully downloaded 1510 data points for AAPL
+2026-01-06 23:19:39,950 - app.core.logging - ERROR - Error computing indicators: 'BBU_20_2.0'
+2026-01-06 23:19:45,474 - app.core.logging - INFO - Getting indicators for symbol: AAPL
+2026-01-06 23:19:45,769 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-06 23:19:45,792 - app.core.logging - INFO - Successfully downloaded 1510 data points for AAPL
+2026-01-06 23:19:45,802 - app.core.logging - ERROR - Error computing indicators: 'BBU_20_2.0'
+2026-01-06 23:23:42,570 - app.core.logging - INFO - Getting indicators for symbol: AAPL
+2026-01-06 23:23:43,367 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-06 23:23:43,612 - app.core.logging - INFO - Successfully downloaded 1510 data points for AAPL
+2026-01-06 23:23:43,756 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1510 rows
+2026-01-06 23:25:17,008 - app.core.logging - INFO - Getting indicators for symbol: AAPL
+2026-01-06 23:25:17,287 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-06 23:25:17,310 - app.core.logging - INFO - Successfully downloaded 1510 data points for AAPL
+2026-01-06 23:25:17,329 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1510 rows
+2026-01-07 00:07:18,227 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:07:18,912 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:07:19,279 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:07:19,314 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:07:19,549 - app.core.logging - ERROR - Error analyzing GOOGL: 1 validation error for ScoringResult
+factors
+  Field required [type=missing, input_value={'total_score': 67.8, 'gr...: 60, 'technical': 40}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/missing
+2026-01-07 00:09:37,887 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:09:38,794 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:09:39,008 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:09:39,258 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:09:39,463 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:09:39,958 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:09:40,075 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:09:40,193 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:09:40,208 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:09:40,216 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:11:03,770 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AMZN
+2026-01-07 00:11:04,215 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:11:04,480 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:11:04,495 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:11:04,761 - app.core.logging - INFO - Analysis completed successfully for AMZN
+2026-01-07 00:11:04,805 - app.core.logging - INFO - Getting chart data for symbol: AMZN
+2026-01-07 00:11:04,870 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:11:04,930 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:11:04,947 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:11:04,955 - app.core.logging - INFO - Chart data prepared for AMZN with 1511 data points
+2026-01-07 00:11:44,600 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AMZN
+2026-01-07 00:11:44,865 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:11:45,056 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:11:45,071 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:11:45,276 - app.core.logging - INFO - Analysis completed successfully for AMZN
+2026-01-07 00:11:45,292 - app.core.logging - INFO - Getting chart data for symbol: AMZN
+2026-01-07 00:11:45,360 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:11:45,425 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:11:45,441 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:11:45,448 - app.core.logging - INFO - Chart data prepared for AMZN with 1511 data points
+2026-01-07 00:15:40,461 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:15:40,992 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:15:41,178 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:15:41,194 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:15:41,395 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:15:41,409 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:15:41,477 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:15:41,541 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:15:41,557 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:15:41,566 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:16:11,468 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 00:16:11,982 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 00:16:12,208 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 00:16:12,223 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:12,230 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 00:16:16,352 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:16:16,999 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:16:17,332 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:16:17,351 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:17,569 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:16:17,648 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:16:17,912 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:16:18,120 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:16:18,136 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:18,143 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 00:16:25,774 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AMZN
+2026-01-07 00:16:26,045 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:16:26,241 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:16:26,256 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:26,657 - app.core.logging - INFO - Analysis completed successfully for AMZN
+2026-01-07 00:16:26,670 - app.core.logging - INFO - Getting chart data for symbol: AMZN
+2026-01-07 00:16:26,778 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-01-07 00:16:26,862 - app.core.logging - INFO - Successfully downloaded 1511 data points for AMZN
+2026-01-07 00:16:26,875 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:26,883 - app.core.logging - INFO - Chart data prepared for AMZN with 1511 data points
+2026-01-07 00:16:31,736 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NFLX
+2026-01-07 00:16:32,247 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 00:16:32,523 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 00:16:32,538 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:32,758 - app.core.logging - INFO - Analysis completed successfully for NFLX
+2026-01-07 00:16:32,772 - app.core.logging - INFO - Getting chart data for symbol: NFLX
+2026-01-07 00:16:32,853 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 00:16:32,937 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 00:16:32,952 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:16:32,959 - app.core.logging - INFO - Chart data prepared for NFLX with 1511 data points
+2026-01-07 00:20:04,377 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:20:05,192 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:20:05,424 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:20:05,581 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:20:05,839 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:20:06,450 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:20:06,667 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:20:06,786 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:20:06,805 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:20:06,813 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 00:20:14,162 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NVDA
+2026-01-07 00:20:14,600 - app.core.logging - INFO - Downloading data for symbol: NVDA
+2026-01-07 00:20:14,927 - app.core.logging - INFO - Successfully downloaded 1511 data points for NVDA
+2026-01-07 00:20:14,943 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:20:15,150 - app.core.logging - INFO - Analysis completed successfully for NVDA
+2026-01-07 00:20:15,636 - app.core.logging - INFO - Getting chart data for symbol: NVDA
+2026-01-07 00:20:15,706 - app.core.logging - INFO - Downloading data for symbol: NVDA
+2026-01-07 00:20:15,828 - app.core.logging - INFO - Successfully downloaded 1511 data points for NVDA
+2026-01-07 00:20:15,843 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:20:15,850 - app.core.logging - INFO - Chart data prepared for NVDA with 1511 data points
+2026-01-07 00:23:56,628 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NVDA
+2026-01-07 00:23:57,079 - app.core.logging - INFO - Downloading data for symbol: NVDA
+2026-01-07 00:23:57,299 - app.core.logging - INFO - Successfully downloaded 1511 data points for NVDA
+2026-01-07 00:23:57,322 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:23:57,634 - app.core.logging - INFO - Analysis completed successfully for NVDA
+2026-01-07 00:23:57,643 - app.core.logging - INFO - Getting chart data for symbol: NVDA
+2026-01-07 00:23:57,723 - app.core.logging - INFO - Downloading data for symbol: NVDA
+2026-01-07 00:23:57,819 - app.core.logging - INFO - Successfully downloaded 1511 data points for NVDA
+2026-01-07 00:23:57,836 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:23:57,843 - app.core.logging - INFO - Chart data prepared for NVDA with 1511 data points
+2026-01-07 00:23:59,608 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:24:00,240 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:24:00,414 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:24:00,429 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:24:00,642 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:24:00,658 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:24:00,726 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:24:00,788 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:24:00,803 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:24:00,809 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:30:59,488 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:30:59,952 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:31:00,143 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:31:00,158 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:31:00,366 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:31:00,379 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:31:00,450 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:31:00,518 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:31:00,535 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:31:00,543 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:31:26,703 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:31:26,984 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:31:27,176 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:31:27,193 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:31:27,397 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:31:27,405 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:31:27,474 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:31:27,542 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:31:27,558 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:31:27,566 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:33:07,127 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 00:33:07,388 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:33:07,664 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:33:07,681 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:33:07,886 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 00:33:07,907 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 00:33:07,978 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 00:33:08,046 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 00:33:08,063 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:33:08,070 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 00:40:08,306 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:40:08,762 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:40:08,971 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:40:08,985 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:40:09,189 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:40:09,205 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:40:09,273 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:40:09,333 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:40:09,349 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:40:09,357 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 00:41:04,607 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:41:04,872 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:41:05,075 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:41:05,091 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:41:05,293 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:41:05,313 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:41:05,383 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:41:05,444 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:41:05,460 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:41:05,468 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 00:41:38,236 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:41:38,532 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:41:38,784 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:41:38,815 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:41:39,044 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:41:39,057 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:41:39,123 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:41:39,188 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:41:39,208 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:41:39,217 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 00:42:05,579 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 00:42:05,935 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:42:06,162 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:42:06,196 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:42:06,410 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 00:42:06,426 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 00:42:06,493 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 00:42:06,554 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 00:42:06,569 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 00:42:06,577 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 21:58:20,614 - app.core.logging - INFO - Starting comprehensive analysis for symbol: INTC
+2026-01-07 21:58:21,312 - app.core.logging - INFO - Downloading data for symbol: INTC
+2026-01-07 21:58:21,549 - app.core.logging - INFO - Successfully downloaded 1511 data points for INTC
+2026-01-07 21:58:21,567 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 21:58:21,816 - app.core.logging - INFO - Analysis completed successfully for INTC
+2026-01-07 21:58:22,766 - app.core.logging - INFO - Getting chart data for symbol: INTC
+2026-01-07 21:58:23,061 - app.core.logging - INFO - Downloading data for symbol: INTC
+2026-01-07 21:58:23,081 - app.core.logging - INFO - Successfully downloaded 1511 data points for INTC
+2026-01-07 21:58:23,098 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 21:58:23,106 - app.core.logging - INFO - Chart data prepared for INTC with 1511 data points
+2026-01-07 22:08:56,879 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:08:57,551 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:08:57,848 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:08:57,865 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:08:57,874 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:11:51,172 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:11:59,755 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:11:59,781 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:11:59,799 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:11:59,807 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:25:59,252 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 22:25:59,745 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:25:59,797 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:25:59,819 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:26:00,043 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 22:26:00,058 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:26:00,131 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:26:00,155 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:26:00,172 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:26:00,181 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:26:07,745 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 22:26:08,028 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:26:08,058 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:26:08,078 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:26:08,296 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 22:26:08,303 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:26:08,377 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:26:08,403 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:26:08,422 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:26:08,434 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:27:36,287 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 22:27:36,905 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:27:37,127 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:27:37,142 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:27:37,356 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 22:27:38,350 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 22:27:38,634 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:27:38,655 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:27:38,671 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:27:38,680 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 22:27:47,427 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 22:27:48,003 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:27:48,024 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:27:48,040 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:27:48,260 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 22:27:48,273 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 22:27:48,344 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:27:48,365 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:27:48,381 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:27:48,395 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 22:28:36,906 - app.core.logging - INFO - Starting comprehensive analysis for symbol: GOOGL
+2026-01-07 22:28:37,183 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:28:37,205 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:28:37,224 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:28:37,596 - app.core.logging - INFO - Analysis completed successfully for GOOGL
+2026-01-07 22:28:37,605 - app.core.logging - INFO - Getting chart data for symbol: GOOGL
+2026-01-07 22:28:37,682 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-01-07 22:28:37,703 - app.core.logging - INFO - Successfully downloaded 1511 data points for GOOGL
+2026-01-07 22:28:37,719 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:28:37,726 - app.core.logging - INFO - Chart data prepared for GOOGL with 1511 data points
+2026-01-07 22:29:50,237 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 22:29:50,513 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:29:50,554 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:29:50,578 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:29:51,020 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 22:29:51,030 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:29:51,246 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:29:51,281 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:29:51,303 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:29:51,313 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:30:14,149 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 22:30:14,605 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:30:14,851 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:30:14,869 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:30:15,099 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 22:30:15,132 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 22:30:15,207 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:30:15,227 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:30:15,244 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:30:15,253 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 22:38:12,951 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 22:38:13,562 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:38:13,583 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:38:13,599 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:38:13,858 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 22:38:14,469 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 22:38:14,708 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:38:14,727 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:38:14,742 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:38:14,750 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 22:39:03,426 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NFLX
+2026-01-07 22:39:03,876 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:39:04,176 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:39:04,194 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:39:04,440 - app.core.logging - INFO - Analysis completed successfully for NFLX
+2026-01-07 22:39:04,580 - app.core.logging - INFO - Getting chart data for symbol: NFLX
+2026-01-07 22:39:04,673 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:39:04,690 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:39:04,706 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:39:04,716 - app.core.logging - INFO - Chart data prepared for NFLX with 1511 data points
+2026-01-07 22:49:55,418 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NFLX
+2026-01-07 22:49:56,184 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:49:56,206 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:49:56,226 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:49:56,566 - app.core.logging - INFO - Analysis completed successfully for NFLX
+2026-01-07 22:49:56,582 - app.core.logging - INFO - Getting chart data for symbol: NFLX
+2026-01-07 22:49:56,665 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:49:56,684 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:49:56,700 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:49:56,710 - app.core.logging - INFO - Chart data prepared for NFLX with 1511 data points
+2026-01-07 22:50:23,231 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NFLX
+2026-01-07 22:50:23,642 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:50:23,660 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:50:23,676 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:50:24,008 - app.core.logging - INFO - Analysis completed successfully for NFLX
+2026-01-07 22:50:24,016 - app.core.logging - INFO - Getting chart data for symbol: NFLX
+2026-01-07 22:50:24,099 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 22:50:24,120 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 22:50:24,136 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:50:24,145 - app.core.logging - INFO - Chart data prepared for NFLX with 1511 data points
+2026-01-07 22:52:00,396 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 22:52:00,732 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:52:00,749 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:52:00,764 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:52:01,031 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 22:52:01,059 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 22:52:01,300 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:52:01,319 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:52:01,339 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:52:01,347 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 22:58:07,295 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 22:58:07,374 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 22:58:07,859 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:58:07,898 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:58:07,898 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:58:07,972 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:58:07,974 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:58:08,008 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:58:08,197 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 22:58:08,217 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 22:58:08,305 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 22:58:08,339 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:58:08,447 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 22:58:08,487 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 22:58:08,490 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:58:08,566 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:58:08,589 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:58:08,628 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 22:58:08,631 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:58:08,670 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 22:59:22,194 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 22:59:22,491 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:59:22,539 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:59:22,564 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:59:22,777 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 22:59:22,786 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 22:59:22,861 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 22:59:22,901 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 22:59:22,927 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 22:59:22,939 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:03:06,482 - app.core.logging - INFO - Starting comprehensive analysis for symbol: NFLX
+2026-01-07 23:03:06,954 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 23:03:06,984 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:03:06,987 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 23:03:07,008 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,108 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:03:07,117 - app.core.logging - INFO - Starting comprehensive analysis for symbol: MSFT
+2026-01-07 23:03:07,260 - app.core.logging - INFO - Analysis completed successfully for NFLX
+2026-01-07 23:03:07,274 - app.core.logging - INFO - Getting chart data for symbol: NFLX
+2026-01-07 23:03:07,343 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-01-07 23:03:07,361 - app.core.logging - INFO - Successfully downloaded 1511 data points for NFLX
+2026-01-07 23:03:07,383 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,399 - app.core.logging - INFO - Chart data prepared for NFLX with 1511 data points
+2026-01-07 23:03:07,449 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:03:07,476 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:03:07,493 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,519 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:03:07,548 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:03:07,567 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 23:03:07,572 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,595 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 23:03:07,611 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,761 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:03:07,770 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:03:07,810 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:03:07,837 - app.core.logging - INFO - Analysis completed successfully for MSFT
+2026-01-07 23:03:07,844 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:03:07,877 - app.core.logging - INFO - Getting chart data for symbol: MSFT
+2026-01-07 23:03:07,879 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:03:07,896 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:07,904 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:03:07,924 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:03:07,954 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-07 23:03:07,982 - app.core.logging - INFO - Successfully downloaded 1511 data points for MSFT
+2026-01-07 23:03:08,004 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:08,013 - app.core.logging - INFO - Chart data prepared for MSFT with 1511 data points
+2026-01-07 23:03:08,040 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:03:08,082 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:03:08,113 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:03:08,131 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:18:52,506 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:18:53,076 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:18:53,114 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:18:53,137 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:18:53,393 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:18:53,455 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:18:53,525 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:18:53,561 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:18:53,581 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:18:53,590 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:32:14,176 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:32:14,760 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:32:14,787 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:32:14,805 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:32:15,023 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:32:15,982 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:32:16,219 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:32:16,245 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:32:16,261 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:32:16,269 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:32:55,051 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:32:55,532 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:32:55,554 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:32:55,568 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:32:55,821 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:32:55,839 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:32:55,910 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:32:55,931 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:32:55,947 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:32:55,954 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:34:33,808 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:34:34,072 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:34:34,100 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:34:34,119 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:34:34,400 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:34:34,414 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:34:34,487 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:34:34,508 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:34:34,523 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:34:34,532 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-07 23:42:35,020 - app.core.logging - INFO - Starting comprehensive analysis for symbol: AAPL
+2026-01-07 23:42:35,847 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:42:36,113 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:42:36,502 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:42:36,862 - app.core.logging - INFO - Analysis completed successfully for AAPL
+2026-01-07 23:42:37,232 - app.core.logging - INFO - Getting chart data for symbol: AAPL
+2026-01-07 23:42:37,346 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-07 23:42:37,379 - app.core.logging - INFO - Successfully downloaded 1511 data points for AAPL
+2026-01-07 23:42:37,399 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1511 rows
+2026-01-07 23:42:37,409 - app.core.logging - INFO - Chart data prepared for AAPL with 1511 data points
+2026-01-12 22:53:39,007 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-12 22:53:39,008 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-12 22:53:39,196 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-12 22:53:39,218 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-12 22:53:39,232 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-12 22:53:39,387 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-12 22:53:39,409 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-12 22:53:39,868 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-12 22:53:40,103 - app.core.logging - INFO - Successfully downloaded 1514 data points for MSFT
+2026-01-12 22:53:40,105 - app.core.logging - ERROR - Error getting candlestick data for MSFT: name 'pd' is not defined
+2026-01-12 22:53:49,516 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-12 22:53:49,517 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-12 22:53:49,667 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-12 22:53:49,691 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-12 22:53:49,711 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-12 22:53:49,740 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-12 22:53:49,766 - app.core.logging - INFO - Successfully downloaded 1514 data points for MSFT
+2026-01-12 22:53:49,768 - app.core.logging - ERROR - Error getting candlestick data for MSFT: name 'pd' is not defined
+2026-01-12 22:53:49,890 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-12 22:53:49,912 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-12 23:17:21,290 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:17:21,294 - app.services.database - ERROR - Errore connessione database: [Errno 111] Connection refused
+2026-01-12 23:17:21,294 - app.core.logging - ERROR - Errore inizializzazione database: [Errno 111] Connection refused
+2026-01-12 23:25:00,450 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:25:00,521 - app.services.database - ERROR - Errore connessione database: password authentication failed for user "postgres"
+2026-01-12 23:25:00,521 - app.core.logging - ERROR - Errore inizializzazione database: password authentication failed for user "postgres"
+2026-01-12 23:25:23,858 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:25:23,919 - app.services.database - ERROR - Errore connessione database: password authentication failed for user "postgres"
+2026-01-12 23:25:23,920 - app.core.logging - ERROR - Errore inizializzazione database: password authentication failed for user "postgres"
+2026-01-12 23:26:54,221 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:26:54,274 - app.services.database - ERROR - Errore connessione database: password authentication failed for user "postgres"
+2026-01-12 23:26:54,275 - app.core.logging - ERROR - Errore inizializzazione database: password authentication failed for user "postgres"
+2026-01-12 23:27:27,866 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:27:27,922 - app.services.database - ERROR - Errore connessione database: password authentication failed for user "postgres"
+2026-01-12 23:27:27,923 - app.core.logging - ERROR - Errore inizializzazione database: password authentication failed for user "postgres"
+2026-01-12 23:57:03,340 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:57:03,419 - app.services.database - INFO - Connessione al database stabilita
+2026-01-12 23:57:03,441 - app.services.database - INFO - Database inizializzato con successo
+2026-01-12 23:57:03,443 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-12 23:57:20,990 - app.core.logging - INFO - Registrazione nuovo utente: k@k.com
+2026-01-12 23:57:20,996 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/home/kirye/trading-app/backend/venv/lib/python3.13/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-01-12 23:57:21,004 - app.core.logging - ERROR - Errore registrazione: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])
+2026-01-12 23:58:26,352 - app.services.database - INFO - Connessione al database chiusa
+2026-01-12 23:58:28,695 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:58:28,764 - app.services.database - INFO - Connessione al database stabilita
+2026-01-12 23:58:28,766 - app.services.database - INFO - Database inizializzato con successo
+2026-01-12 23:58:28,766 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-12 23:58:35,874 - app.core.logging - INFO - Registrazione nuovo utente: k@k.com
+2026-01-12 23:58:36,131 - app.core.logging - ERROR - Errore registrazione: unsupported operand type(s) for +: 'datetime.datetime' and 'int'
+2026-01-12 23:59:09,238 - app.core.logging - INFO - Registrazione nuovo utente: k@k.com
+2026-01-12 23:59:11,423 - app.core.logging - INFO - Registrazione nuovo utente: k@k.com
+2026-01-12 23:59:19,850 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-01-12 23:59:20,085 - app.core.logging - ERROR - Errore login: unsupported operand type(s) for +: 'datetime.datetime' and 'int'
+2026-01-12 23:59:54,426 - app.services.database - INFO - Connessione al database chiusa
+2026-01-12 23:59:56,670 - app.core.logging - INFO - Inizializzazione database...
+2026-01-12 23:59:56,736 - app.services.database - INFO - Connessione al database stabilita
+2026-01-12 23:59:56,738 - app.services.database - INFO - Database inizializzato con successo
+2026-01-12 23:59:56,738 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 00:00:10,592 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 00:00:12,713 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 00:00:12,778 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 00:00:12,780 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 00:00:12,780 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 00:00:15,853 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-01-13 00:00:16,112 - app.core.logging - INFO - Login riuscito: 1
+2026-01-13 00:00:16,344 - app.core.logging - INFO - Fetching trending tickers (limit: 15)
+2026-01-13 00:00:16,548 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:00:16,569 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:00:16,584 - app.core.logging - INFO - Fetching market sentiment overview
+2026-01-13 00:00:16,747 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=What+Are+Your+Moves+Tomorrow&restrict_sr=true&sort=new&t=day&limit=10 "HTTP/1.1 403 Blocked"
+2026-01-13 00:00:16,768 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:02,958 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-01-13 00:09:03,251 - app.core.logging - INFO - Login riuscito: 1
+2026-01-13 00:09:03,332 - app.core.logging - INFO - Fetching trending tickers (limit: 15)
+2026-01-13 00:09:03,487 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:03,509 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:03,551 - app.core.logging - INFO - Fetching market sentiment overview
+2026-01-13 00:09:03,704 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=What+Are+Your+Moves+Tomorrow&restrict_sr=true&sort=new&t=day&limit=10 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:03,724 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:07,722 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:09:07,723 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:09:07,872 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:07,894 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:07,909 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:09:08,053 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:08,072 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:08,362 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:09:08,665 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:09:15,585 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:09:15,818 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:09:15,866 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:09:16,622 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:09:16,646 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:09:16,690 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:09:26,478 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:09:26,480 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:09:26,638 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:26,663 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:26,697 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:09:26,708 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:09:26,843 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:09:26,877 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:09:26,879 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:10:05,665 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:10:05,908 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:10:06,084 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:10:06,392 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:10:06,416 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:10:06,462 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:10:15,452 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:10:15,452 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:10:15,600 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:15,622 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:10:15,667 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:10:15,685 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:10:15,815 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:10:15,832 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:15,866 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:10:45,486 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:10:45,488 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:10:45,654 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:45,674 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:10:45,761 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:10:45,908 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:10:45,959 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:10:46,107 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:46,129 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:10:57,942 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-01-13 00:10:58,184 - app.core.logging - INFO - Login riuscito: 1
+2026-01-13 00:10:58,285 - app.core.logging - INFO - Fetching trending tickers (limit: 15)
+2026-01-13 00:10:58,436 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:58,456 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:10:58,476 - app.core.logging - INFO - Fetching market sentiment overview
+2026-01-13 00:10:58,628 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=What+Are+Your+Moves+Tomorrow&restrict_sr=true&sort=new&t=day&limit=10 "HTTP/1.1 403 Blocked"
+2026-01-13 00:10:58,648 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:23:40,551 - app.core.logging - INFO - Fetching sentiment for META (last 7 days)
+2026-01-13 00:23:40,552 - app.core.logging - INFO - Getting candlestick data for symbol: META
+2026-01-13 00:23:40,697 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=META&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:23:40,716 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:23:40,746 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:23:40,910 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:23:40,929 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:23:41,010 - app.core.logging - INFO - Downloading data for symbol: META
+2026-01-13 00:23:41,252 - app.core.logging - INFO - Successfully downloaded 1515 data points for META
+2026-01-13 00:31:20,641 - app.core.logging - INFO - Getting indicators for symbol: META
+2026-01-13 00:31:20,646 - app.core.logging - INFO - Getting valuation for symbol: META
+2026-01-13 00:31:20,648 - app.core.logging - INFO - Getting score for symbol: META
+2026-01-13 00:31:20,651 - app.core.logging - INFO - Getting forecast for symbol: META
+2026-01-13 00:31:20,651 - app.core.logging - INFO - Getting candlestick data for symbol: META
+2026-01-13 00:31:20,982 - app.core.logging - INFO - Downloading data for symbol: META
+2026-01-13 00:31:20,990 - app.core.logging - INFO - Downloading data for symbol: META
+2026-01-13 00:31:20,994 - app.core.logging - INFO - Downloading data for symbol: META
+2026-01-13 00:31:21,057 - app.core.logging - INFO - Downloading data for symbol: META
+2026-01-13 00:31:21,150 - app.core.logging - INFO - Successfully downloaded 1515 data points for META
+2026-01-13 00:31:21,341 - app.core.logging - INFO - Successfully downloaded 1515 data points for META
+2026-01-13 00:31:21,345 - app.core.logging - INFO - Successfully downloaded 1515 data points for META
+2026-01-13 00:31:21,422 - app.core.logging - INFO - Successfully downloaded 1515 data points for META
+2026-01-13 00:31:21,928 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:31:21,931 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:32:57,007 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-01-13 00:32:57,282 - app.core.logging - INFO - Login riuscito: 1
+2026-01-13 00:32:57,394 - app.core.logging - INFO - Fetching trending tickers (limit: 15)
+2026-01-13 00:32:57,558 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:32:57,581 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:32:57,616 - app.core.logging - INFO - Fetching market sentiment overview
+2026-01-13 00:32:57,780 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=What+Are+Your+Moves+Tomorrow&restrict_sr=true&sort=new&t=day&limit=10 "HTTP/1.1 403 Blocked"
+2026-01-13 00:32:57,798 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:33:01,128 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:33:01,134 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:33:01,141 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:33:01,142 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:33:01,144 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:33:01,350 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:01,367 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:01,392 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:01,439 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:01,493 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:01,543 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:01,560 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:33:01,584 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:01,686 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:01,741 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:33:43,163 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:33:43,168 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:33:43,172 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:33:43,173 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:33:43,174 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:33:43,393 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:43,453 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:43,458 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:43,460 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:33:43,557 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:43,717 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:43,757 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:43,804 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:33:43,811 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:33:43,827 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:28,368 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:34:28,371 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:34:28,379 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:34:28,387 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:34:28,396 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:34:28,612 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:28,632 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:28,723 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:28,737 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:28,834 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:29,013 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:29,165 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:29,171 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:29,184 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:29,231 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:29,283 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:34:29,440 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:29,467 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:34:29,501 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:34:29,682 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:29,704 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:34:50,680 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:34:50,683 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:34:50,689 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:34:50,703 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:34:50,706 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:34:50,909 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:50,935 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:50,983 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:51,014 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:51,092 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:51,245 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:51,327 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:51,329 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:51,343 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:51,367 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:51,926 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:34:52,088 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:52,107 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:34:52,553 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:34:52,756 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:52,778 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:34:54,360 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:34:54,361 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:34:54,366 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:34:54,368 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:34:54,368 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:34:54,584 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:54,596 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:54,603 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:54,609 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:34:54,689 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:54,887 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:54,931 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:54,964 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:34:54,997 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:55,009 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:34:55,065 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:34:55,219 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:55,241 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:34:55,432 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:34:55,584 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:34:55,607 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:35:36,921 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:35:36,926 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:35:36,927 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:35:36,931 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:35:36,933 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:35:37,151 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:37,168 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:37,293 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:37,341 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:37,404 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:37,464 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:37,556 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:37,718 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:35:37,738 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:37,764 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:35:44,330 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:35:44,485 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:35:44,506 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:35:44,536 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:35:44,692 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:35:44,713 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:35:58,630 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:35:58,633 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:35:58,635 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:35:58,639 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:35:58,640 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:35:58,854 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:58,913 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:58,916 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:58,976 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:35:59,039 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:59,208 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:59,215 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:59,255 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:35:59,311 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:35:59,317 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:35:59,371 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:35:59,556 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:35:59,580 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:36:00,409 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:36:00,566 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:36:00,588 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:40:35,269 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:40:35,275 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:40:35,278 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:40:35,280 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:40:35,281 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:40:35,571 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:35,577 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:35,618 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:35,646 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:35,869 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:35,882 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:35,983 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:36,004 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:36,064 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:40:36,196 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:40:36,284 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:40:36,452 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:40:36,473 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:40:36,497 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:40:36,688 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:40:36,713 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:40:50,870 - app.core.logging - INFO - Getting candlestick data for symbol: MSFT
+2026-01-13 00:40:50,874 - app.core.logging - INFO - Getting indicators for symbol: MSFT
+2026-01-13 00:40:50,877 - app.core.logging - INFO - Getting valuation for symbol: MSFT
+2026-01-13 00:40:50,878 - app.core.logging - INFO - Getting score for symbol: MSFT
+2026-01-13 00:40:50,880 - app.core.logging - INFO - Getting forecast for symbol: MSFT
+2026-01-13 00:40:51,117 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:51,172 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:51,228 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:51,310 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:51,482 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-01-13 00:40:51,604 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:51,626 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:51,715 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:40:51,727 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 00:40:51,803 - app.core.logging - INFO - Successfully downloaded 1515 data points for MSFT
+2026-01-13 00:40:51,847 - app.core.logging - INFO - Fetching sentiment for MSFT (last 7 days)
+2026-01-13 00:40:52,003 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=MSFT&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 00:40:52,034 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 00:40:52,051 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 00:40:52,207 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 00:40:52,227 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 22:14:19,512 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:14:19,633 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:14:19,647 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:14:19,653 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:16:06,374 - app.core.logging - INFO - Getting candlestick data for symbol: AAPL
+2026-01-13 22:16:06,375 - app.core.logging - INFO - Getting indicators for symbol: AAPL
+2026-01-13 22:16:06,378 - app.core.logging - INFO - Getting valuation for symbol: AAPL
+2026-01-13 22:16:06,379 - app.core.logging - INFO - Getting score for symbol: AAPL
+2026-01-13 22:16:06,381 - app.core.logging - INFO - Getting forecast for symbol: AAPL
+2026-01-13 22:16:07,081 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-13 22:16:07,155 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-13 22:16:07,163 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-13 22:16:07,268 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-01-13 22:16:07,370 - app.core.logging - INFO - Successfully downloaded 1515 data points for AAPL
+2026-01-13 22:16:07,386 - app.core.logging - INFO - Successfully downloaded 1515 data points for AAPL
+2026-01-13 22:16:07,566 - app.core.logging - INFO - Successfully downloaded 1515 data points for AAPL
+2026-01-13 22:16:07,567 - app.core.logging - INFO - Successfully downloaded 1515 data points for AAPL
+2026-01-13 22:16:08,005 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 22:16:08,007 - app.core.logging - INFO - Successfully computed indicators for DataFrame with 1515 rows
+2026-01-13 22:16:08,635 - app.core.logging - INFO - Fetching sentiment for AAPL (last 7 days)
+2026-01-13 22:16:08,837 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=AAPL&restrict_sr=true&sort=new&t=week&limit=50 "HTTP/1.1 403 Blocked"
+2026-01-13 22:16:08,858 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 22:16:09,034 - app.core.logging - INFO - Fetching trending tickers (limit: 10)
+2026-01-13 22:16:09,182 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-01-13 22:16:09,202 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-01-13 22:29:03,347 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:29:05,921 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:29:06,007 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:29:06,009 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:29:06,011 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:29:19,248 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:29:21,523 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:29:21,606 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:29:21,607 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:29:21,608 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:29:36,350 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:29:38,538 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:29:38,635 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:29:38,637 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:29:38,639 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:29:50,371 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:29:52,592 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:29:52,668 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:29:52,670 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:29:52,670 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:30:13,626 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:30:15,835 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:30:15,922 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:30:15,924 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:30:15,925 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:30:29,262 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:30:31,878 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:30:32,035 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:30:32,037 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:30:32,038 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:30:40,360 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:30:42,753 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:30:42,828 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:30:42,829 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:30:42,830 - app.core.logging - INFO - Database inizializzato con successo
+2026-01-13 22:30:47,145 - app.services.database - INFO - Connessione al database chiusa
+2026-01-13 22:30:49,448 - app.core.logging - INFO - Inizializzazione database...
+2026-01-13 22:30:49,528 - app.services.database - INFO - Connessione al database stabilita
+2026-01-13 22:30:49,530 - app.services.database - INFO - Database inizializzato con successo
+2026-01-13 22:30:49,531 - app.core.logging - INFO - Database inizializzato con successo

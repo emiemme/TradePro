@@ -1,0 +1,260 @@
+import asyncpg
+from typing import Optional, List
+from datetime import datetime, timedelta
+import bcrypt
+from jose import jwt
+import logging
+
+from app.core.config import settings
+from app.models.schemas import UserCreate, UserLogin, UserResponse, UserInDB, UserRole
+
+logger = logging.getLogger(__name__)
+
+
+class DatabaseService:
+    """Servizio per la gestione del database PostgreSQL"""
+    
+    def __init__(self):
+        self.pool: Optional[asyncpg.Pool] = None
+    
+    async def connect(self):
+        """Connessione al database"""
+        try:
+            self.pool = await asyncpg.create_pool(
+                host=settings.database_host,
+                port=settings.database_port,
+                database=settings.database_name,
+                user=settings.database_user,
+                password=settings.database_password,
+                min_size=2,
+                max_size=10
+            )
+            logger.info("Connessione al database stabilita")
+        except Exception as e:
+            logger.error(f"Errore connessione database: {e}")
+            raise
+    
+    async def disconnect(self):
+        """Disconnessione dal database"""
+        if self.pool:
+            await self.pool.close()
+            logger.info("Connessione al database chiusa")
+    
+    async def init_db(self):
+        """Inizializza il database creando le tabelle"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            # Tabella users
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS users (
+                    id SERIAL PRIMARY KEY,
+                    name VARCHAR(255) NOT NULL,
+                    email VARCHAR(255) UNIQUE NOT NULL,
+                    hashed_password VARCHAR(255) NOT NULL,
+                    role VARCHAR(50) DEFAULT 'user',
+                    is_active BOOLEAN DEFAULT true,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            
+            # Indice su email
+            await conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)
+            """)
+            
+            logger.info("Database inizializzato con successo")
+    
+    def verify_password(self, plain_password: str, hashed_password: str) -> bool:
+        """Verifica password"""
+        try:
+            return bcrypt.checkpw(
+                plain_password.encode('utf-8'),
+                hashed_password.encode('utf-8')
+            )
+        except Exception:
+            return False
+    
+    def hash_password(self, password: str) -> str:
+        """Hash della password"""
+        # Limita a 72 byte (limite bcrypt)
+        password_bytes = password.encode('utf-8')[:72]
+        salt = bcrypt.gensalt()
+        hashed = bcrypt.hashpw(password_bytes, salt)
+        return hashed.decode('utf-8')
+    
+    def create_access_token(self, user_id: int, email: str) -> str:
+        """Crea token JWT"""
+        payload = {
+            "sub": user_id,
+            "email": email,
+            "exp": datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)
+        }
+        return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
+    
+    def decode_token(self, token: str) -> Optional[dict]:
+        """Decodifica token JWT"""
+        try:
+            payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
+            return payload
+        except Exception:
+            return None
+    
+    async def create_user(self, user_data: UserCreate) -> UserResponse:
+        """Crea un nuovo utente"""
+        if not self.pool:
+            await self.connect()
+        
+        hashed_password = self.hash_password(user_data.password)
+        
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow("""
+                INSERT INTO users (name, email, hashed_password)
+                VALUES ($1, $2, $3)
+                RETURNING id, name, email, role, is_active, created_at, updated_at
+            """, user_data.name, user_data.email.lower(), hashed_password)
+            
+            return UserResponse(
+                id=row["id"],
+                name=row["name"],
+                email=row["email"],
+                role=UserRole(row["role"]),
+                is_active=row["is_active"],
+                created_at=row["created_at"],
+                updated_at=row["updated_at"]
+            )
+    
+    async def authenticate_user(self, login_data: UserLogin) -> Optional[dict]:
+        """Autentica un utente"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow("""
+                SELECT id, name, email, hashed_password, role, is_active, created_at, updated_at
+                FROM users
+                WHERE email = $1 AND is_active = true
+            """, login_data.email.lower())
+            
+            if not row:
+                return None
+            
+            if not self.verify_password(login_data.password, row["hashed_password"]):
+                return None
+            
+            return {
+                "id": row["id"],
+                "name": row["name"],
+                "email": row["email"],
+                "role": row["role"],
+                "is_active": row["is_active"],
+                "created_at": row["created_at"]
+            }
+    
+    async def get_user_by_id(self, user_id: int) -> Optional[UserInDB]:
+        """Ottieni utente per ID"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow("""
+                SELECT id, name, email, hashed_password, role, is_active, created_at, updated_at
+                FROM users
+                WHERE id = $1
+            """, user_id)
+            
+            if not row:
+                return None
+            
+            return UserInDB(
+                id=row["id"],
+                name=row["name"],
+                email=row["email"],
+                role=UserRole(row["role"]),
+                is_active=row["is_active"],
+                hashed_password=row["hashed_password"],
+                created_at=row["created_at"],
+                updated_at=row["updated_at"]
+            )
+    
+    async def get_user_by_email(self, email: str) -> Optional[UserInDB]:
+        """Ottieni utente per email"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow("""
+                SELECT id, name, email, hashed_password, role, is_active, created_at, updated_at
+                FROM users
+                WHERE email = $1
+            """, email.lower())
+            
+            if not row:
+                return None
+            
+            return UserInDB(
+                id=row["id"],
+                name=row["name"],
+                email=row["email"],
+                role=UserRole(row["role"]),
+                is_active=row["is_active"],
+                hashed_password=row["hashed_password"],
+                created_at=row["created_at"],
+                updated_at=row["updated_at"]
+            )
+    
+    async def update_user(self, user_id: int, name: str = None, is_active: bool = None) -> Optional[UserResponse]:
+        """Aggiorna utente"""
+        if not self.pool:
+            await self.connect()
+        
+        updates = []
+        params = []
+        param_count = 1
+        
+        if name is not None:
+            updates.append(f"name = ${param_count}")
+            params.append(name)
+            param_count += 1
+        
+        if is_active is not None:
+            updates.append(f"is_active = ${param_count}")
+            params.append(is_active)
+            param_count += 1
+        
+        if not updates:
+            return await self.get_user_by_id(user_id)
+        
+        updates.append("updated_at = CURRENT_TIMESTAMP")
+        params.append(user_id)
+        
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow(f"""
+                UPDATE users SET {', '.join(updates)}
+                WHERE id = ${param_count}
+                RETURNING id, name, email, role, is_active, created_at, updated_at
+            """, *params)
+            
+            if not row:
+                return None
+            
+            return UserResponse(
+                id=row["id"],
+                name=row["name"],
+                email=row["email"],
+                role=UserRole(row["role"]),
+                is_active=row["is_active"],
+                created_at=row["created_at"],
+                updated_at=row["updated_at"]
+            )
+    
+    async def delete_user(self, user_id: int) -> bool:
+        """Elimina utente (soft delete - disattiva)"""
+        result = await self.update_user(user_id, is_active=False)
+        return result is not None
+
+
+# Istanza globale del servizio database
+db_service = DatabaseService()

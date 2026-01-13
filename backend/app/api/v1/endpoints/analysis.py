@@ -1,0 +1,286 @@
+from fastapi import APIRouter, HTTPException, Query
+from typing import Optional
+from datetime import datetime
+from app.models.schemas import (
+    MarketDataRequest,
+    AnalysisResponse,
+    ErrorResponse,
+    IndicatorData,
+    ValuationMetrics,
+    ScoringResult,
+    ForecastData
+)
+from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol
+from app.services.indicators import compute_indicators, get_indicator_summary, get_technical_signals
+from app.services.valuation import calculate_fundamental_ratios
+from app.services.scoring import get_overall_score
+from app.services.forecasting import forecast_prices, simple_trend_forecast
+from app.core.logging import logger
+
+router = APIRouter()
+
+
+@router.post("/{symbol}", response_model=AnalysisResponse)
+def analyze_stock(
+    symbol: str,
+    start_date: Optional[str] = Query(None, description="Data di inizio (YYYY-MM-DD)"),
+    end_date: Optional[str] = Query(None, description="Data di fine (YYYY-MM-DD)"),
+    period: str = Query("2y", description="Periodo (1d, 5d, 1mo, 3mo, 6mo, 1y, 2y, 5y, 10y, ytd, max)"),
+    include_forecast: bool = Query(True, description="Includi previsioni"),
+    forecast_days: int = Query(30, description="Giorni di previsione"),
+    forecast_model: str = Query("trend", description="Modello di previsione (trend, linear, rf)")
+):
+    """
+    Analizza un simbolo azionario completo con:
+    - Dati di mercato attuali
+    - Indicatori tecnici
+    - Valutazione fondamentale
+    - Scoring complessivo
+    - Previsioni (opzionale)
+    """
+    try:
+        logger.info(f"Starting comprehensive analysis for symbol: {symbol}")
+
+        # Validazione simbolo
+        if not validate_symbol(symbol):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Symbol '{symbol}' not found or invalid"
+            )
+
+        # 1. Scarica dati di mercato
+        df = get_stock_data(symbol, start_date, end_date, period)
+        if df.empty:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No data available for symbol '{symbol}'"
+            )
+
+        # 2. Calcola indicatori tecnici
+        df_with_indicators = compute_indicators(df)
+        indicators_summary = get_indicator_summary(df_with_indicators)
+        technical_signals = get_technical_signals(df_with_indicators)
+
+        # 3. Ottieni prezzo attuale e variazioni
+        current_price, price_change, price_change_percent = get_latest_price(symbol)
+
+        # 4. Informazioni di mercato aggiuntive
+        market_info = get_market_info(symbol)
+
+        # 5. Valutazione fondamentale
+        fundamentals = calculate_fundamental_ratios(symbol)
+
+        # 6. Scoring complessivo
+        scoring = get_overall_score(symbol, fundamentals, indicators_summary, technical_signals)
+
+        # 7. Previsioni (se richieste)
+        forecast = None
+        if include_forecast and len(df) >= 30:  # Richiede almeno 30 giorni di dati
+            try:
+                if forecast_model == "trend":
+                    forecast = simple_trend_forecast(df, forecast_days)
+                elif forecast_model in ["linear", "rf"]:
+                    forecast = forecast_prices(df, forecast_days, forecast_model)
+                else:
+                    forecast = simple_trend_forecast(df, forecast_days)  # Default
+
+                # Converte in formato ForecastData
+                if forecast and 'dates' in forecast:
+                    forecast = ForecastData(**forecast)
+                else:
+                    forecast = None
+            except Exception as e:
+                logger.warning(f"Forecast failed for {symbol}: {str(e)}")
+                forecast = None
+
+        # 8. Prepara risposta
+        response = AnalysisResponse(
+            symbol=symbol.upper(),
+            last_price=current_price,
+            price_change=price_change,
+            price_change_percent=price_change_percent,
+            volume=market_info.get('volume'),
+            market_cap=market_info.get('market_cap'),
+            indicators=IndicatorData(**indicators_summary),
+            valuation=ValuationMetrics(**fundamentals) if fundamentals else None,
+            scoring=ScoringResult(**scoring) if scoring else None,
+            forecast=forecast,
+            last_updated=datetime.now()
+        )
+
+        logger.info(f"Analysis completed successfully for {symbol}")
+        return response
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error analyzing {symbol}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Analysis failed for symbol '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/{symbol}/indicators")
+def get_stock_indicators(
+    symbol: str,
+    start_date: Optional[str] = Query(None),
+    end_date: Optional[str] = Query(None),
+    period: str = Query("2y")
+):
+    """
+    Restituisce solo gli indicatori tecnici per un simbolo.
+    """
+    try:
+        logger.info(f"Getting indicators for symbol: {symbol}")
+
+        if not validate_symbol(symbol):
+            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+
+        df = get_stock_data(symbol, start_date, end_date, period)
+        if df.empty:
+            raise HTTPException(status_code=404, detail=f"No data for '{symbol}'")
+
+        df_with_indicators = compute_indicators(df)
+        indicators = get_indicator_summary(df_with_indicators)
+        signals = get_technical_signals(df_with_indicators)
+
+        return {
+            "symbol": symbol.upper(),
+            "indicators": indicators,
+            "signals": signals,
+            "data_points": len(df),
+            "last_updated": datetime.now().isoformat()
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting indicators for {symbol}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to get indicators for '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/{symbol}/valuation")
+def get_stock_valuation(symbol: str):
+    """
+    Restituisce la valutazione fondamentale per un simbolo.
+    """
+    try:
+        logger.info(f"Getting valuation for symbol: {symbol}")
+
+        if not validate_symbol(symbol):
+            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+
+        fundamentals = calculate_fundamental_ratios(symbol)
+        current_price, _, _ = get_latest_price(symbol)
+
+        return {
+            "symbol": symbol.upper(),
+            "current_price": current_price,
+            "valuation": fundamentals,
+            "last_updated": datetime.now().isoformat()
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting valuation for {symbol}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to get valuation for '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/{symbol}/score")
+def get_stock_score(
+    symbol: str,
+    start_date: Optional[str] = Query(None),
+    end_date: Optional[str] = Query(None),
+    period: str = Query("2y")
+):
+    """
+    Restituisce lo scoring complessivo per un simbolo.
+    """
+    try:
+        logger.info(f"Getting score for symbol: {symbol}")
+
+        if not validate_symbol(symbol):
+            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+
+        # Ottieni dati necessari per lo scoring
+        df = get_stock_data(symbol, start_date, end_date, period)
+        if df.empty:
+            raise HTTPException(status_code=404, detail=f"No data for '{symbol}'")
+
+        df_with_indicators = compute_indicators(df)
+        indicators = get_indicator_summary(df_with_indicators)
+        signals = get_technical_signals(df_with_indicators)
+        fundamentals = calculate_fundamental_ratios(symbol)
+
+        scoring = get_overall_score(symbol, fundamentals, indicators, signals)
+
+        return {
+            "symbol": symbol.upper(),
+            "scoring": scoring,
+            "last_updated": datetime.now().isoformat()
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting score for {symbol}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to get score for '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/{symbol}/forecast")
+def get_stock_forecast(
+    symbol: str,
+    days: int = Query(30, description="Giorni di previsione"),
+    model: str = Query("trend", description="Modello (trend, linear, rf)"),
+    start_date: Optional[str] = Query(None),
+    end_date: Optional[str] = Query(None),
+    period: str = Query("2y")
+):
+    """
+    Restituisce le previsioni per un simbolo.
+    """
+    try:
+        logger.info(f"Getting forecast for symbol: {symbol}")
+
+        if not validate_symbol(symbol):
+            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+
+        df = get_stock_data(symbol, start_date, end_date, period)
+        if df.empty or len(df) < 30:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Insufficient data for forecasting '{symbol}' (need at least 30 data points)"
+            )
+
+        if model == "trend":
+            forecast = simple_trend_forecast(df, days)
+        elif model in ["linear", "rf"]:
+            forecast = forecast_prices(df, days, model)
+        else:
+            forecast = simple_trend_forecast(df, days)
+
+        return {
+            "symbol": symbol.upper(),
+            "forecast": forecast,
+            "last_updated": datetime.now().isoformat()
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting forecast for {symbol}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to get forecast for '{symbol}': {str(e)}"
+        )

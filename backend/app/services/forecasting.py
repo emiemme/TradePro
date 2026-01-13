@@ -1,0 +1,303 @@
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+from typing import Dict, List, Any, Optional, Tuple
+from datetime import datetime, timedelta
+from app.core.logging import logger
+from app.core.config import settings
+
+
+def prepare_features(df: pd.DataFrame, lookback_days: int = 30) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Prepara le features per il modello di forecasting.
+
+    Args:
+        df: DataFrame con dati OHLCV e indicatori
+        lookback_days: Giorni di lookback per le features
+
+    Returns:
+        Tuple: (X, y) dove X sono le features e y sono i target
+    """
+    try:
+        if len(df) < lookback_days + 1:
+            raise ValueError(f"Insufficient data for {lookback_days} days lookback")
+
+        # Features: utilizziamo prezzo di chiusura e alcuni indicatori
+        feature_cols = ['Close']
+
+        # Aggiungi indicatori se disponibili
+        indicator_cols = ['rsi', 'macd', 'sma_20', 'sma_50', 'bollinger_upper', 'bollinger_lower']
+        available_indicators = [col for col in indicator_cols if col in df.columns]
+        feature_cols.extend(available_indicators)
+
+        # Crea dataset con sliding window
+        X = []
+        y = []
+
+        for i in range(lookback_days, len(df)):
+            # Features: ultimi lookback_days valori per ogni colonna
+            window_features = []
+            for col in feature_cols:
+                if col in df.columns:
+                    window_data = df[col].iloc[i-lookback_days:i].values
+                    window_features.extend(window_data)
+                else:
+                    # Se la colonna non esiste, usa zeri
+                    window_features.extend([0] * lookback_days)
+
+            X.append(window_features)
+            # Target: prezzo di chiusura del giorno successivo
+            y.append(df['Close'].iloc[i])
+
+        return np.array(X), np.array(y)
+
+    except Exception as e:
+        logger.error(f"Error preparing features: {str(e)}")
+        raise
+
+
+def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float]:
+    """
+    Addestra un modello di regressione lineare.
+
+    Args:
+        X: Features array
+        y: Target array
+        test_split: Percentuale per il training set
+
+    Returns:
+        Tuple: (modello addestrato, accuracy_score)
+    """
+    try:
+        # Split train/test
+        split_idx = int(len(X) * test_split)
+        X_train, X_test = X[:split_idx], X[split_idx:]
+        y_train, y_test = y[:split_idx], y[split_idx:]
+
+        # Standardizzazione
+        scaler = StandardScaler()
+        X_train_scaled = scaler.fit_transform(X_train)
+        X_test_scaled = scaler.transform(X_test)
+
+        # Training
+        model = LinearRegression()
+        model.fit(X_train_scaled, y_train)
+
+        # Valutazione
+        y_pred = model.predict(X_test_scaled)
+        mae = mean_absolute_error(y_test, y_pred)
+        rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+
+        # Accuracy come 1 - (MAE / prezzo_medio)
+        avg_price = np.mean(y_test)
+        accuracy = max(0, 1 - (mae / avg_price))
+
+        logger.info(".2%")
+
+        return model, accuracy
+
+    except Exception as e:
+        logger.error(f"Error training linear regression model: {str(e)}")
+        raise
+
+
+def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float]:
+    """
+    Addestra un modello Random Forest.
+
+    Args:
+        X: Features array
+        y: Target array
+        test_split: Percentuale per il training set
+
+    Returns:
+        Tuple: (modello addestrato, accuracy_score)
+    """
+    try:
+        # Split train/test
+        split_idx = int(len(X) * test_split)
+        X_train, X_test = X[:split_idx], X[split_idx:]
+        y_train, y_test = y[:split_idx], y[split_idx:]
+
+        # Training (Random Forest non richiede standardizzazione)
+        model = RandomForestRegressor(
+            n_estimators=100,
+            random_state=42,
+            max_depth=10
+        )
+        model.fit(X_train, y_train)
+
+        # Valutazione
+        y_pred = model.predict(X_test)
+        mae = mean_absolute_error(y_test, y_pred)
+        rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+
+        # Accuracy come 1 - (MAE / prezzo_medio)
+        avg_price = np.mean(y_test)
+        accuracy = max(0, 1 - (mae / avg_price))
+
+        logger.info(".2%")
+
+        return model, accuracy
+
+    except Exception as e:
+        logger.error(f"Error training random forest model: {str(e)}")
+        raise
+
+
+def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'linear') -> Dict[str, Any]:
+    """
+    Genera previsioni dei prezzi utilizzando modelli ML.
+
+    Args:
+        df: DataFrame con dati storici e indicatori
+        days_ahead: Giorni da prevedere
+        model_type: Tipo di modello ('linear', 'rf')
+
+    Returns:
+        Dict con previsioni e metriche
+    """
+    try:
+        if df.empty or len(df) < 50:
+            raise ValueError("Insufficient data for forecasting")
+
+        # Prepara features
+        X, y = prepare_features(df)
+
+        if len(X) == 0:
+            raise ValueError("Could not prepare features for forecasting")
+
+        # Scegli e addestra modello
+        if model_type == 'rf':
+            model, accuracy = train_random_forest_model(X, y)
+        else:  # default linear
+            model, accuracy = train_linear_regression_model(X, y)
+
+        # Genera previsioni future
+        # Per semplicità, utilizziamo l'ultimo periodo disponibile per prevedere
+        last_features = X[-1:]  # Prendi l'ultimo sample
+
+        # Crea previsioni per i prossimi giorni
+        # Nota: Questo è un approccio semplificato
+        predictions = []
+        current_features = last_features.copy()
+
+        for _ in range(days_ahead):
+            if model_type == 'linear':
+                # Per linear regression, dobbiamo scalare le features
+                scaler = StandardScaler()
+                scaler.fit(X)  # Fit su tutto il dataset
+                scaled_features = scaler.transform(current_features)
+                pred = model.predict(scaled_features)[0]
+            else:
+                pred = model.predict(current_features)[0]
+
+            predictions.append(pred)
+
+            # Aggiorna features per il prossimo giorno (semplificato)
+            # In un'implementazione reale, dovremmo aggiornare tutte le features
+            current_features = np.roll(current_features, -1)
+            current_features[0, -1] = pred  # Aggiorna solo il prezzo di chiusura
+
+        # Genera date future
+        last_date = df.index[-1]
+        future_dates = []
+        for i in range(1, days_ahead + 1):
+            future_date = last_date + timedelta(days=i)
+            future_dates.append(future_date.strftime('%Y-%m-%d'))
+
+        # Calcola intervallo di confidenza (semplificato)
+        std_dev = np.std(y[-30:]) if len(y) >= 30 else np.std(y)
+        confidence_interval = [std_dev * 0.5] * days_ahead  # Intervallo fisso semplificato
+
+        return {
+            'dates': future_dates,
+            'predicted_prices': [round(p, 2) for p in predictions],
+            'confidence_interval': [round(ci, 2) for ci in confidence_interval],
+            'model_accuracy': round(accuracy * 100, 2),
+            'model_type': model_type,
+            'forecast_period_days': days_ahead,
+            'training_data_points': len(X)
+        }
+
+    except Exception as e:
+        logger.error(f"Error in price forecasting: {str(e)}")
+        return {
+            'error': str(e),
+            'dates': [],
+            'predicted_prices': [],
+            'confidence_interval': [],
+            'model_accuracy': 0,
+            'model_type': model_type,
+            'forecast_period_days': days_ahead,
+            'training_data_points': 0
+        }
+
+
+def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30) -> Dict[str, Any]:
+    """
+    Previsione semplice basata su trend lineare degli ultimi dati.
+
+    Args:
+        df: DataFrame con dati storici
+        days_ahead: Giorni da prevedere
+
+    Returns:
+        Dict con previsioni semplici
+    """
+    try:
+        if df.empty or len(df) < 10:
+            raise ValueError("Insufficient data for trend forecast")
+
+        # Usa gli ultimi 90 giorni per calcolare il trend
+        recent_data = df.tail(90)
+        prices = recent_data['Close'].values
+
+        # Regressione lineare semplice
+        X = np.arange(len(prices)).reshape(-1, 1)
+        y = prices
+
+        model = LinearRegression()
+        model.fit(X, y)
+
+        # Genera previsioni
+        future_X = np.arange(len(prices), len(prices) + days_ahead).reshape(-1, 1)
+        predictions = model.predict(future_X)
+
+        # Date future
+        last_date = df.index[-1]
+        future_dates = []
+        for i in range(1, days_ahead + 1):
+            future_date = last_date + timedelta(days=i)
+            future_dates.append(future_date.strftime('%Y-%m-%d'))
+
+        # Calcola slope del trend
+        slope = model.coef_[0]
+        trend_direction = "UPWARD" if slope > 0 else "DOWNWARD"
+
+        # R-squared come misura di goodness of fit
+        r_squared = model.score(X, y)
+
+        return {
+            'dates': future_dates,
+            'predicted_prices': [round(p, 2) for p in predictions],
+            'confidence_interval': None,  # Non calcolato per semplicità
+            'model_accuracy': round(r_squared * 100, 2),
+            'model_type': 'trend_linear',
+            'forecast_period_days': days_ahead,
+            'trend_direction': trend_direction,
+            'trend_slope': round(slope, 4)
+        }
+
+    except Exception as e:
+        logger.error(f"Error in trend forecast: {str(e)}")
+        return {
+            'error': str(e),
+            'dates': [],
+            'predicted_prices': [],
+            'model_type': 'trend_linear',
+            'forecast_period_days': days_ahead
+        }

@@ -1,0 +1,121 @@
+import yfinance as yf
+import pandas as pd
+from datetime import datetime, timedelta
+from typing import Optional, Tuple
+from app.core.logging import logger
+from app.core.config import settings
+
+
+def get_stock_data(symbol: str, start_date: Optional[str] = None, end_date: Optional[str] = None, period: str = "2y") -> pd.DataFrame:
+    """
+    Scarica dati OHLCV per un simbolo specifico utilizzando yfinance.
+
+    Args:
+        symbol: Il simbolo del ticker (es. 'AAPL', 'MSFT')
+        start_date: Data di inizio nel formato YYYY-MM-DD
+        end_date: Data di fine nel formato YYYY-MM-DD
+        period: Periodo predefinito se start/end non specificati
+
+    Returns:
+        DataFrame con colonne: Open, High, Low, Close, Volume, Adj Close
+    """
+    try:
+        logger.info(f"Downloading data for symbol: {symbol}")
+
+        # Gestione date
+        if not start_date:
+            start_date = settings.default_start_date
+        if not end_date:
+            end_date = datetime.now().strftime('%Y-%m-%d')
+
+        # Download dati
+        ticker = yf.Ticker(symbol)
+        df = ticker.history(start=start_date, end=end_date, interval="1d")
+
+        if df.empty:
+            logger.warning(f"No data found for symbol: {symbol}")
+            return pd.DataFrame()
+
+        # Pulizia dati
+        df.dropna(inplace=True)
+        df = df.round(2)
+
+        # Aggiungi colonna Symbol
+        df['Symbol'] = symbol
+
+        logger.info(f"Successfully downloaded {len(df)} data points for {symbol}")
+        return df
+
+    except Exception as e:
+        logger.error(f"Error downloading data for {symbol}: {str(e)}")
+        raise Exception(f"Errore nel download dei dati per {symbol}: {str(e)}")
+
+
+def get_latest_price(symbol: str) -> Tuple[float, float, float]:
+    """
+    Ottiene l'ultimo prezzo e variazione giornaliera.
+
+    Returns:
+        Tuple: (prezzo_corrente, variazione_assoluta, variazione_percentuale)
+    """
+    try:
+        ticker = yf.Ticker(symbol)
+        info = ticker.info
+
+        current_price = info.get('currentPrice', 0)
+        previous_close = info.get('previousClose', 0)
+
+        if current_price and previous_close:
+            price_change = current_price - previous_close
+            price_change_percent = (price_change / previous_close) * 100
+        else:
+            price_change = 0
+            price_change_percent = 0
+
+        return current_price, price_change, price_change_percent
+
+    except Exception as e:
+        logger.error(f"Error getting latest price for {symbol}: {str(e)}")
+        return 0, 0, 0
+
+
+def get_market_info(symbol: str) -> dict:
+    """
+    Ottiene informazioni di mercato aggiuntive.
+
+    Returns:
+        Dict con informazioni come market cap, volume, etc.
+    """
+    try:
+        ticker = yf.Ticker(symbol)
+        info = ticker.info
+
+        return {
+            'market_cap': info.get('marketCap'),
+            'volume': info.get('volume'),
+            'average_volume': info.get('averageVolume'),
+            'fifty_two_week_high': info.get('fiftyTwoWeekHigh'),
+            'fifty_two_week_low': info.get('fiftyTwoWeekLow'),
+            'beta': info.get('beta'),
+            'dividend_yield': info.get('dividendYield'),
+        }
+
+    except Exception as e:
+        logger.error(f"Error getting market info for {symbol}: {str(e)}")
+        return {}
+
+
+def validate_symbol(symbol: str) -> bool:
+    """
+    Valida se un simbolo esiste sui mercati.
+
+    Returns:
+        True se il simbolo è valido, False altrimenti
+    """
+    try:
+        ticker = yf.Ticker(symbol)
+        # Prova a ottenere info di base
+        info = ticker.info
+        return 'symbol' in info or len(info) > 0
+    except:
+        return False
