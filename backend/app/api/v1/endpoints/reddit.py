@@ -12,8 +12,8 @@ async def get_wsb_daily_thread():
     """Recupera il thread giornaliero 'What Are Your Moves Tomorrow' da wallstreetbets."""
     try:
         logger.info("Fetching WSB daily thread")
-        analyzer = RedditSentimentAnalyzer()
-        result = await analyzer.get_wsb_daily_thread()
+        async with RedditSentimentAnalyzer() as analyzer:
+            result = await analyzer.get_wsb_daily_thread()
         
         if not result:
             raise HTTPException(status_code=500, detail="Failed to fetch WSB daily thread")
@@ -32,8 +32,8 @@ async def get_trending_tickers(limit: int = Query(20, description="Numero di tic
     """Restituisce i ticker più discussi su wallstreetbets."""
     try:
         logger.info(f"Fetching trending tickers (limit: {limit})")
-        analyzer = RedditSentimentAnalyzer()
-        results = await analyzer.get_trending_tickers(limit)
+        async with RedditSentimentAnalyzer() as analyzer:
+            results = await analyzer.get_trending_tickers(limit)
         
         return {
             "tickers": results,
@@ -55,8 +55,8 @@ async def get_ticker_sentiment(symbol: str, days: int = Query(7, description="Gi
         if not symbol.isalpha() or len(symbol) < 1 or len(symbol) > 5:
             raise HTTPException(status_code=400, detail="Invalid symbol format")
         
-        analyzer = RedditSentimentAnalyzer()
-        result = await analyzer.analyze_ticker_sentiment(symbol.upper(), days)
+        async with RedditSentimentAnalyzer() as analyzer:
+            result = await analyzer.analyze_ticker_sentiment(symbol.upper(), days)
         
         if not result:
             raise HTTPException(status_code=404, detail=f"No sentiment data found for {symbol}")
@@ -75,8 +75,8 @@ async def get_market_sentiment():
     """Restituisce una panoramica del sentiment di mercato basato su WSB."""
     try:
         logger.info("Fetching market sentiment overview")
-        analyzer = RedditSentimentAnalyzer()
-        result = await analyzer.get_wsb_daily_thread()
+        async with RedditSentimentAnalyzer() as analyzer:
+            result = await analyzer.get_wsb_daily_thread()
         
         if not result:
             raise HTTPException(status_code=500, detail="Failed to analyze market sentiment")
@@ -103,10 +103,9 @@ async def analyze_text_sentiment(text: str = Query(..., description="Testo da an
         if not text or len(text) < 10:
             raise HTTPException(status_code=400, detail="Text too short for analysis")
         
-        analyzer = RedditSentimentAnalyzer()
-        
-        tickers = analyzer.extract_tickers(text)
-        sentiment = analyzer.analyze_sentiment(text)
+        async with RedditSentimentAnalyzer() as analyzer:
+            tickers = analyzer.extract_tickers(text)
+            sentiment = analyzer.analyze_sentiment(text)
         
         return {
             "text_preview": text[:200] + "..." if len(text) > 200 else text,

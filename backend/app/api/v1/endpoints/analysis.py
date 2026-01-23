@@ -1,3 +1,4 @@
+import numpy as np
 from fastapi import APIRouter, HTTPException, Query
 from typing import Optional
 from datetime import datetime
@@ -28,7 +29,12 @@ def analyze_stock(
     period: str = Query("2y", description="Periodo (1d, 5d, 1mo, 3mo, 6mo, 1y, 2y, 5y, 10y, ytd, max)"),
     include_forecast: bool = Query(True, description="Includi previsioni"),
     forecast_days: int = Query(30, description="Giorni di previsione"),
-    forecast_model: str = Query("trend", description="Modello di previsione (trend, linear, rf)")
+    forecast_model: str = Query("trend", description="Modello di previsione (trend, linear, rf)"),
+    lookback_days: int = Query(30, description="Giorni di lookback per le features"),
+    test_split: float = Query(0.8, description="Percentuale di split train/test", ge=0.1, le=0.9),
+    n_estimators: int = Query(100, description="Numero di alberi per Random Forest"),
+    max_depth: int = Query(10, description="Profondità massima per Random Forest"),
+    recent_data_days: int = Query(90, description="Giorni per il calcolo del trend")
 ):
     """
     Analizza un simbolo azionario completo con:
@@ -75,18 +81,53 @@ def analyze_stock(
 
         # 7. Previsioni (se richieste)
         forecast = None
-        if include_forecast and len(df) >= 30:  # Richiede almeno 30 giorni di dati
+        if include_forecast and len(df) >= 30:
             try:
                 if forecast_model == "trend":
-                    forecast = simple_trend_forecast(df, forecast_days)
+                    forecast_result = simple_trend_forecast(df, forecast_days, recent_data_days)
                 elif forecast_model in ["linear", "rf"]:
-                    forecast = forecast_prices(df, forecast_days, forecast_model)
+                    forecast_result = forecast_prices(df, days=forecast_days, model=forecast_model, lookback_days=lookback_days, test_split=test_split, n_estimators=n_estimators, max_depth=max_depth)
                 else:
-                    forecast = simple_trend_forecast(df, forecast_days)  # Default
+                    forecast_result = simple_trend_forecast(df, forecast_days, recent_data_days)
 
-                # Converte in formato ForecastData
-                if forecast and 'dates' in forecast:
-                    forecast = ForecastData(**forecast)
+                if forecast_result and 'dates' in forecast_result:
+                    # Construct ForecastData with proper field mapping
+                    predicted_prices = forecast_result.get('predicted_prices', [])
+                    confidence_interval = forecast_result.get('confidence_interval')
+
+                    # Calculate confidence bounds if available
+                    if confidence_interval and isinstance(confidence_interval, list) and len(confidence_interval) == len(predicted_prices):
+                        confidence_lower = [max(0, p - ci) for p, ci in zip(predicted_prices, confidence_interval)]
+                        confidence_upper = [p + ci for p, ci in zip(predicted_prices, confidence_interval)]
+                    else:
+                        # Default confidence interval based on standard deviation of recent prices
+                        recent_prices = df['Close'].tail(30).values
+                        std_dev = np.std(recent_prices) if len(recent_prices) > 0 else 1
+                        confidence_lower = [max(0, p - std_dev * 0.1) for p in predicted_prices]
+                        confidence_upper = [p + std_dev * 0.1 for p in predicted_prices]
+
+                    # Calculate expected return and risk score
+                    current_price = df['Close'].iloc[-1] if not df.empty else 0
+                    if len(predicted_prices) > 0 and current_price > 0:
+                        final_price = predicted_prices[-1]
+                        expected_return = ((final_price - current_price) / current_price) * 100
+                        risk_score = std_dev / current_price * 100  # Risk as coefficient of variation
+                    else:
+                        expected_return = 0.0
+                        risk_score = 0.0
+
+                    forecast = ForecastData(
+                        symbol=symbol.upper(),
+                        model=forecast_result.get('model_type', forecast_model),
+                        forecast_days=forecast_days,
+                        dates=forecast_result.get('dates', []),
+                        predicted_prices=predicted_prices,
+                        confidence_lower=confidence_lower,
+                        confidence_upper=confidence_upper,
+                        expected_return=round(expected_return, 2),
+                        risk_score=round(risk_score, 2),
+                        trend_direction=forecast_result.get('trend_direction', 'SIDEWAYS')
+                    )
                 else:
                     forecast = None
             except Exception as e:
@@ -245,7 +286,12 @@ def get_stock_forecast(
     model: str = Query("trend", description="Modello (trend, linear, rf)"),
     start_date: Optional[str] = Query(None),
     end_date: Optional[str] = Query(None),
-    period: str = Query("2y")
+    period: str = Query("2y"),
+    lookback_days: int = Query(30, description="Giorni di lookback per le features"),
+    test_split: float = Query(0.8, description="Percentuale di split train/test", ge=0.1, le=0.9),
+    n_estimators: int = Query(100, description="Numero di alberi per Random Forest"),
+    max_depth: int = Query(10, description="Profondità massima per Random Forest"),
+    recent_data_days: int = Query(90, description="Giorni per il calcolo del trend")
 ):
     """
     Restituisce le previsioni per un simbolo.
@@ -264,11 +310,11 @@ def get_stock_forecast(
             )
 
         if model == "trend":
-            forecast = simple_trend_forecast(df, days)
+            forecast = simple_trend_forecast(df, days, recent_data_days)
         elif model in ["linear", "rf"]:
-            forecast = forecast_prices(df, days, model)
+            forecast = forecast_prices(df, days, model, lookback_days, test_split, n_estimators, max_depth)
         else:
-            forecast = simple_trend_forecast(df, days)
+            forecast = simple_trend_forecast(df, days, recent_data_days)
 
         return {
             "symbol": symbol.upper(),

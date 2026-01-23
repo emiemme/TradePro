@@ -59,7 +59,7 @@ def prepare_features(df: pd.DataFrame, lookback_days: int = 30) -> Tuple[np.ndar
         raise
 
 
-def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float]:
+def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float, float]:
     """
     Addestra un modello di regressione lineare.
 
@@ -69,7 +69,7 @@ def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: floa
         test_split: Percentuale per il training set
 
     Returns:
-        Tuple: (modello addestrato, accuracy_score)
+        Tuple: (modello addestrato, accuracy_score, mae)
     """
     try:
         # Split train/test
@@ -89,22 +89,19 @@ def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: floa
         # Valutazione
         y_pred = model.predict(X_test_scaled)
         mae = mean_absolute_error(y_test, y_pred)
-        rmse = np.sqrt(mean_squared_error(y_test, y_pred))
-
+        
         # Accuracy come 1 - (MAE / prezzo_medio)
-        avg_price = np.mean(y_test)
+        avg_price = np.mean(y_test) if len(y_test) > 0 else 1
         accuracy = max(0, 1 - (mae / avg_price))
 
-        logger.info(".2%")
-
-        return model, accuracy
+        return model, accuracy, mae
 
     except Exception as e:
         logger.error(f"Error training linear regression model: {str(e)}")
         raise
 
 
-def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float]:
+def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8, n_estimators: int = 100, max_depth: int = 10) -> Tuple[Any, float, float]:
     """
     Addestra un modello Random Forest.
 
@@ -112,9 +109,11 @@ def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 
         X: Features array
         y: Target array
         test_split: Percentuale per il training set
+        n_estimators: Numero di alberi nel Random Forest
+        max_depth: Profondità massima degli alberi
 
     Returns:
-        Tuple: (modello addestrato, accuracy_score)
+        Tuple: (modello addestrato, accuracy_score, mae)
     """
     try:
         # Split train/test
@@ -124,31 +123,37 @@ def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 
 
         # Training (Random Forest non richiede standardizzazione)
         model = RandomForestRegressor(
-            n_estimators=100,
+            n_estimators=n_estimators,
             random_state=42,
-            max_depth=10
+            max_depth=max_depth,
+            n_jobs=-1
         )
         model.fit(X_train, y_train)
 
         # Valutazione
         y_pred = model.predict(X_test)
         mae = mean_absolute_error(y_test, y_pred)
-        rmse = np.sqrt(mean_squared_error(y_test, y_pred))
-
+        
         # Accuracy come 1 - (MAE / prezzo_medio)
-        avg_price = np.mean(y_test)
+        avg_price = np.mean(y_test) if len(y_test) > 0 else 1
         accuracy = max(0, 1 - (mae / avg_price))
 
-        logger.info(".2%")
-
-        return model, accuracy
+        return model, accuracy, mae
 
     except Exception as e:
         logger.error(f"Error training random forest model: {str(e)}")
         raise
 
 
-def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'linear') -> Dict[str, Any]:
+def forecast_prices(
+    df: pd.DataFrame, 
+    days_ahead: int = 30, 
+    model_type: str = 'linear',
+    lookback_days: int = 30,
+    test_split: float = 0.8,
+    n_estimators: int = 100,
+    max_depth: int = 10
+) -> Dict[str, Any]:
     """
     Genera previsioni dei prezzi utilizzando modelli ML.
 
@@ -156,32 +161,36 @@ def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'l
         df: DataFrame con dati storici e indicatori
         days_ahead: Giorni da prevedere
         model_type: Tipo di modello ('linear', 'rf')
+        lookback_days: Giorni di lookback per le features
+        test_split: Percentuale di split train/test
+        n_estimators: Numero di alberi per Random Forest
+        max_depth: Profondità massima per Random Forest
 
     Returns:
         Dict con previsioni e metriche
     """
     try:
-        if df.empty or len(df) < 50:
+        # Fill NaN values to prevent errors in ML models
+        df = df.fillna(0)
+
+        if df.empty or len(df) < lookback_days + 10:
             raise ValueError("Insufficient data for forecasting")
 
         # Prepara features
-        X, y = prepare_features(df)
+        X, y = prepare_features(df, lookback_days)
 
         if len(X) == 0:
             raise ValueError("Could not prepare features for forecasting")
 
         # Scegli e addestra modello
         if model_type == 'rf':
-            model, accuracy = train_random_forest_model(X, y)
+            model, accuracy, mae = train_random_forest_model(X, y, test_split, n_estimators, max_depth)
         else:  # default linear
-            model, accuracy = train_linear_regression_model(X, y)
+            model, accuracy, mae = train_linear_regression_model(X, y, test_split)
 
         # Genera previsioni future
-        # Per semplicità, utilizziamo l'ultimo periodo disponibile per prevedere
         last_features = X[-1:]  # Prendi l'ultimo sample
 
-        # Crea previsioni per i prossimi giorni
-        # Nota: Questo è un approccio semplificato
         predictions = []
         current_features = last_features.copy()
 
@@ -189,7 +198,7 @@ def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'l
             if model_type == 'linear':
                 # Per linear regression, dobbiamo scalare le features
                 scaler = StandardScaler()
-                scaler.fit(X)  # Fit su tutto il dataset
+                scaler.fit(X)
                 scaled_features = scaler.transform(current_features)
                 pred = model.predict(scaled_features)[0]
             else:
@@ -197,21 +206,16 @@ def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'l
 
             predictions.append(pred)
 
-            # Aggiorna features per il prossimo giorno (semplificato)
-            # In un'implementazione reale, dovremmo aggiornare tutte le features
+            # Aggiorna features per il prossimo giorno
             current_features = np.roll(current_features, -1)
-            current_features[0, -1] = pred  # Aggiorna solo il prezzo di chiusura
+            current_features[0, -1] = pred
 
         # Genera date future
         last_date = df.index[-1]
-        future_dates = []
-        for i in range(1, days_ahead + 1):
-            future_date = last_date + timedelta(days=i)
-            future_dates.append(future_date.strftime('%Y-%m-%d'))
+        future_dates = [ (last_date + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(1, days_ahead + 1) ]
 
-        # Calcola intervallo di confidenza (semplificato)
-        std_dev = np.std(y[-30:]) if len(y) >= 30 else np.std(y)
-        confidence_interval = [std_dev * 0.5] * days_ahead  # Intervallo fisso semplificato
+        # Calcola intervallo di confidenza basato su MAE
+        confidence_interval = [mae * 1.96] * days_ahead  # Approssimazione 95% CI
 
         return {
             'dates': future_dates,
@@ -237,13 +241,14 @@ def forecast_prices(df: pd.DataFrame, days_ahead: int = 30, model_type: str = 'l
         }
 
 
-def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30) -> Dict[str, Any]:
+def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30, recent_data_days: int = 90) -> Dict[str, Any]:
     """
     Previsione semplice basata su trend lineare degli ultimi dati.
 
     Args:
         df: DataFrame con dati storici
         days_ahead: Giorni da prevedere
+        recent_data_days: Giorni da usare per calcolare il trend
 
     Returns:
         Dict con previsioni semplici
@@ -252,9 +257,12 @@ def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30) -> Dict[str, A
         if df.empty or len(df) < 10:
             raise ValueError("Insufficient data for trend forecast")
 
-        # Usa gli ultimi 90 giorni per calcolare il trend
-        recent_data = df.tail(90)
+        # Usa gli ultimi N giorni per calcolare il trend
+        recent_data = df.tail(recent_data_days)
         prices = recent_data['Close'].values
+        
+        if len(prices) < 2:
+             raise ValueError("Not enough data points for trend calculation")
 
         # Regressione lineare semplice
         X = np.arange(len(prices)).reshape(-1, 1)
@@ -269,14 +277,11 @@ def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30) -> Dict[str, A
 
         # Date future
         last_date = df.index[-1]
-        future_dates = []
-        for i in range(1, days_ahead + 1):
-            future_date = last_date + timedelta(days=i)
-            future_dates.append(future_date.strftime('%Y-%m-%d'))
+        future_dates = [ (last_date + timedelta(days=i)).strftime('%Y-%m-%d') for i in range(1, days_ahead + 1) ]
 
         # Calcola slope del trend
         slope = model.coef_[0]
-        trend_direction = "UPWARD" if slope > 0 else "DOWNWARD"
+        trend_direction = "UPWARD" if slope > 0 else "DOWNWARD" if slope < 0 else "FLAT"
 
         # R-squared come misura di goodness of fit
         r_squared = model.score(X, y)
@@ -284,7 +289,7 @@ def simple_trend_forecast(df: pd.DataFrame, days_ahead: int = 30) -> Dict[str, A
         return {
             'dates': future_dates,
             'predicted_prices': [round(p, 2) for p in predictions],
-            'confidence_interval': None,  # Non calcolato per semplicità
+            'confidence_interval': None,
             'model_accuracy': round(r_squared * 100, 2),
             'model_type': 'trend_linear',
             'forecast_period_days': days_ahead,

@@ -3,7 +3,7 @@
     import { onMount } from "svelte";
     import { getCandlestickData } from '$lib/api/charts';
     import { getTickerSentiment, getTrendingTickers } from '$lib/api/reddit';
-    import { getIndicators, getValuation, getScore, getForecast } from '$lib/api/analysis';
+    import { getIndicators, getValuation, getScore, getForecast, getCompleteAnalysis } from '$lib/api/analysis';
 
     let symbol = '';
     let loading = true;
@@ -56,53 +56,143 @@
         loading = true;
         analysisLoading = true;
         try {
-            const [indicators, valuation, score, forecast] = await Promise.all([
-                getIndicators(symbol).catch(() => null),
-                getValuation(symbol).catch(() => null),
-                getScore(symbol).catch(() => null),
-                getForecast(symbol).catch(() => null)
-            ]);
+            // Prima prova a ottenere l'analisi completa con dati reali
+            let completeAnalysis = null;
+            try {
+                completeAnalysis = await getCompleteAnalysis(symbol, {
+                    period: '1d',
+                    include_forecast: true,
+                    forecast_days: 30,
+                    forecast_model: 'trend'
+                });
+            } catch (error) {
+                console.warn('Analisi completa non disponibile, uso dati separati:', error);
+            }
 
-            indicatorsData = indicators;
-            valuationData = valuation;
-            scoreData = score;
-            forecastData = forecast;
+            // Se abbiamo dati completi reali, li usiamo
+            if (completeAnalysis) {
+                analysisData = {
+                    symbol: completeAnalysis.symbol,
+                    name: getCompanyName(completeAnalysis.symbol),
+                    price: completeAnalysis.last_price?.toFixed(2) || 'N/A',
+                    change: completeAnalysis.price_change?.toFixed(2) || '0.00',
+                    changePercent: completeAnalysis.price_change_percent?.toFixed(2) || '0.00',
+                    score: completeAnalysis.scoring?.overall_score || 71,
+                    valuation: completeAnalysis.valuation ? {
+                        pe: completeAnalysis.valuation.pe_ratio?.toFixed(2) || '--',
+                        pb: completeAnalysis.valuation.pb_ratio?.toFixed(2) || '--',
+                        ps: completeAnalysis.valuation.ps_ratio?.toFixed(2) || '--',
+                        marketCap: completeAnalysis.market_cap ? (completeAnalysis.market_cap / 1000000000).toFixed(1) + 'B' : '--',
+                        dividend: completeAnalysis.valuation.dividend_yield?.toFixed(2) || '--',
+                    } : {
+                        pe: '--',
+                        pb: '--',
+                        ps: '--',
+                        marketCap: '--',
+                        dividend: '--',
+                    },
+                    indicators: completeAnalysis.indicators || {
+                        rsi: '--',
+                        macd: '--',
+                        sma20: '--',
+                        sma50: '--',
+                    },
+                    forecast: completeAnalysis.forecast && completeAnalysis.forecast.expected_return ? {
+                        nextWeek: ((completeAnalysis.forecast.expected_return / 30) * 7).toFixed(2),
+                        nextMonth: completeAnalysis.forecast.expected_return.toFixed(2),
+                        nextQuarter: (completeAnalysis.forecast.expected_return * 3).toFixed(2),
+                    } : {
+                        nextWeek: '--',
+                        nextMonth: '--',
+                        nextQuarter: '--',
+                    },
+                    recommendation: completeAnalysis.scoring?.recommendation || 'HOLD'
+                };
 
-            analysisData = {
-                symbol,
-                name: getCompanyName(symbol),
-                price: (Math.random() * 500 + 50).toFixed(2),
-                change: (Math.random() * 10 - 5).toFixed(2),
-                changePercent: (Math.random() * 5 - 2.5).toFixed(2),
-                score: score?.total_score || Math.floor(Math.random() * 30 + 70),
-                valuation: valuation || {
-                    pe: (Math.random() * 40 + 10).toFixed(2),
-                    pb: (Math.random() * 10 + 1).toFixed(2),
-                    ps: (Math.random() * 15 + 1).toFixed(2),
-                    marketCap: (Math.random() * 2000 + 100).toFixed(0) + 'B',
-                    dividend: (Math.random() * 4).toFixed(2),
-                },
-                indicators: indicators || {
-                    rsi: (Math.random() * 100).toFixed(2),
-                    macd: (Math.random() * 5 - 2.5).toFixed(2),
-                    sma20: (Math.random() * 500 + 50).toFixed(2),
-                    sma50: (Math.random() * 500 + 50).toFixed(2),
-                },
-                forecast: forecast && forecast.expected_return ? {
-                    nextWeek: ((forecast.expected_return / 7) * 7).toFixed(2),
-                    nextMonth: forecast.expected_return.toFixed(2),
-                    nextQuarter: (forecast.expected_return * 3).toFixed(2),
-                } : {
-                    nextWeek: (Math.random() * 20 - 10).toFixed(2),
-                    nextMonth: (Math.random() * 30 - 15).toFixed(2),
-                    nextQuarter: (Math.random() * 40 - 20).toFixed(2),
-                },
-                recommendation: score?.recommendation || (Math.random() > 0.5 ? 'BUY' : Math.random() > 0.5 ? 'HOLD' : 'SELL')
-            };
+                // Salva anche i dati separati per compatibilità
+                indicatorsData = completeAnalysis.indicators;
+                valuationData = completeAnalysis.valuation;
+                scoreData = completeAnalysis.scoring;
+                forecastData = completeAnalysis.forecast;
+
+            } else {
+                // Fallback: usa dati separati come prima
+                const [indicators, valuation, score, forecast] = await Promise.all([
+                    getIndicators(symbol).catch(() => null),
+                    getValuation(symbol).catch(() => null),
+                    getScore(symbol).catch(() => null),
+                    getForecast(symbol).catch(() => null)
+                ]);
+
+                indicatorsData = indicators;
+                valuationData = valuation;
+                scoreData = score;
+                forecastData = forecast;
+
+                analysisData = {
+                    symbol,
+                    name: getCompanyName(symbol),
+                    price: 'N/A', // Nessun dato reale disponibile
+                    change: '0.00',
+                    changePercent: '0.00',
+                    score: score?.overall_score || 70,
+                    valuation: valuation || {
+                        pe: '--',
+                        pb: '--',
+                        ps: '--',
+                        marketCap: '--',
+                        dividend: '--',
+                    },
+                    indicators: indicators || {
+                        rsi: '--',
+                        macd: '--',
+                        sma20: '--',
+                        sma50: '--',
+                    },
+                    forecast: forecast && forecast.expected_return ? {
+                        nextWeek: ((forecast.expected_return / 30) * 7).toFixed(2),
+                        nextMonth: forecast.expected_return.toFixed(2),
+                        nextQuarter: (forecast.expected_return * 3).toFixed(2),
+                    } : {
+                        nextWeek: '--',
+                        nextMonth: '--',
+                        nextQuarter: '--',
+                    },
+                    recommendation: score?.recommendation || 'HOLD'
+                };
+            }
 
             await loadRedditData();
         } catch (error) {
             console.error('Errore nel caricamento:', error);
+            // In caso di errore completo, mostra dati vuoti
+            analysisData = {
+                symbol,
+                name: getCompanyName(symbol),
+                price: 'N/A',
+                change: '0.00',
+                changePercent: '0.00',
+                score: 70,
+                valuation: {
+                    pe: '--',
+                    pb: '--',
+                    ps: '--',
+                    marketCap: '--',
+                    dividend: '--',
+                },
+                indicators: {
+                    rsi: '--',
+                    macd: '--',
+                    sma20: '--',
+                    sma50: '--',
+                },
+                forecast: {
+                    nextWeek: '--',
+                    nextMonth: '--',
+                    nextQuarter: '--',
+                },
+                recommendation: 'HOLD'
+            };
         } finally {
             loading = false;
             analysisLoading = false;

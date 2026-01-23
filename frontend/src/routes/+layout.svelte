@@ -30,6 +30,7 @@
     <div class="nav-right">
         {#if $user}
             <span class="welcome">Ciao, {$user.username || $user.email}</span>
+            <a href="/dashboard" class="nav-link">📊 Dashboard</a>
             <a href="/search" class="nav-link">🔍 Cerca</a>
             <button on:click={handleLogout} class="logout-btn">Logout</button>
         {:else}
@@ -43,6 +44,7 @@
     <button class="close-btn" on:click={toggleSidebar}>✕</button>
     <a href="/" class="nav-link" on:click={toggleSidebar}>🏠 Home</a>
     {#if $user}
+        <a href="/dashboard" class="nav-link" on:click={toggleSidebar}>📊 Dashboard</a>
         <a href="/search" class="nav-link" on:click={toggleSidebar}>🔍 Cerca Stock</a>
         <button on:click={() => { handleLogout(); toggleSidebar(); }} class="nav-link logout-link">🚪 Logout</button>
     {:else}

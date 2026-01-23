@@ -103,10 +103,14 @@ def get_indicator_summary(df: pd.DataFrame) -> Dict[str, Any]:
     try:
         latest = df.iloc[-1]
 
-        return {
+        # Calculate string signals
+        signals = get_technical_signals(df)
+
+        summary = {
             'rsi': latest.get('rsi'),
+            'rsi_signal': signals.get('rsi', 'neutral').lower(),
             'macd': latest.get('macd'),
-            'macd_signal': latest.get('macd_signal'),
+            'macd_signal': signals.get('macd', 'neutral').lower(),
             'macd_histogram': latest.get('macd_histogram'),
             'sma_20': latest.get('sma_20'),
             'sma_50': latest.get('sma_50'),
@@ -121,6 +125,13 @@ def get_indicator_summary(df: pd.DataFrame) -> Dict[str, Any]:
             'williams_r': latest.get('williams_r'),
             'atr': latest.get('atr'),
         }
+
+        # Sostituisce NaN con None per la serializzazione JSON
+        for key, value in summary.items():
+            if isinstance(value, (float, np.floating)) and np.isnan(value):
+                summary[key] = None
+
+        return summary
 
     except Exception as e:
         logger.error(f"Error getting indicator summary: {str(e)}")

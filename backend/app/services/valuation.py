@@ -79,6 +79,10 @@ def calculate_fundamental_ratios(symbol: str) -> Dict[str, Any]:
         revenue_growth = info.get('revenueGrowth')
         if revenue_growth:
             ratios['revenue_growth'] = round(revenue_growth * 100, 2)
+        
+        for key, value in ratios.items():
+            if isinstance(value, (float, np.floating)) and np.isnan(value):
+                ratios[key] = None
 
         return ratios
 
@@ -249,6 +253,20 @@ def get_fair_value_assessment(symbol: str) -> Dict[str, Any]:
         # Multiples-based valuation
         fundamentals = calculate_fundamental_ratios(symbol)
         assessment['fundamentals'] = fundamentals
+
+        # Clean NaN values before returning
+        for key, value in assessment.items():
+            if isinstance(value, dict):
+                for sub_key, sub_value in value.items():
+                    if isinstance(sub_value, dict):
+                        for item_key, item_value in sub_value.items():
+                             if isinstance(item_value, (float, np.floating)) and np.isnan(item_value):
+                                sub_value[item_key] = None
+                    elif isinstance(sub_value, (float, np.floating)) and np.isnan(sub_value):
+                        value[sub_key] = None
+            elif isinstance(value, (float, np.floating)) and np.isnan(value):
+                assessment[key] = None
+
 
         return assessment
 

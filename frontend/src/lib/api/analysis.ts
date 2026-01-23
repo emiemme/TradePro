@@ -33,7 +33,7 @@ export interface ValuationData {
 }
 
 export interface ScoreData {
-    total_score: number;
+    overall_score: number;
     grade: string;
     recommendation: string;
     scores?: {
@@ -84,10 +84,94 @@ export async function getScore(symbol: string): Promise<ScoreData> {
     return data.scoring;
 }
 
-export async function getForecast(symbol: string, days: number = 30, model: string = 'trend'): Promise<ForecastData> {
-    const response = await fetch(`${API_BASE}/${symbol}/forecast?days=${days}&model=${model}`);
+export interface CompleteAnalysisData {
+    symbol: string;
+    last_price: number;
+    price_change: number;
+    price_change_percent: number;
+    volume?: number;
+    market_cap?: number;
+    indicators: IndicatorsData;
+    valuation?: ValuationData;
+    scoring?: ScoreData;
+    forecast?: ForecastData;
+    last_updated: string;
+}
+
+export async function getCompleteAnalysis(
+    symbol: string,
+    options: {
+        period?: string;
+        include_forecast?: boolean;
+        forecast_days?: number;
+        forecast_model?: string;
+    } = {}
+): Promise<CompleteAnalysisData> {
+    const {
+        period = '1d',
+        include_forecast = true,
+        forecast_days = 30,
+        forecast_model = 'trend'
+    } = options;
+
+    const requestBody = {
+        period,
+        include_forecast,
+        forecast_days,
+        forecast_model
+    };
+
+    const response = await fetch(`${API_BASE}/${symbol}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody)
+    });
+
     if (!response.ok) {
-        throw new Error(`Failed to fetch forecast for ${symbol}`);
+        throw new Error(`Failed to fetch complete analysis for ${symbol}`);
+    }
+    const data = await response.json();
+    return data;
+}
+
+export async function getForecast(
+    symbol: string,
+    options: {
+        days?: number;
+        model?: string;
+        lookback_days?: number;
+        test_split?: number;
+        n_estimators?: number;
+        max_depth?: number;
+        recent_data_days?: number;
+    } = {}
+): Promise<ForecastData> {
+    const {
+        days = 30,
+        model = 'trend',
+        lookback_days,
+        test_split,
+        n_estimators,
+        max_depth,
+        recent_data_days,
+    } = options;
+
+    const params = new URLSearchParams({
+        days: days.toString(),
+        model,
+    });
+
+    if (lookback_days) params.append('lookback_days', lookback_days.toString());
+    if (test_split) params.append('test_split', test_split.toString());
+    if (n_estimators) params.append('n_estimators', n_estimators.toString());
+    if (max_depth) params.append('max_depth', max_depth.toString());
+    if (recent_data_days) params.append('recent_data_days', recent_data_days.toString());
+
+    const response = await fetch(`${API_BASE}/${symbol}/forecast?${params.toString()}`);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch forecast for ${symbol}: ${params.toString()}`);
     }
     const data = await response.json();
     return data.forecast;

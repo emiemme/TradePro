@@ -8,9 +8,20 @@
     let errorMessage = "";
     let loading = false;
 
+    const validateEmail = (email) => {
+        const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         errorMessage = "";
+        
+        if (!validateEmail(email)) {
+            errorMessage = "Inserisci un indirizzo email valido.";
+            return;
+        }
+
         loading = true;
 
         try {

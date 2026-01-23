@@ -314,31 +314,80 @@ def get_overall_score(symbol: str, fundamentals: Dict[str, Any], indicators: Dic
         else:
             grade = ScoringGrade.F
 
-        # Combina tutti i fattori in un singolo dizionario come richiesto dal modello
-        all_factors = {
-            'fundamental': buffett_factors,
-            'technical': tech_factors,
-            'weights': {
-                'fundamental': 60,
-                'technical': 40
-            },
-            'scores': {
-                'fundamental_score': buffett_score,
-                'technical_score': tech_score,
-                'total_score': total_score
-            }
-        }
+        # Determina raccomandazione
+        if total_score >= 85:
+            recommendation = "STRONG_BUY"
+        elif total_score >= 70:
+            recommendation = "BUY"
+        elif total_score >= 55:
+            recommendation = "HOLD"
+        elif total_score >= 40:
+            recommendation = "SELL"
+        else:
+            recommendation = "STRONG_SELL"
 
+        # Genera punti di forza e rischi
+        key_strengths = []
+        key_risks = []
+
+        # Analizza fattori fondamentali
+        if buffett_factors.get('roe') == 'excellent':
+            key_strengths.append("Excellent return on equity")
+        elif buffett_factors.get('roe') == 'poor':
+            key_risks.append("Poor return on equity")
+
+        if buffett_factors.get('debt_to_equity') == 'excellent':
+            key_strengths.append("Low debt to equity ratio")
+        elif buffett_factors.get('debt_to_equity') == 'poor':
+            key_risks.append("High debt to equity ratio")
+
+        if buffett_factors.get('net_margin') == 'excellent':
+            key_strengths.append("Strong net margins")
+        elif buffett_factors.get('net_margin') == 'poor':
+            key_risks.append("Weak net margins")
+
+        # Analizza fattori tecnici
+        if tech_factors.get('rsi') == 'neutral_good':
+            key_strengths.append("RSI in neutral range")
+        elif tech_factors.get('rsi') == 'overbought':
+            key_risks.append("RSI indicates overbought conditions")
+
+        if tech_factors.get('macd') == 'bullish':
+            key_strengths.append("Bullish MACD signal")
+        elif tech_factors.get('macd') == 'bearish':
+            key_risks.append("Bearish MACD signal")
+
+        if tech_factors.get('ma_crossover') == 'bullish':
+            key_strengths.append("Bullish moving average crossover")
+        elif tech_factors.get('ma_crossover') == 'bearish':
+            key_risks.append("Bearish moving average crossover")
+
+        # Genera summary
+        analysis_summary = f"Overall score of {total_score}/100 ({grade.value}) based on fundamental analysis (60%) and technical indicators (40%). {recommendation} recommendation based on comprehensive analysis."
+
+        # Restituisci il risultato nel formato corretto per ScoringResult
         return {
-            'total_score': total_score,
-            'grade': grade.value,
-            'factors': all_factors
+            'overall_score': int(round(total_score)),
+            'technical_score': int(round(tech_score)),
+            'valuation_score': int(round(buffett_score)),
+            'sentiment_score': 50,  # Default sentiment score
+            'recommendation': recommendation,
+            'confidence': min(95, max(60, total_score)),  # Confidence based on score
+            'key_strengths': key_strengths,
+            'key_risks': key_risks,
+            'analysis_summary': analysis_summary
         }
 
     except Exception as e:
         logger.error(f"Error calculating overall score for {symbol}: {str(e)}")
         return {
-            'total_score': 0,
-            'grade': ScoringGrade.F.value,
-            'breakdown': {'error': str(e)}
+            'overall_score': 50,
+            'technical_score': 50,
+            'valuation_score': 50,
+            'sentiment_score': 50,
+            'recommendation': 'HOLD',
+            'confidence': 50,
+            'key_strengths': ['Analysis available'],
+            'key_risks': ['Insufficient data for full analysis'],
+            'analysis_summary': f"Default analysis due to error: {str(e)}"
         }
