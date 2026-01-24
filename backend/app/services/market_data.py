@@ -2,8 +2,13 @@ import yfinance as yf
 import pandas as pd
 from datetime import datetime, timedelta
 from typing import Optional, Tuple
+import requests
+import requests_cache
 from app.core.logging import logger
 from app.core.config import settings
+
+# Install requests-cache for yfinance
+requests_cache.install_cache('yfinance_cache')
 
 
 def get_stock_data(symbol: str, start_date: Optional[str] = None, end_date: Optional[str] = None, period: str = "2y") -> pd.DataFrame:
@@ -119,3 +124,37 @@ def validate_symbol(symbol: str) -> bool:
         return 'symbol' in info or len(info) > 0
     except:
         return False
+
+
+def get_sp500_symbols() -> list[str]:
+    """
+    Ottiene la lista dei simboli S&P 500 da Wikipedia.
+
+    Returns:
+        Una lista di simboli (stringhe).
+    """
+    try:
+        logger.info("Downloading S&P 500 symbol list from Wikipedia...")
+        url = 'https://en.wikipedia.org/wiki/List_of_S%26P_500_companies'
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()  # Raise an exception for HTTP errors
+        
+        tables = pd.read_html(response.text, attrs={'id': 'constituents'})
+        if not tables:
+            logger.error("Could not find the S&P 500 constituents table on Wikipedia.")
+            return []
+        
+        df = tables[0]
+        # La colonna 'Symbol' contiene i ticker
+        symbols = df['Symbol'].tolist()
+        
+        # Alcuni simboli potrebbero avere un punto (es. 'BRK.B'), che yfinance preferisce come trattino ('BRK-B')
+        symbols = [s.replace('.', '-') for s in symbols]
+        
+        logger.info(f"Successfully downloaded {len(symbols)} S&P 500 symbols.")
+        return symbols
+
+    except Exception as e:
+        logger.error(f"Error downloading S&P 500 symbols: {str(e)}")
+        raise Exception(f"Errore nel download della lista S&P 500: {str(e)}")

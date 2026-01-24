@@ -176,3 +176,26 @@ export async function getForecast(
     const data = await response.json();
     return data.forecast;
 }
+
+
+export interface StockRecommendation {
+    symbol: string;
+    recommendation: string;
+    overall_score: number;
+    confidence: number;
+    execution_date: string; // Changed to string for frontend display
+}
+
+export async function scanSP500(recommendationType: string = 'ALL'): Promise<StockRecommendation[]> {
+    const params = new URLSearchParams();
+    if (recommendationType !== 'ALL') {
+        params.append('recommendation_filter', recommendationType);
+    }
+    const response = await fetch(`${API_BASE}/scan/sp500?${params.toString()}`);
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.detail || `Failed to fetch S&P 500 scan results`);
+    }
+    const data = await response.json();
+    return data;
+}

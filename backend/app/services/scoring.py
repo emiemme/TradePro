@@ -372,7 +372,7 @@ def get_overall_score(symbol: str, fundamentals: Dict[str, Any], indicators: Dic
             'valuation_score': int(round(buffett_score)),
             'sentiment_score': 50,  # Default sentiment score
             'recommendation': recommendation,
-            'confidence': min(95, max(60, total_score)),  # Confidence based on score
+            'confidence': min(95, max(30, total_score)),  # Confidence based on score
             'key_strengths': key_strengths,
             'key_risks': key_risks,
             'analysis_summary': analysis_summary

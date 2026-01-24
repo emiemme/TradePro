@@ -161,6 +161,15 @@ class ScoringResult(BaseModel):
     analysis_summary: str
 
 
+# Stock Recommendation Schema
+class StockRecommendation(BaseModel):
+    symbol: str
+    recommendation: str
+    overall_score: int
+    confidence: float
+    execution_date: datetime
+
+
 # Forecast Schemas
 class ForecastData(BaseModel):
     symbol: str

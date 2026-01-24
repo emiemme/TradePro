@@ -3,6 +3,7 @@
     import { goto } from "$app/navigation";
     import { user, auth } from "$lib/stores/auth.js";
     import { getTrendingTickers, getMarketSentiment } from "$lib/api/reddit.js";
+    import { scanSP500 } from "$lib/api/analysis";
 
     let ticker = "";
     let recentTickers = [];
@@ -12,13 +13,18 @@
     let loading = false;
     let rankingsLoading = true;
 
+    let recommendations = [];
+    let scanning = false;
+    let scanError = null;
+    let selectedRecommendationFilter = 'ALL'; // New state variable for the filter
+    let executionDate = null; // New state variable for execution date
+
     onMount(() => {
         if (!$auth.isAuthenticated) {
             goto("/login");
             return;
         }
 
-        // Load recent tickers
         const stored = localStorage.getItem('search_history');
         if (stored) {
             searchHistory = JSON.parse(stored);
@@ -26,6 +32,7 @@
         recentTickers = searchHistory;
 
         loadRankings();
+        handleScan(); // Load recommendations on mount
     });
 
     async function loadRankings() {
@@ -37,6 +44,26 @@
             console.error('Errore caricamento rankings:', error);
         } finally {
             rankingsLoading = false;
+        }
+    }
+
+    async function handleScan() {
+        scanning = true;
+        scanError = null;
+        recommendations = [];
+        executionDate = null; // Reset execution date on new scan
+        try {
+            const fetchedRecommendations = await scanSP500(selectedRecommendationFilter);
+            recommendations = fetchedRecommendations;
+            if (recommendations.length > 0) {
+                // Assuming all recommendations have the same execution_date
+                executionDate = new Date(recommendations[0].execution_date).toLocaleDateString();
+            }
+        } catch (error) {
+            console.error('Errore durante la scansione S&P 500:', error);
+            scanError = error.message;
+        } finally {
+            scanning = false;
         }
     }
 
@@ -71,6 +98,12 @@
         if (label === 'BULLISH') return '#00cc00';
         if (label === 'BEARISH') return '#ff4444';
         return '#ff7f00';
+    }
+
+    function getRecommendationClass(recommendation) {
+        if (recommendation === 'STRONG_BUY') return 'strong-buy';
+        if (recommendation === 'STRONG_SELL') return 'strong-sell';
+        return '';
     }
 </script>
 
@@ -140,34 +173,58 @@
             </div>
         </section>
 
-        <!-- Daily Rankings Section -->
+ <!-- Recommendations Section -->
         <section class="rankings-section card">
             <div class="rankings-header">
-                <h2>📊 Today's Top Movers</h2>
-                <span class="source">📱 WallStreetBets</span>
+                <h2>Consigli del Giorno</h2>
+                <span class="source">S&P 500</span>
             </div>
 
-            {#if rankingsLoading}
+            <button onclick={handleScan} class="scan-btn" disabled={scanning}>
+                {scanning ? 'Scansione in corso...' : 'Avvia Scansione S&P 500'}
+            </button>
+            <div class="filter-controls">
+                <label for="recommendationFilter">Filtra:</label>
+                <select id="recommendationFilter" bind:value={selectedRecommendationFilter} disabled={scanning}>
+                    <option value="ALL">Tutte le raccomandazioni</option>
+                    <option value="STRONG_BUY">Solo STRONG BUY</option>
+                    <option value="STRONG_SELL">Solo STRONG SELL</option>
+                </select>
+            </div>
+            {#if executionDate}
+                <p class="execution-date">Ultima esecuzione: {executionDate}</p>
+            {/if}
+
+            {#if scanning}
                 <div class="loading">
                     <div class="spinner"></div>
-                    <p>Caricamento classifiche...</p>
+                    <p>Scansione S&P 500 in corso... (potrebbe richiedere un minuto)</p>
                 </div>
-            {:else if trendingData.length > 0}
+            {:else if scanError}
+                <div class="no-data error">
+                    <p>Si è verificato un errore: {scanError}</p>
+                </div>
+            {:else if recommendations.length > 0}
                 <div class="rankings-list">
-                    {#each trendingData as item, i}
-                        <div class="ranking-item" onclick={() => quickSearch(item.ticker)}>
+                    {#each recommendations as item, i}
+                        <div class="ranking-item" onclick={() => quickSearch(item.symbol)}>
                             <span class="rank">#{i + 1}</span>
-                            <span class="ticker">{item.ticker}</span>
-                            <span class="mentions">{item.mentions} menzioni</span>
-                            <span class="sentiment" class:positive={item.avg_sentiment > 0} class:negative={item.avg_sentiment < 0}>
-                                {item.avg_sentiment > 0 ? '+' : ''}{item.avg_sentiment}
+                            <span class="ticker">{item.symbol}</span>
+                            <span class="recommendation {getRecommendationClass(item.recommendation)}">
+                                {item.recommendation.replace('_', ' ')}
+                            </span>
+                            <span class="score">
+                                Score: {item.overall_score}
+                            </span>
+                            <span class="confidence">
+                                Conf: {item.confidence.toFixed(1)}%
                             </span>
                         </div>
                     {/each}
                 </div>
             {:else}
                 <div class="no-data">
-                    <p>Dati non disponibili</p>
+                    <p>Nessuna raccomandazione trovata. Avvia una nuova scansione.</p>
                 </div>
             {/if}
         </section>
@@ -539,5 +596,171 @@
         text-align: center;
         color: #888;
         padding: 1rem;
+    }
+
+    .scan-btn {
+        display: block;
+        width: 100%;
+        padding: 0.85rem 1.5rem;
+        margin-bottom: 1.5rem;
+        background: #ff7f00;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .scan-btn:hover:not(:disabled) {
+        background: #e66f00;
+    }
+
+    .scan-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .ranking-item .recommendation {
+        font-weight: 600;
+        margin-right: 1rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: #fff;
+        width: 120px;
+        text-align: center;
+    }
+
+    .ranking-item .recommendation.strong-buy {
+        background-color: #009900;
+    }
+
+    .ranking-item .recommendation.strong-sell {
+        background-color: #cc3333;
+    }
+
+    .ranking-item .score {
+        color: #aaa;
+        font-size: 0.9rem;
+        margin-right: 1rem;
+        width: 100px;
+    }
+
+    .ranking-item .confidence {
+        color: #aaa;
+        font-size: 0.9rem;
+        width: 90px;
+    }
+
+    .no-data.error p {
+        color: #ff4444;
+    }
+
+    .filter-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        color: #fff;
+    }
+
+    .filter-controls label {
+        font-size: 0.9rem;
+        color: #888;
+    }
+
+    .filter-controls select {
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        border: 1px solid #333;
+        background-color: #0a0a0a;
+        color: #fff;
+        font-size: 0.9rem;
+        cursor: pointer;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23cccccc%22%20d%3D%22M287%20169.1l-118%20118c-4.5%204.5-10.6%207-17%207s-12.5-2.5-17-7l-118-118c-4.4-4.4-6.9-10.4-6.9-16.9s2.5-12.5%206.9-17c9.3-9.3%2024.4-9.3%2033.7%200l98.3%2098.3%2098.3-98.3c9.3-9.3%2024.4-9.3%2033.7%200%204.5%204.5%207%2010.6%207%2017s-2.5%2012.5-7%2017z%22%2F%3E%3C%2Fsvg%3E');
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 0.7rem auto;
+    }
+
+    .filter-controls select:focus {
+        outline: none;
+        border-color: #ff7f00;
+    }
+
+    .filter-controls select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .checkbox-container {
+        display: block;
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 0;
+        cursor: pointer;
+        font-size: 0.9rem;
+        user-select: none;
+        color: #fff;
+    }
+
+    .checkbox-container input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+
+    .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        width: 18px;
+        background-color: #333;
+        border: 1px solid #555;
+        border-radius: 3px;
+    }
+
+    .checkbox-container input:checked ~ .checkmark {
+        background-color: #ff7f00;
+        border-color: #ff7f00;
+    }
+
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    .checkbox-container input:checked ~ .checkmark:after {
+        display: block;
+    }
+
+    .checkbox-container .checkmark:after {
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg);
+    }
+
+    .execution-date {
+        font-size: 0.85rem;
+        color: #888;
+        margin-top: -0.5rem;
+        margin-bottom: 1rem;
+        text-align: right;
     }
 </style>

@@ -41,3 +41,9 @@ class ForecastModel(str, Enum):
     LINEAR_REGRESSION = "linear_regression"
     RANDOM_FOREST = "random_forest"
     LSTM = "lstm"
+
+
+class RecommendationType(str, Enum):
+    STRONG_BUY = "STRONG_BUY"
+    STRONG_SELL = "STRONG_SELL"
+    ALL = "ALL"

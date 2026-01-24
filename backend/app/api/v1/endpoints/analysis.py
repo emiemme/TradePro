@@ -1,7 +1,7 @@
 import numpy as np
 from fastapi import APIRouter, HTTPException, Query
-from typing import Optional
-from datetime import datetime
+from typing import Optional, List
+from datetime import datetime # Import date
 from app.models.schemas import (
     MarketDataRequest,
     AnalysisResponse,
@@ -9,14 +9,17 @@ from app.models.schemas import (
     IndicatorData,
     ValuationMetrics,
     ScoringResult,
-    ForecastData
+    ForecastData,
+    StockRecommendation
 )
-from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol
+from app.models.enums import RecommendationType
+from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol, get_sp500_symbols
 from app.services.indicators import compute_indicators, get_indicator_summary, get_technical_signals
 from app.services.valuation import calculate_fundamental_ratios
 from app.services.scoring import get_overall_score
 from app.services.forecasting import forecast_prices, simple_trend_forecast
 from app.core.logging import logger
+from app.services.database import db_service # Import db_service
 
 router = APIRouter()
 
@@ -159,6 +162,88 @@ def analyze_stock(
         raise HTTPException(
             status_code=500,
             detail=f"Analysis failed for symbol '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/scan/sp500", response_model=List[StockRecommendation])
+async def scan_sp500(
+    limit: int = Query(100, description="Limit the number of symbols to scan to avoid long requests."),
+    recommendation_filter: Optional[RecommendationType] = Query(RecommendationType.ALL, description="Filter by recommendation type (STRONG_BUY, STRONG_SELL, ALL)"),
+    force_rescan: bool = Query(False, description="Force a rescan of S&P 500 symbols, bypassing cache.")
+):
+    """
+    Scans the S&P 500 for stocks with STRONG_BUY or STRONG_SELL recommendations.
+    """
+    try:
+        current_datetime = datetime.now()
+        
+        # 1. Try to load from cache (database)
+        if not force_rescan:
+            cached_recommendations = await db_service.get_sp500_recommendations(current_datetime)
+            if cached_recommendations:
+                logger.info(f"Loaded {len(cached_recommendations)} S&P 500 recommendations from cache for {current_datetime}.")
+                
+                # Apply filter to cached results
+                filtered_cached_results = [
+                    rec for rec in cached_recommendations
+                    if recommendation_filter == RecommendationType.ALL or rec.recommendation == recommendation_filter.value
+                ]
+                return filtered_cached_results
+        
+        # 2. If not in cache or force_rescan, perform a new scan
+        logger.info("Starting S&P 500 scan...")
+        symbols = get_sp500_symbols()
+        if not symbols:
+            raise HTTPException(status_code=404, detail="Could not retrieve S&P 500 symbol list.")
+
+        scanned_symbols = symbols[:limit]
+        
+        raw_results = [] # Store all scanned results before filtering for saving to DB
+
+        for symbol in scanned_symbols:
+            try:
+                df = get_stock_data(symbol, period="1y")
+                if df.empty:
+                    logger.warning(f"No data for {symbol}, skipping.")
+                    continue
+
+                df_with_indicators = compute_indicators(df)
+                indicators = get_indicator_summary(df_with_indicators)
+                signals = get_technical_signals(df_with_indicators)
+                fundamentals = calculate_fundamental_ratios(symbol)
+
+                scoring = get_overall_score(symbol, fundamentals, indicators, signals)
+
+                if scoring and scoring.get('recommendation') in ["STRONG_BUY", "STRONG_SELL"]:
+                    recommendation = StockRecommendation(
+                        symbol=symbol.upper(),
+                        recommendation=scoring['recommendation'],
+                        overall_score=scoring['overall_score'],
+                        confidence=scoring['confidence'],
+                        execution_date=current_datetime # Add execution date
+                    )
+                    raw_results.append(recommendation)
+            except Exception as e:
+                logger.warning(f"Could not analyze symbol {symbol} during S&P 500 scan: {str(e)}")
+                continue
+        
+        # 3. Save new results to database
+        await db_service.save_sp500_recommendations(raw_results, current_datetime)
+
+        # 4. Apply filter to raw results before returning
+        filtered_results = [
+            rec for rec in raw_results
+            if recommendation_filter == RecommendationType.ALL or rec.recommendation == recommendation_filter.value
+        ]
+        
+        logger.info(f"S&P 500 scan completed. Found {len(filtered_results)} recommendations (after filter).")
+        return filtered_results
+
+    except Exception as e:
+        logger.error(f"Error during S&P 500 scan: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"S&P 500 scan failed: {str(e)}"
         )
 
 
