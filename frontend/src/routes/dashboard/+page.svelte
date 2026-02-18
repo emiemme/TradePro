@@ -3,7 +3,7 @@
     import { goto } from "$app/navigation";
     import { user, auth } from "$lib/stores/auth.js";
     import { getTrendingTickers, getMarketSentiment } from "$lib/api/reddit.js";
-    import { scanSP500 } from "$lib/api/analysis";
+    import { scanSP500, scanEurostoxx50 } from "$lib/api/analysis"; // Import scanEurostoxx50
 
     let ticker = "";
     let recentTickers = [];
@@ -16,8 +16,9 @@
     let recommendations = [];
     let scanning = false;
     let scanError = null;
-    let selectedRecommendationFilter = 'ALL'; // New state variable for the filter
-    let executionDate = null; // New state variable for execution date
+    let selectedRecommendationFilter = 'ALL';
+    let selectedMarketIndex = 'SP500'; // New state variable for market index
+    let executionDate = null;
 
     onMount(() => {
         if (!$auth.isAuthenticated) {
@@ -32,7 +33,7 @@
         recentTickers = searchHistory;
 
         loadRankings();
-        handleScan(); // Load recommendations on mount
+        // handleScan(); // Load recommendations on mount - REMOVED
     });
 
     async function loadRankings() {
@@ -51,16 +52,23 @@
         scanning = true;
         scanError = null;
         recommendations = [];
-        executionDate = null; // Reset execution date on new scan
+        executionDate = null;
         try {
-            const fetchedRecommendations = await scanSP500(selectedRecommendationFilter);
+            let fetchedRecommendations;
+            if (selectedMarketIndex === 'SP500') {
+                fetchedRecommendations = await scanSP500(selectedRecommendationFilter);
+            } else if (selectedMarketIndex === 'EUROSTOXX50') {
+                fetchedRecommendations = await scanEurostoxx50(selectedRecommendationFilter);
+            } else {
+                throw new Error("Invalid market index selected.");
+            }
+            
             recommendations = fetchedRecommendations;
             if (recommendations.length > 0) {
-                // Assuming all recommendations have the same execution_date
                 executionDate = new Date(recommendations[0].execution_date).toLocaleDateString();
             }
         } catch (error) {
-            console.error('Errore durante la scansione S&P 500:', error);
+            console.error(`Errore durante la scansione ${selectedMarketIndex}:`, error);
             scanError = error.message;
         } finally {
             scanning = false;
@@ -102,6 +110,7 @@
 
     function getRecommendationClass(recommendation) {
         if (recommendation === 'STRONG_BUY') return 'strong-buy';
+        if (recommendation === 'BUY') return 'buy';
         if (recommendation === 'STRONG_SELL') return 'strong-sell';
         return '';
     }
@@ -177,17 +186,26 @@
         <section class="rankings-section card">
             <div class="rankings-header">
                 <h2>Consigli del Giorno</h2>
-                <span class="source">S&P 500</span>
+                <span class="source">{selectedMarketIndex === 'SP500' ? 'S&P 500' : 'EuroSTOXX 50'}</span>
+            </div>
+            
+            <div class="filter-controls">
+                <label for="marketIndexSelect">Indice di Mercato:</label>
+                <select id="marketIndexSelect" bind:value={selectedMarketIndex} disabled={scanning}>
+                    <option value="SP500">S&P 500</option>
+                    <option value="EUROSTOXX50">EuroSTOXX 50</option>
+                </select>
             </div>
 
             <button onclick={handleScan} class="scan-btn" disabled={scanning}>
-                {scanning ? 'Scansione in corso...' : 'Avvia Scansione S&P 500'}
+                {scanning ? `Scansione ${selectedMarketIndex === 'SP500' ? 'S&P 500' : 'EuroSTOXX 50'} in corso...` : `Avvia Scansione ${selectedMarketIndex === 'SP500' ? 'S&P 500' : 'EuroSTOXX 50'}`}
             </button>
             <div class="filter-controls">
                 <label for="recommendationFilter">Filtra:</label>
                 <select id="recommendationFilter" bind:value={selectedRecommendationFilter} disabled={scanning}>
                     <option value="ALL">Tutte le raccomandazioni</option>
                     <option value="STRONG_BUY">Solo STRONG BUY</option>
+                    <option value="BUY">Solo BUY</option>
                     <option value="STRONG_SELL">Solo STRONG SELL</option>
                 </select>
             </div>
@@ -198,7 +216,7 @@
             {#if scanning}
                 <div class="loading">
                     <div class="spinner"></div>
-                    <p>Scansione S&P 500 in corso... (potrebbe richiedere un minuto)</p>
+                    <p>Scansione {selectedMarketIndex === 'SP500' ? 'S&P 500' : 'EuroSTOXX 50'} in corso... (potrebbe richiedere un minuto)</p>
                 </div>
             {:else if scanError}
                 <div class="no-data error">
@@ -635,6 +653,10 @@
     }
 
     .ranking-item .recommendation.strong-buy {
+        background-color: #009900;
+    }
+
+    .ranking-item .recommendation.buy {
         background-color: #009900;
     }
 

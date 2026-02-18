@@ -13,7 +13,7 @@ class UserRole(str, Enum):
 class ChartDataResponse(BaseModel):
     symbol: str
     timeframe: str
-    data: Dict[str, List[float]]
+    data: Dict[str, List[Any]]
     indicators: Optional[Dict[str, List[float]]] = None
     last_updated: datetime
 

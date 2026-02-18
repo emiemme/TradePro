@@ -26,56 +26,32 @@ def get_chart_data(
     try:
         logger.info(f"Getting chart data for symbol: {symbol}")
 
-        # Validazione simbolo
         if not validate_symbol(symbol):
-            raise HTTPException(
-                status_code=400,
-                detail=f"Symbol '{symbol}' not found or invalid"
-            )
+            raise HTTPException(status_code=400, detail=f"Symbol '{symbol}' not found or invalid")
 
-        # Scarica dati di mercato
         df = get_stock_data(symbol, start_date, end_date, period)
         if df.empty:
-            raise HTTPException(
-                status_code=404,
-                detail=f"No data available for symbol '{symbol}'"
-            )
+            raise HTTPException(status_code=404, detail=f"No data available for symbol '{symbol}'")
 
-        # Resample per timeframe se necessario
         if timeframe == "weekly":
-            df = df.resample('W').agg({
-                'Open': 'first',
-                'High': 'max',
-                'Low': 'min',
-                'Close': 'last',
-                'Volume': 'sum'
-            }).dropna()
+            df = df.resample('W').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'}).dropna()
         elif timeframe == "monthly":
-            df = df.resample('M').agg({
-                'Open': 'first',
-                'High': 'max',
-                'Low': 'min',
-                'Close': 'last',
-                'Volume': 'sum'
-            }).dropna()
+            df = df.resample('M').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'}).dropna()
 
-        # Calcola indicatori se richiesti
-        indicators_data = {}
+        indicators_data = None
         if include_indicators:
             df_with_indicators = compute_indicators(df)
-            # Estrai colonne degli indicatori
+            indicators_data = {}
             indicator_columns = [
                 'rsi', 'macd', 'macd_signal', 'macd_histogram',
                 'sma_20', 'sma_50', 'ema_12', 'ema_26',
                 'bollinger_upper', 'bollinger_middle', 'bollinger_lower',
                 'stoch_k', 'stoch_d', 'williams_r', 'atr'
             ]
-
             for col in indicator_columns:
                 if col in df_with_indicators.columns:
                     indicators_data[col] = df_with_indicators[col].fillna(0).tolist()
 
-        # Prepara dati OHLCV
         ohlcv_data = {
             'dates': [date.strftime('%Y-%m-%d') for date in df.index],
             'open': df['Open'].tolist(),
@@ -85,25 +61,19 @@ def get_chart_data(
             'volume': df['Volume'].tolist() if 'Volume' in df.columns else []
         }
 
-        response = ChartDataResponse(
+        return ChartDataResponse(
             symbol=symbol.upper(),
             timeframe=timeframe,
             data=ohlcv_data,
-            indicators=indicators_data if include_indicators else None,
+            indicators=indicators_data,
             last_updated=datetime.now()
         )
-
-        logger.info(f"Chart data prepared for {symbol} with {len(df)} data points")
-        return response
 
     except HTTPException:
         raise
     except Exception as e:
         logger.error(f"Error getting chart data for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get chart data for '{symbol}': {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Failed to get chart data for '{symbol}': {str(e)}")
 
 
 @router.get("/{symbol}/candlestick")
@@ -127,7 +97,6 @@ def get_candlestick_data(
         if df.empty:
             raise HTTPException(status_code=404, detail=f"No data for '{symbol}'")
 
-        # Formato per grafici candlestick (tipicamente usato da librerie come plotly)
         candlestick_data = []
         for idx, row in df.iterrows():
             candlestick_data.append({
@@ -150,10 +119,7 @@ def get_candlestick_data(
         raise
     except Exception as e:
         logger.error(f"Error getting candlestick data for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get candlestick data for '{symbol}': {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Failed to get candlestick data for '{symbol}': {str(e)}")
 
 
 @router.get("/{symbol}/indicators/{indicator_name}")
@@ -166,7 +132,6 @@ def get_indicator_chart_data(
 ):
     """
     Restituisce dati specifici per un singolo indicatore tecnico.
-    Utile per grafici dedicati a indicatori specifici.
     """
     try:
         logger.info(f"Getting {indicator_name} data for symbol: {symbol}")
@@ -180,31 +145,22 @@ def get_indicator_chart_data(
 
         df_with_indicators = compute_indicators(df)
 
-        # Indicatori disponibili
         available_indicators = {
-            'rsi': ['rsi'],
-            'macd': ['macd', 'macd_signal', 'macd_histogram'],
+            'rsi': ['rsi'], 'macd': ['macd', 'macd_signal', 'macd_histogram'],
             'moving_averages': ['sma_20', 'sma_50', 'ema_12', 'ema_26'],
             'bollinger': ['bollinger_upper', 'bollinger_middle', 'bollinger_lower'],
-            'stochastic': ['stoch_k', 'stoch_d'],
-            'williams': ['williams_r'],
-            'volatility': ['atr']
+            'stochastic': ['stoch_k', 'stoch_d'], 'williams': ['williams_r'], 'volatility': ['atr']
         }
 
         if indicator_name not in available_indicators:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Unknown indicator '{indicator_name}'. Available: {list(available_indicators.keys())}"
-            )
+            raise HTTPException(status_code=400, detail=f"Unknown indicator '{indicator_name}'.")
 
         indicator_data = {}
         indicator_columns = available_indicators[indicator_name]
 
         for col in indicator_columns:
             if col in df_with_indicators.columns:
-                # Rimuovi NaN e converti in lista
-                clean_data = df_with_indicators[col].fillna(0).tolist()
-                indicator_data[col] = clean_data
+                indicator_data[col] = df_with_indicators[col].fillna(0).tolist()
 
         return {
             "symbol": symbol.upper(),
@@ -220,7 +176,4 @@ def get_indicator_chart_data(
         raise
     except Exception as e:
         logger.error(f"Error getting {indicator_name} data for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get {indicator_name} data for '{symbol}': {str(e)}"
-        )
+        raise HTTPException(status_code=500, detail=f"Failed to get {indicator_name} data for '{symbol}': {str(e)}")

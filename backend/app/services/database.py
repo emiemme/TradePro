@@ -48,8 +48,35 @@ class DatabaseService:
         async with self.pool.acquire() as conn:
             # Tabella users
             await conn.execute("""
-                DROP TABLE IF EXISTS sp500_recommendations;
+                CREATE TABLE IF NOT EXISTS users (
+                    id SERIAL PRIMARY KEY,
+                    name VARCHAR(100) NOT NULL,
+                    email VARCHAR(100) UNIQUE NOT NULL,
+                    hashed_password VARCHAR(255) NOT NULL,
+                    role VARCHAR(20) DEFAULT 'user',
+                    is_active BOOLEAN DEFAULT true,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            
+            # Tabella sp500_recommendations
+            await conn.execute("""
                 CREATE TABLE IF NOT EXISTS sp500_recommendations (
+                    id SERIAL PRIMARY KEY,
+                    symbol VARCHAR(10) NOT NULL,
+                    recommendation VARCHAR(50) NOT NULL,
+                    overall_score DOUBLE PRECISION NOT NULL,
+                    confidence DOUBLE PRECISION NOT NULL,
+                    execution_date TIMESTAMP NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE (symbol, execution_date)
+                )
+            """)
+
+            # Tabella eurostoxx50_recommendations
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS eurostoxx50_recommendations (
                     id SERIAL PRIMARY KEY,
                     symbol VARCHAR(10) NOT NULL,
                     recommendation VARCHAR(50) NOT NULL,
@@ -66,9 +93,14 @@ class DatabaseService:
                 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)
             """)
             
-            # Indice su symbol e execution_date per raccomandazioni
+            # Indice su symbol e execution_date per raccomandazioni S&P 500
             await conn.execute("""
                 CREATE INDEX IF NOT EXISTS idx_sp500_recommendations_symbol_date ON sp500_recommendations(symbol, execution_date)
+            """)
+            
+            # Indice su symbol e execution_date per raccomandazioni EuroSTOXX 50
+            await conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_eurostoxx50_recommendations_symbol_date ON eurostoxx50_recommendations(symbol, execution_date)
             """)
             
             logger.info("Database inizializzato con successo")
@@ -314,6 +346,61 @@ class DatabaseService:
                     execution_date=row["execution_date"]
                 ) for row in rows
             ]
+
+    async def save_eurostoxx50_recommendations(self, recommendations: List[StockRecommendation], execution_date: datetime):
+        """Salva le raccomandazioni EuroSTOXX 50 nel database"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            # Delete existing recommendations for the given date to avoid duplicates
+            await conn.execute("DELETE FROM eurostoxx50_recommendations WHERE execution_date::date = $1::date", execution_date)
+            
+            for rec in recommendations:
+                await conn.execute("""
+                    INSERT INTO eurostoxx50_recommendations (symbol, recommendation, overall_score, confidence, execution_date)
+                    VALUES ($1, $2, $3, $4, $5)
+                """, rec.symbol, rec.recommendation, rec.overall_score, rec.confidence, execution_date)
+        logger.info(f"Saved {len(recommendations)} EuroSTOXX 50 recommendations for {execution_date}")
+
+    async def get_eurostoxx50_recommendations(self, date: Optional[datetime] = None) -> List[StockRecommendation]:
+        """Ottieni le raccomandazioni EuroSTOXX 50 dal database per una data specifica o l'ultima disponibile"""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            if date:
+                rows = await conn.fetch("""
+                    SELECT symbol, recommendation, overall_score, confidence, execution_date
+                    FROM eurostoxx50_recommendations
+                    WHERE execution_date::date = $1::date
+                    ORDER BY overall_score DESC
+                """, date)
+            else:
+                # Get the latest execution date available
+                latest_date_row = await conn.fetchrow("SELECT MAX(execution_date) FROM eurostoxx50_recommendations")
+                latest_date = latest_date_row[0] if latest_date_row and latest_date_row[0] else None
+
+                if not latest_date:
+                    return []
+
+                rows = await conn.fetch("""
+                    SELECT symbol, recommendation, overall_score, confidence, execution_date
+                    FROM eurostoxx50_recommendations
+                    WHERE execution_date::date = $1::date
+                    ORDER BY overall_score DESC
+                """, latest_date)
+            
+            return [
+                StockRecommendation(
+                    symbol=row["symbol"],
+                    recommendation=row["recommendation"],
+                    overall_score=row["overall_score"],
+                    confidence=row["confidence"],
+                    execution_date=row["execution_date"]
+                ) for row in rows
+            ]
+
 
 
 

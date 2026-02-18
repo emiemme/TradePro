@@ -158,3 +158,31 @@ def get_sp500_symbols() -> list[str]:
     except Exception as e:
         logger.error(f"Error downloading S&P 500 symbols: {str(e)}")
         raise Exception(f"Errore nel download della lista S&P 500: {str(e)}")
+
+
+def get_eurostoxx50_symbols() -> list[str]:
+    """
+    Ottiene la lista dei simboli EuroSTOXX 50 da Wikipedia.
+    Returns:
+        Una lista di simboli (stringhe).
+    """
+    try:
+        logger.info("Downloading EuroSTOXX 50 symbol list from Wikipedia...")
+        url = 'https://en.wikipedia.org/wiki/EURO_STOXX_50'
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+        
+        tables = pd.read_html(response.text, attrs={'id': 'constituents'})
+        if not tables:
+            logger.error("Could not find the EuroSTOXX 50 constituents table on Wikipedia.")
+            return []
+        
+        df = tables[0]
+        symbols = df['Ticker'].tolist()
+        
+        logger.info(f"Successfully downloaded {len(symbols)} EuroSTOXX 50 symbols.")
+        return symbols
+    except Exception as e:
+        logger.error(f"Error downloading EuroSTOXX 50 symbols: {str(e)}")
+        raise Exception(f"Errore nel download della lista EuroSTOXX 50: {str(e)}")

@@ -199,3 +199,17 @@ export async function scanSP500(recommendationType: string = 'ALL'): Promise<Sto
     const data = await response.json();
     return data;
 }
+
+export async function scanEurostoxx50(recommendationType: string = 'ALL'): Promise<StockRecommendation[]> {
+    const params = new URLSearchParams();
+    if (recommendationType !== 'ALL') {
+        params.append('recommendation_filter', recommendationType);
+    }
+    const response = await fetch(`${API_BASE}/scan/eurostoxx50?${params.toString()}`);
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.detail || `Failed to fetch EuroSTOXX 50 scan results`);
+    }
+    const data = await response.json();
+    return data;
+}
