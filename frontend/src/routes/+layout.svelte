@@ -32,6 +32,7 @@
             <span class="welcome">Ciao, {$user.username || $user.email}</span>
             <a href="/dashboard" class="nav-link">📊 Dashboard</a>
             <a href="/search" class="nav-link">🔍 Cerca</a>
+            <a href="/swing-precision" class="nav-link">🎯 Swing Precision</a>
             <button on:click={handleLogout} class="logout-btn">Logout</button>
         {:else}
             <a href="/login" class="nav-link">Login</a>
@@ -46,6 +47,7 @@
     {#if $user}
         <a href="/dashboard" class="nav-link" on:click={toggleSidebar}>📊 Dashboard</a>
         <a href="/search" class="nav-link" on:click={toggleSidebar}>🔍 Cerca Stock</a>
+        <a href="/swing-precision" class="nav-link" on:click={toggleSidebar}>🎯 Swing Precision</a>
         <button on:click={() => { handleLogout(); toggleSidebar(); }} class="nav-link logout-link">🚪 Logout</button>
     {:else}
         <a href="/login" class="nav-link" on:click={toggleSidebar}>🔐 Login</a>

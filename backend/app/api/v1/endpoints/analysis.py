@@ -10,7 +10,8 @@ from app.models.schemas import (
     ValuationMetrics,
     ScoringResult,
     ForecastData,
-    StockRecommendation
+    StockRecommendation,
+    SwingPrecisionResult
 )
 from app.models.enums import RecommendationType
 from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol, get_sp500_symbols, get_eurostoxx50_symbols
@@ -18,6 +19,7 @@ from app.services.indicators import compute_indicators, get_indicator_summary, g
 from app.services.valuation import calculate_fundamental_ratios
 from app.services.scoring import get_overall_score
 from app.services.forecasting import forecast_prices, simple_trend_forecast
+from app.services.swing_precision import swing_precision_scan
 from app.core.logging import logger
 from app.services.database import db_service # Import db_service
 
@@ -162,6 +164,22 @@ def analyze_stock(
         raise HTTPException(
             status_code=500,
             detail=f"Analysis failed for symbol '{symbol}': {str(e)}"
+        )
+
+
+@router.get("/scan/swing-precision", response_model=List[SwingPrecisionResult])
+async def scan_swing_precision():
+    """
+    Scans stocks using the Swing Precision algorithm to find potential buy signals.
+    """
+    try:
+        results = await swing_precision_scan()
+        return results
+    except Exception as e:
+        logger.error(f"Error during Swing Precision scan: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Swing Precision scan failed: {str(e)}"
         )
 
 

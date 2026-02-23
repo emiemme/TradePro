@@ -200,7 +200,61 @@ class AnalysisResponse(BaseModel):
 
 
 # Error Response
+
+
 class ErrorResponse(BaseModel):
+
+
     detail: str
+
+
     error_code: Optional[str] = None
+
+
     timestamp: datetime = datetime.now()
+
+
+
+
+
+class SwingPrecisionStatus(str, Enum):
+
+
+    BUY = "buy"
+
+
+    HOLD = "hold"
+
+
+
+
+
+class SwingPrecisionResult(BaseModel):
+
+
+    ticker: str
+
+
+    status: SwingPrecisionStatus
+
+
+    price: float
+
+
+    sma50: float
+
+
+    sma200: float
+
+
+    rsi: float
+
+
+    macd: float
+
+
+    signal: float
+
+
+    stop_loss: float
+

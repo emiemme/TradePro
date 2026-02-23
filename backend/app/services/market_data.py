@@ -186,3 +186,60 @@ def get_eurostoxx50_symbols() -> list[str]:
     except Exception as e:
         logger.error(f"Error downloading EuroSTOXX 50 symbols: {str(e)}")
         raise Exception(f"Errore nel download della lista EuroSTOXX 50: {str(e)}")
+
+
+def get_euronext100_symbols() -> list[str]:
+    """
+    Ottiene la lista dei simboli Euronext 100 da Wikipedia.
+    Returns:
+        Una lista di simboli (stringhe).
+    """
+    try:
+        logger.info("Downloading Euronext 100 symbol list from Wikipedia...")
+        url = 'https://en.wikipedia.org/wiki/Euronext_100'
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+        
+        tables = pd.read_html(response.text, attrs={'id': 'constituents'})
+        if not tables:
+            logger.error("Could not find the Euronext 100 constituents table on Wikipedia.")
+            return []
+        
+        df = tables[0]
+        symbols = df['Ticker'].tolist()
+        
+        logger.info(f"Successfully downloaded {len(symbols)} Euronext 100 symbols.")
+        return symbols
+    except Exception as e:
+        logger.error(f"Error downloading Euronext 100 symbols: {str(e)}")
+        raise Exception(f"Errore nel download della lista Euronext 100: {str(e)}")
+
+
+def get_ftsemib_symbols() -> list[str]:
+    """
+    Ottiene la lista dei simboli FTSE MIB da Wikipedia.
+    Returns:
+        Una lista di simboli (stringhe).
+    """
+    try:
+        logger.info("Downloading FTSE MIB symbol list from Wikipedia...")
+        url = 'https://en.wikipedia.org/wiki/FTSE_MIB'
+        headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+        
+        tables = pd.read_html(response.text, attrs={'id': 'constituents'})
+        if not tables:
+            logger.error("Could not find the FTSE MIB constituents table on Wikipedia.")
+            return []
+        
+        df = tables[0]
+        # The ticker is in the 'Ticker' columne
+        symbols = df['Ticker'].tolist()
+                 
+        logger.info(f"Successfully downloaded {len(symbols)} FTSE MIB symbols.")
+        return symbols
+    except Exception as e:
+        logger.error(f"Error downloading FTSE MIB symbols: {str(e)}")
+        raise Exception(f"Errore nel download della lista FTSE MIB: {str(e)}")
