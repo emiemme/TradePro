@@ -1,15 +1,19 @@
 <script lang="ts">
   import { getSwingPrecisionScan } from '$lib/api/swing_precision';
   import { slide } from 'svelte/transition';
+  import SwingUplotChart from '$lib/components/charts/SwingUplotChart.svelte';
+  import { PUBLIC_API_URL } from '$env/static/public';
 
   let scanning = false;
   let results: any[] = [];
   let expandedTicker: string | null = null;
+  let chartDataStore: Record<string, any> = {};
 
   async function startScan() {
     scanning = true;
     results = [];
     expandedTicker = null;
+    chartDataStore = {};
     try {
       results = await getSwingPrecisionScan();
     } catch (error) {
@@ -19,11 +23,21 @@
     }
   }
 
-  function toggleExpand(ticker: string) {
+  async function toggleExpand(ticker: string) {
     if (expandedTicker === ticker) {
       expandedTicker = null;
     } else {
       expandedTicker = ticker;
+      if (!chartDataStore[ticker]) {
+        try {
+          const response = await fetch(`${PUBLIC_API_URL}/api/v1/charts/swing-chart/${ticker}`);
+          if (!response.ok) throw new Error('Failed to fetch chart data');
+          chartDataStore[ticker] = await response.json();
+        } catch (e) {
+          console.error(e);
+          chartDataStore[ticker] = { error: e.message };
+        }
+      }
     }
   }
 </script>
@@ -36,7 +50,7 @@
       <div class="mb-4 md:mb-0">
         <h1 class="text-2xl font-bold text-white">Swing Precision</h1>
         <p class="text-gray-400">
-          Scansiona i mercati per trovare opportunità basate sull'algoritmo Swing Precision.
+          Scansiona i mercati per trovare opportunità basate sull'algoritmo <strong>Swing Precision</strong>.
         </p>
       </div>
       <button
@@ -98,26 +112,39 @@
               {#if expandedTicker === result.ticker}
               <tr class="details-row" transition:slide>
                 <td colspan="5">
-                  <div class="details-content">
-                    <h4>Dettagli Indicatori</h4>
-                    <ul>
-                      <li>
-                        <span>Prezzo / SMA 50:</span>
-                        <span class="font-mono">{result.price.toFixed(2)} / {result.sma50.toFixed(2)}</span>
-                      </li>
-                      <li>
-                        <span>Prezzo / SMA 200:</span>
-                        <span class="font-mono">{result.price.toFixed(2)} / {result.sma200.toFixed(2)}</span>
-                      </li>
-                      <li>
-                        <span>RSI (7):</span>
-                        <span class="font-mono">{result.rsi.toFixed(2)}</span>
-                      </li>
-                      <li>
-                        <span>MACD / Signal Line:</span>
-                        <span class="font-mono">{result.macd.toFixed(2)} / {result.signal.toFixed(2)}</span>
-                      </li>
-                    </ul>
+                  <div class="details-content grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Left Column: Text Details -->
+                    <div>
+                      <h4 class="text-md font-semibold text-orange-400 mb-3">Dettagli Indicatori</h4>
+                      <ul>
+                        <li>
+                          <span>Prezzo / SMA 50:</span>
+                          <span class="font-mono">{result.price.toFixed(2)} / {result.sma50.toFixed(2)}</span>
+                        </li>
+                        <li>
+                          <span>Prezzo / SMA 200:</span>
+                          <span class="font-mono">{result.price.toFixed(2)} / {result.sma200.toFixed(2)}</span>
+                        </li>
+                        <li>
+                          <span>RSI (7):</span>
+                          <span class="font-mono">{result.rsi.toFixed(2)}</span>
+                        </li>
+                        <li>
+                          <span>MACD / Signal Line:</span>
+                          <span class="font-mono">{result.macd.toFixed(2)} / {result.signal.toFixed(2)}</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <!-- Right Column: Chart -->
+                    <div>
+                      {#if chartDataStore[result.ticker] && !chartDataStore[result.ticker].error}
+                        <SwingUplotChart chartData={chartDataStore[result.ticker]} />
+                      {:else if chartDataStore[result.ticker] && chartDataStore[result.ticker].error}
+                        <p class="text-red-400">Error loading chart data.</p>
+                      {:else}
+                        <p>Loading chart...</p>
+                      {/if}
+                    </div>
                   </div>
                 </td>
               </tr>
@@ -259,4 +286,4 @@
         .details-content li span:first-child {
           color: #a0aec0; /* text-gray-400 */
         }
-      </style>    
+      </style>

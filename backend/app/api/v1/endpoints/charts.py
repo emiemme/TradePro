@@ -177,3 +177,59 @@ def get_indicator_chart_data(
     except Exception as e:
         logger.error(f"Error getting {indicator_name} data for {symbol}: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to get {indicator_name} data for '{symbol}': {str(e)}")
+
+
+
+@router.get("/swing-chart/{symbol}", response_model=ChartDataResponse)
+def get_swing_chart_data(symbol: str):
+    """
+    Restituisce dati per il grafico compatto della Swing Precision.
+    - Periodo fisso di 6 mesi
+    - Indicatori specifici: SMA50, SMA200, RSI(7), MACD
+    """
+    try:
+        logger.info(f"Getting Swing Chart data for symbol: {symbol}")
+
+        if not validate_symbol(symbol):
+            raise HTTPException(status_code=400, detail=f"Symbol '{symbol}' not found or invalid")
+
+        # Periodo fisso per un grafico di dettaglio
+        df = get_stock_data(symbol, period="6mo")
+        if df.empty:
+            raise HTTPException(status_code=404, detail=f"No data available for symbol '{symbol}'")
+
+        # Calcola solo gli indicatori necessari
+        df['sma_50'] = df['Close'].rolling(window=50).mean()
+        df['sma_200'] = df['Close'].rolling(window=200).mean()
+        
+        # Uso pandas_ta per RSI e MACD per coerenza
+        from app.services.swing_precision import compute_swing_indicators
+        df = compute_swing_indicators(df) # Questo calcola rsi_7, macd, macd_signal
+
+        indicators_to_include = ['sma_50', 'sma_200', 'rsi_7', 'macd', 'macd_signal']
+        indicators_data = {}
+        for col in indicators_to_include:
+            if col in df.columns:
+                indicators_data[col] = df[col].fillna(0).tolist()
+
+        ohlcv_data = {
+            'dates': [date.strftime('%Y-%m-%d') for date in df.index],
+            'open': df['Open'].tolist(),
+            'high': df['High'].tolist(),
+            'low': df['Low'].tolist(),
+            'close': df['Close'].tolist(),
+            'volume': df['Volume'].tolist() if 'Volume' in df.columns else []
+        }
+
+        return ChartDataResponse(
+            symbol=symbol.upper(),
+            timeframe="daily",
+            data=ohlcv_data,
+            indicators=indicators_data,
+            last_updated=datetime.now()
+        )
+
+    except Exception as e:
+        logger.error(f"Error getting swing chart data for {symbol}: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to get swing chart data for '{symbol}': {str(e)}")
+
