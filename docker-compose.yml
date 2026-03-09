@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:13
+    container_name: trading_app_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DATABASE_NAME}
+      - POSTGRES_USER=${DATABASE_USER}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+    restart: unless-stopped
+
+  backend:
+    container_name: trading_app_backend
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app  # Sincronizza il codice per lo sviluppo
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  frontend:
+    container_name: trading_app_frontend
+    build:
+      context: ./frontend
+      args:
+        # L'URL /api/ viene inoltrato da Nginx al backend
+        PUBLIC_API_URL: /api
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

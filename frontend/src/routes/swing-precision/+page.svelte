@@ -1,25 +1,51 @@
 <script lang="ts">
-  import { getSwingPrecisionScan } from '$lib/api/swing_precision';
+  import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
   import SwingUplotChart from '$lib/components/charts/SwingUplotChart.svelte';
   import { PUBLIC_API_URL } from '$env/static/public';
 
   let scanning = false;
+  let loading = false;
   let results: any[] = [];
   let expandedTicker: string | null = null;
   let chartDataStore: Record<string, any> = {};
+  
+  // Get today's date in YYYY-MM-DD format
+  const today = new Date().toISOString().split('T')[0];
+  let selectedDate = today;
 
-  async function startScan() {
+  // Function to run a new scan
+  async function runNewScan() {
     scanning = true;
     results = [];
     expandedTicker = null;
     chartDataStore = {};
     try {
-      results = await getSwingPrecisionScan();
+      const response = await fetch(`${PUBLIC_API_URL}/api/v1/analysis/scan/swing-precision`);
+      if (!response.ok) throw new Error('Scan failed');
+      results = await response.json();
+      selectedDate = today; // Reset date to today after a new scan
     } catch (error) {
       console.error(error);
     } finally {
       scanning = false;
+    }
+  }
+
+  // Function to load data for a specific date
+  async function loadByDate() {
+    loading = true;
+    results = [];
+    expandedTicker = null;
+    chartDataStore = {};
+    try {
+      const response = await fetch(`${PUBLIC_API_URL}/api/v1/analysis/scan/swing-precision/${selectedDate}`);
+      if (!response.ok) throw new Error('Failed to load data for the selected date');
+      results = await response.json();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      loading = false;
     }
   }
 
@@ -40,32 +66,53 @@
       }
     }
   }
+
+  onMount(() => {
+    // Load today's data on initial mount
+    loadByDate();
+  });
 </script>
 
 <div class="p-4 md:p-8 bg-gray-900 min-h-screen text-gray-100">
   <div class="max-w-7xl mx-auto">
     
     <!-- Header Card -->
-    <div class="bg-gray-800 rounded-xl shadow-2xl flex flex-col md:flex-row justify-between items-center p-6 mb-8">
-      <div class="mb-4 md:mb-0">
-        <h1 class="text-2xl font-bold text-white">Swing Precision</h1>
-        <p class="text-gray-400">
-          Scansiona i mercati per trovare opportunità basate sull'algoritmo <strong>Swing Precision</strong>.
-        </p>
+    <div class="bg-gray-800 rounded-xl shadow-2xl p-6 mb-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0 text-center md:text-left">
+          <h1 class="text-2xl font-bold text-white">Swing Precision</h1>
+          <p class="text-gray-400">
+            Visualizza le scansioni giornaliere o avviane una nuova.
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            on:click={runNewScan}
+            disabled={scanning}
+            class="scan-button"
+            class:scanning
+          >
+            {#if scanning}
+              <div class="spinner"></div>
+              Scansione...
+            {:else}
+              Avvia Nuova Scansione
+            {/if}
+          </button>
+        </div>
       </div>
-      <button
-        on:click={startScan}
-        disabled={scanning}
-        class="scan-button"
-        class:scanning
-      >
-        {#if scanning}
-          <div class="spinner"></div>
-          Scansione...
-        {:else}
-          Avvia Scansione
-        {/if}
-      </button>
+      <div class="border-t border-gray-700 mt-4 pt-4 flex flex-col md:flex-row items-center justify-center gap-4">
+        <label for="scan-date" class="font-semibold text-gray-300">Visualizza una data passata:</label>
+        <input type="date" id="scan-date" bind:value={selectedDate} class="bg-gray-700 text-white rounded-md p-2 border border-gray-600 focus:ring-orange-500 focus:border-orange-500">
+        <button on:click={loadByDate} disabled={loading} class="scan-button">
+          {#if loading}
+            <div class="spinner"></div>
+            Caricamento...
+          {:else}
+            Carica
+          {/if}
+        </button>
+      </div>
     </div>
 
     <!-- Results Table -->
@@ -75,7 +122,8 @@
           <thead>
             <tr>
               <th>Ticker</th>
-              <th>Prezzo Corrente</th>
+              <th>Prezzo alla Scansione</th>
+              <th>Variazione</th>
               <th>Segnale</th>
               <th>Stop Loss Suggerito</th>
               <th class="details-cell">Dettagli</th>
@@ -91,6 +139,11 @@
                 </td>
                 <td>
                   <span class="text-gray-300">€{result.price.toFixed(2)}</span>
+                </td>
+                <td>
+                  <span class:text-green-400={result.price_change_percent > 0} class:text-red-400={result.price_change_percent < 0}>
+                    {result.price_change_percent.toFixed(2)}%
+                  </span>
                 </td>
                 <td>
                   <span class="signal-chip"
@@ -111,12 +164,16 @@
               </tr>
               {#if expandedTicker === result.ticker}
               <tr class="details-row" transition:slide>
-                <td colspan="5">
+                <td colspan="6">
                   <div class="details-content grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Left Column: Text Details -->
                     <div>
                       <h4 class="text-md font-semibold text-orange-400 mb-3">Dettagli Indicatori</h4>
                       <ul>
+                        <li>
+                          <span>Prezzo (Scan / Attuale):</span>
+                          <span class="font-mono">€{result.price.toFixed(2)} / €{result.current_price.toFixed(2)}</span>
+                        </li>
                         <li>
                           <span>Prezzo / SMA 50:</span>
                           <span class="font-mono">{result.price.toFixed(2)} / {result.sma50.toFixed(2)}</span>
@@ -153,14 +210,15 @@
           </tbody>
         </table>
       </div>
-        {:else if !scanning}
-          <p class="text-center text-gray-500 mt-8 text-lg">Nessun risultato trovato. Avvia la scansione per iniziare.</p>
+        {:else if !scanning && !loading}
+          <p class="text-center text-gray-500 mt-8 text-lg">Nessun risultato trovato per la data selezionata. Avvia una nuova scansione o scegli un'altra data.</p>
         {/if}
     
       </div>
     </div>
     
     <style>
+      /* Styles remain the same */
       .scan-button {
         background-color: #ff7f00;
         color: white;
@@ -177,8 +235,8 @@
       .scan-button:hover {
         background-color: #e66f00;
       }
-      .scan-button.scanning {
-        background-color: #e66f00;
+      .scan-button.scanning, .scan-button:disabled {
+        background-color: #4a5568;
         cursor: not-allowed;
       }
       .spinner {

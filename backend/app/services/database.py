@@ -88,6 +88,25 @@ class DatabaseService:
                 )
             """)
 
+            # Tabella swing_precision_scans
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS swing_precision_scans (
+                    id SERIAL PRIMARY KEY,
+                    ticker VARCHAR(20) NOT NULL,
+                    status VARCHAR(10) NOT NULL,
+                    price DOUBLE PRECISION NOT NULL,
+                    sma50 DOUBLE PRECISION NOT NULL,
+                    sma200 DOUBLE PRECISION NOT NULL,
+                    rsi DOUBLE PRECISION NOT NULL,
+                    macd DOUBLE PRECISION NOT NULL,
+                    signal DOUBLE PRECISION NOT NULL,
+                    stop_loss DOUBLE PRECISION NOT NULL,
+                    scan_date DATE NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE (ticker, scan_date)
+                )
+            """)
+
             # Indice su email
             await conn.execute("""
                 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)
@@ -101,6 +120,11 @@ class DatabaseService:
             # Indice su symbol e execution_date per raccomandazioni EuroSTOXX 50
             await conn.execute("""
                 CREATE INDEX IF NOT EXISTS idx_eurostoxx50_recommendations_symbol_date ON eurostoxx50_recommendations(symbol, execution_date)
+            """)
+
+            # Indice su scan_date per swing_precision_scans
+            await conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_swing_precision_scans_date ON swing_precision_scans(scan_date)
             """)
             
             logger.info("Database inizializzato con successo")
@@ -401,6 +425,68 @@ class DatabaseService:
                 ) for row in rows
             ]
 
+    async def save_swing_precision_scan(self, results: List['SwingPrecisionResult'], scan_date: datetime.date):
+        """Salva i risultati della scansione Swing Precision nel database."""
+        if not self.pool:
+            await self.connect()
+        
+        async with self.pool.acquire() as conn:
+            # Using ON CONFLICT to handle potential duplicate entries for the same ticker on the same day
+            for res in results:
+                await conn.execute("""
+                    INSERT INTO swing_precision_scans (
+                        ticker, status, price, sma50, sma200, rsi, macd, signal, stop_loss, scan_date
+                    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                    ON CONFLICT (ticker, scan_date) DO UPDATE SET
+                        status = EXCLUDED.status,
+                        price = EXCLUDED.price,
+                        sma50 = EXCLUDED.sma50,
+                        sma200 = EXCLUDED.sma200,
+                        rsi = EXCLUDED.rsi,
+                        macd = EXCLUDED.macd,
+                        signal = EXCLUDED.signal,
+                        stop_loss = EXCLUDED.stop_loss;
+                """, res.ticker, res.status.value, res.price, res.sma50, res.sma200, res.rsi, res.macd, res.signal, res.stop_loss, scan_date)
+        logger.info(f"Saved/Updated {len(results)} Swing Precision scan results for {scan_date}")
+
+    async def get_swing_precision_scan_by_date(self, scan_date: datetime.date) -> List['SwingPrecisionResult']:
+        """Ottieni i risultati della scansione Swing Precision per una data specifica."""
+        if not self.pool:
+            await self.connect()
+
+        from app.services.market_data import get_latest_price
+        
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch("""
+                SELECT ticker, status, price, sma50, sma200, rsi, macd, signal, stop_loss
+                FROM swing_precision_scans
+                WHERE scan_date = $1
+                ORDER BY ticker
+            """, scan_date)
+            
+            from app.models.schemas import SwingPrecisionResult, SwingPrecisionStatus
+            
+            results = []
+            for row in rows:
+                current_price, _, _ = get_latest_price(row["ticker"])
+                price_change_percent = 0
+                if row["price"] > 0:
+                    price_change_percent = ((current_price - row["price"]) / row["price"]) * 100
+
+                results.append(SwingPrecisionResult(
+                    ticker=row["ticker"],
+                    status=SwingPrecisionStatus(row["status"]),
+                    price=row["price"],
+                    sma50=row["sma50"],
+                    sma200=row["sma200"],
+                    rsi=row["rsi"],
+                    macd=row["macd"],
+                    signal=row["signal"],
+                    stop_loss=row["stop_loss"],
+                    current_price=current_price,
+                    price_change_percent=price_change_percent
+                ))
+            return results
 
 
 

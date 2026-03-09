@@ -4,6 +4,8 @@ from typing import List
 from app.services.market_data import get_stock_data, get_sp500_symbols, get_euronext100_symbols, get_ftsemib_symbols
 from app.models.schemas import SwingPrecisionResult, SwingPrecisionStatus
 from app.core.logging import logger
+from app.services.database import db_service
+from datetime import datetime
 
 def compute_swing_indicators(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -35,7 +37,7 @@ def compute_swing_indicators(df: pd.DataFrame) -> pd.DataFrame:
 
 async def swing_precision_scan() -> List[SwingPrecisionResult]:
     """
-    Esegue la scansione dei titoli con l'algoritmo Swing Precision.
+    Esegue la scansione dei titoli con l'algoritmo Swing Precision e salva i risultati.
     """
     logger.info("Starting Swing Precision scan...")
     
@@ -64,7 +66,6 @@ async def swing_precision_scan() -> List[SwingPrecisionResult]:
             previous = df_with_indicators.iloc[-2]
 
             # Algoritmo Swing Precision
-            # Step 1: Trend Primario e Secondario
             price = latest['Close']
             sma50 = latest['sma_50']
             sma200 = latest['sma_200']
@@ -72,17 +73,14 @@ async def swing_precision_scan() -> List[SwingPrecisionResult]:
             if not (price > sma200 and price > sma50):
                 continue
                 
-            # Step 2: Condizioni RSI e MACD
             rsi_7 = latest['rsi_7']
             if not (45 <= rsi_7 <= 60):
                 continue
             
-            # Dinamica RSI: Il valore attuale deve essere inferiore al valore di 3-5 giorni fa
             rsi_3_days_ago = df_with_indicators.iloc[-4]['rsi_7']
             if rsi_7 >= rsi_3_days_ago:
                 continue
 
-            # Filtro MACD
             macd = latest['macd']
             macd_signal = latest['macd_signal']
             macd_hist = latest['macd_histogram']
@@ -91,7 +89,6 @@ async def swing_precision_scan() -> List[SwingPrecisionResult]:
             if not (macd > macd_signal and macd_hist < macd_hist_prev):
                 continue
                 
-            # Se tutte le condizioni sono soddisfatte, calcola lo stop loss e aggiungi
             stop_loss = previous['Low'] - previous['atr']
             
             result = SwingPrecisionResult(
@@ -112,5 +109,10 @@ async def swing_precision_scan() -> List[SwingPrecisionResult]:
             logger.warning(f"Could not analyze symbol {symbol} during Swing Precision scan: {str(e)}")
             continue
             
-    logger.info(f"Swing Precision scan completed. Found {len(results)} results.")
+    # Salva i risultati nel database
+    if results:
+        scan_date = datetime.now().date()
+        await db_service.save_swing_precision_scan(results, scan_date)
+            
+    logger.info(f"Swing Precision scan completed. Found and saved {len(results)} results.")
     return results

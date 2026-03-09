@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "lightweight-charts": "^5.1.0",
+    "lightweight-charts-svelte": "^0.0.1",
+    "svelte-lightweight-charts": "^2.2.0",
+    "svelte-sonner": "^1.0.7"
+  }
+}

@@ -1,7 +1,7 @@
 import numpy as np
 from fastapi import APIRouter, HTTPException, Query
 from typing import Optional, List
-from datetime import datetime # Import date
+from datetime import datetime, date # Import date
 from app.models.schemas import (
     MarketDataRequest,
     AnalysisResponse,
@@ -181,6 +181,26 @@ async def scan_swing_precision():
             status_code=500,
             detail=f"Swing Precision scan failed: {str(e)}"
         )
+
+
+@router.get("/scan/swing-precision/{scan_date}", response_model=List[SwingPrecisionResult])
+async def get_swing_precision_by_date(scan_date: date):
+    """
+    Gets the saved Swing Precision scan results for a specific date.
+    """
+    try:
+        results = await db_service.get_swing_precision_scan_by_date(scan_date)
+        if not results:
+            logger.warning(f"No Swing Precision scan found for date: {scan_date}")
+            return []
+        return results
+    except Exception as e:
+        logger.error(f"Error getting Swing Precision scan for {scan_date}: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to get scan results for {scan_date}: {str(e)}"
+        )
+
 
 
 @router.get("/scan/sp500", response_model=List[StockRecommendation])

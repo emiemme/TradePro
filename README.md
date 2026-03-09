@@ -277,16 +277,26 @@ trading-app/
 
 ## 🔧 Configurazione Avanzata
 
-### Variabili d'Ambiente
+## 🔧 Configurazione Avanzata
 
-| Variabile | Default | Descrizione |
-|-----------|---------|-------------|
-| `DEBUG` | `False` | Abilita modalità debug |
-| `SECRET_KEY` | - | Chiave segreta per JWT (richiesta) |
-| `DATABASE_URL` | - | URL completo database PostgreSQL |
-| `BACKEND_CORS_ORIGINS` | `http://localhost:3000` | URL consentite per CORS |
-| `DEFAULT_START_DATE` | `2020-01-01` | Data inizio dati storici |
-| `FORECAST_DAYS` | `30` | Giorni default previsioni |
+### Variabili d'Ambiente Backend
+
+Queste variabili sono necessarie per il corretto funzionamento del backend. Devono essere inserite in un file `.env` nella directory `backend/` per lo sviluppo locale, o configurate come environment variables nel tuo ambiente di produzione (es. Portainer, Heroku, etc.).
+
+| Variabile                   | Esempio                                           | Descrizione                                                                                                |
+| --------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `DATABASE_HOST`             | `localhost` (o `db` in Docker)                    | L'host del database PostgreSQL.                                                                            |
+| `DATABASE_PORT`             | `5432`                                            | La porta su cui il database PostgreSQL è in ascolto.                                                       |
+| `DATABASE_NAME`             | `trading_app`                                     | Il nome del database da utilizzare.                                                                        |
+| `DATABASE_USER`             | `trading_user`                                    | Il nome utente per accedere al database.                                                                   |
+| `DATABASE_PASSWORD`         | `your_secure_password`                            | La password per l'utente del database. **(Richiesta)**                                                     |
+| `SECRET_KEY`                | `your-super-secret-key-for-jwt`                   | Una chiave segreta lunga e casuale per la firma dei token JWT. **(Richiesta)**                            |
+| `ALGORITHM`                 | `HS256`                                           | L'algoritmo utilizzato per la firma dei token JWT.                                                         |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `1440` (24 ore)                                   | La durata di validità di un token di accesso, in minuti.                                                   |
+| `DEBUG`                     | `True` / `False`                                  | Abilita o disabilita la modalità debug di FastAPI. Impostare a `False` in produzione.                      |
+| `BACKEND_CORS_ORIGINS`      | `http://localhost:5173,http://your-frontend-domain.com` | Una lista di URL (separati da virgola) autorizzati a fare richieste al backend (CORS). **(Richiesta)** |
+| `DEFAULT_START_DATE`        | `2020-01-01`                                      | Data di default per l'inizio del download dei dati storici, se non specificata.                            |
+| `FORECAST_DAYS`             | `30`                                              | Il numero di giorni di default per cui generare le previsioni.                                             |
 
 ### Configurazione Database
 

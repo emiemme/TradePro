@@ -257,4 +257,6 @@ class SwingPrecisionResult(BaseModel):
 
 
     stop_loss: float
+    current_price: Optional[float] = None
+    price_change_percent: Optional[float] = None
 
