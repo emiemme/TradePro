@@ -49,9 +49,9 @@ uvicorn app.main:app --reload
 ```
 
 L'API sarà disponibile su:
-- **http://localhost:8000** - Root endpoint
-- **http://localhost:8000/docs** - Documentazione interattiva Swagger UI
-- **http://localhost:8000/redoc** - Documentazione alternativa
+- **http://localhost:7500** - Root endpoint
+- **http://localhost:7500/docs** - Documentazione interattiva Swagger UI
+- **http://localhost:7500/redoc** - Documentazione alternativa
 
 ## 📖 API Endpoints
 
@@ -78,18 +78,18 @@ L'API sarà disponibile su:
 
 ### Analisi completa di Apple
 ```bash
-curl -X POST "http://localhost:8000/api/v1/analysis/AAPL" \
+curl -X POST "http://localhost:7500/api/v1/analysis/AAPL" \
   -H "accept: application/json"
 ```
 
 ### Dati per grafici con indicatori
 ```bash
-curl "http://localhost:8000/api/v1/charts/MSFT?include_indicators=true&period=1y"
+curl "http://localhost:7500/api/v1/charts/MSFT?include_indicators=true&period=1y"
 ```
 
 ### Previsioni a 60 giorni
 ```bash
-curl "http://localhost:8000/api/v1/analysis/TSLA/forecast?days=60&model=trend"
+curl "http://localhost:7500/api/v1/analysis/TSLA/forecast?days=60&model=trend"
 ```
 
 ## 🏗️ Architettura

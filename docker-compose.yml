@@ -1,4 +1,5 @@
 version: '3.8'
+name: 'trading-app'
 
 services:
   db:
@@ -6,37 +7,60 @@ services:
     container_name: trading_app_db
     volumes:
       - postgres_data:/var/lib/postgresql/data/
-    ports:
-      - "5432:5432"
     environment:
       - POSTGRES_DB=${DATABASE_NAME}
       - POSTGRES_USER=${DATABASE_USER}
       - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USER} -d ${DATABASE_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - trade_pro_network
 
   backend:
     container_name: trading_app_backend
-    build: ./backend
+    build:
+      context: ./backend
     ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app  # Sincronizza il codice per lo sviluppo
-    depends_on:
-      - db
+      - "7500:7500"
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_PORT=${DATABASE_PORT}
+      - DATABASE_NAME=${DATABASE_NAME}
+      - DATABASE_USER=${DATABASE_USER}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALGORITHM=${ALGORITHM}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES}
+      - DEBUG=True
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS}
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - trade_pro_network
 
   frontend:
     container_name: trading_app_frontend
     build:
       context: ./frontend
-      args:
-        # L'URL /api/ viene inoltrato da Nginx al backend
-        PUBLIC_API_URL: /api
     ports:
-      - "5173:80"
+      - "5173:5173"
+    volumes:
+      - /app/node_modules
     depends_on:
       - backend
     restart: unless-stopped
+    networks:
+      - trade_pro_network
 
 volumes:
   postgres_data:
+
+networks:
+  trade_pro_network:
+    driver: bridge

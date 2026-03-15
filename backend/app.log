@@ -46133,3 +46133,1319 @@
 2026-03-06 16:16:54,492 - app.core.logging - INFO - Getting Swing Chart data for symbol: EXE
 2026-03-06 16:16:55,251 - app.core.logging - INFO - Downloading data for symbol: EXE
 2026-03-06 16:16:55,398 - app.core.logging - INFO - Successfully downloaded 1272 data points for EXE
+2026-03-10 22:34:35,310 - app.core.logging - INFO - Inizializzazione database...
+2026-03-10 22:34:35,541 - app.services.database - INFO - Connessione al database stabilita
+2026-03-10 22:34:35,575 - app.services.database - INFO - Database inizializzato con successo
+2026-03-10 22:34:35,589 - app.core.logging - INFO - Database inizializzato con successo
+2026-03-10 22:35:13,798 - app.core.logging - INFO - Login tentativo: k@k.com
+2026-03-10 22:35:14,071 - app.core.logging - INFO - Login riuscito: 1
+2026-03-10 22:35:14,269 - app.core.logging - INFO - Fetching trending tickers (limit: 15)
+2026-03-10 22:35:14,475 - httpx - INFO - HTTP Request: GET https://old.reddit.com/r/wallstreetbets/new.json?limit=100 "HTTP/1.1 403 Blocked"
+2026-03-10 22:35:14,496 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-03-10 22:35:14,504 - app.core.logging - INFO - Fetching market sentiment overview
+2026-03-10 22:35:14,656 - httpx - INFO - HTTP Request: GET https://www.reddit.com/r/wallstreetbets/search.json?q=What+Are+Your+Moves+Tomorrow&restrict_sr=true&sort=new&t=day&limit=10 "HTTP/1.1 403 Blocked"
+2026-03-10 22:35:14,677 - app.services.reddit - WARNING - Reddit API returned status 403
+2026-03-10 22:35:16,567 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-10
+2026-03-10 22:35:18,837 - app.core.logging - INFO - Starting Swing Precision scan...
+2026-03-10 22:35:18,839 - app.core.logging - INFO - Downloading S&P 500 symbol list from Wikipedia...
+2026-03-10 22:35:18,942 - app.core.logging - INFO - Successfully downloaded 503 S&P 500 symbols.
+2026-03-10 22:35:18,943 - app.core.logging - INFO - Downloading Euronext 100 symbol list from Wikipedia...
+2026-03-10 22:35:18,958 - app.core.logging - INFO - Successfully downloaded 102 Euronext 100 symbols.
+2026-03-10 22:35:18,958 - app.core.logging - INFO - Downloading FTSE MIB symbol list from Wikipedia...
+2026-03-10 22:35:18,966 - app.core.logging - INFO - Successfully downloaded 40 FTSE MIB symbols.
+2026-03-10 22:35:18,966 - app.core.logging - INFO - Downloading data for symbol: PRX.AS
+2026-03-10 22:35:19,372 - app.core.logging - INFO - Successfully downloaded 1585 data points for PRX.AS
+2026-03-10 22:35:19,776 - app.core.logging - INFO - Downloading data for symbol: AMCR
+2026-03-10 22:35:20,001 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMCR
+2026-03-10 22:35:20,010 - app.core.logging - INFO - Downloading data for symbol: KDP
+2026-03-10 22:35:20,164 - app.core.logging - INFO - Successfully downloaded 1553 data points for KDP
+2026-03-10 22:35:20,171 - app.core.logging - INFO - Downloading data for symbol: AON
+2026-03-10 22:35:20,327 - app.core.logging - INFO - Successfully downloaded 1553 data points for AON
+2026-03-10 22:35:20,334 - app.core.logging - INFO - Downloading data for symbol: LOW
+2026-03-10 22:35:20,481 - app.core.logging - INFO - Successfully downloaded 1553 data points for LOW
+2026-03-10 22:35:20,490 - app.core.logging - INFO - Downloading data for symbol: ED
+2026-03-10 22:35:20,695 - app.core.logging - INFO - Successfully downloaded 1553 data points for ED
+2026-03-10 22:35:20,703 - app.core.logging - INFO - Downloading data for symbol: MOH
+2026-03-10 22:35:20,824 - app.core.logging - INFO - Successfully downloaded 1553 data points for MOH
+2026-03-10 22:35:20,832 - app.core.logging - INFO - Downloading data for symbol: SOLV
+2026-03-10 22:35:21,003 - app.core.logging - INFO - Successfully downloaded 489 data points for SOLV
+2026-03-10 22:35:21,010 - app.core.logging - INFO - Downloading data for symbol: MAR
+2026-03-10 22:35:21,163 - app.core.logging - INFO - Successfully downloaded 1553 data points for MAR
+2026-03-10 22:35:21,171 - app.core.logging - INFO - Downloading data for symbol: BRO
+2026-03-10 22:35:21,304 - app.core.logging - INFO - Successfully downloaded 1553 data points for BRO
+2026-03-10 22:35:21,312 - app.core.logging - INFO - Downloading data for symbol: WDAY
+2026-03-10 22:35:21,441 - app.core.logging - INFO - Successfully downloaded 1553 data points for WDAY
+2026-03-10 22:35:21,449 - app.core.logging - INFO - Downloading data for symbol: TIT.MI
+2026-03-10 22:35:21,647 - app.core.logging - INFO - Successfully downloaded 1573 data points for TIT.MI
+2026-03-10 22:35:21,656 - app.core.logging - INFO - Downloading data for symbol: CRH
+2026-03-10 22:35:21,834 - app.core.logging - INFO - Successfully downloaded 1553 data points for CRH
+2026-03-10 22:35:21,843 - app.core.logging - INFO - Downloading data for symbol: EA
+2026-03-10 22:35:21,986 - app.core.logging - INFO - Successfully downloaded 1553 data points for EA
+2026-03-10 22:35:21,995 - app.core.logging - INFO - Downloading data for symbol: GL
+2026-03-10 22:35:22,184 - app.core.logging - INFO - Successfully downloaded 1553 data points for GL
+2026-03-10 22:35:22,192 - app.core.logging - INFO - Downloading data for symbol: BR
+2026-03-10 22:35:22,340 - app.core.logging - INFO - Successfully downloaded 1553 data points for BR
+2026-03-10 22:35:22,347 - app.core.logging - INFO - Downloading data for symbol: TPR
+2026-03-10 22:35:22,589 - app.core.logging - INFO - Successfully downloaded 1553 data points for TPR
+2026-03-10 22:35:22,598 - app.core.logging - INFO - Downloading data for symbol: ADI
+2026-03-10 22:35:22,718 - app.core.logging - INFO - Successfully downloaded 1553 data points for ADI
+2026-03-10 22:35:22,728 - app.core.logging - INFO - Downloading data for symbol: LDOS
+2026-03-10 22:35:22,869 - app.core.logging - INFO - Successfully downloaded 1553 data points for LDOS
+2026-03-10 22:35:22,877 - app.core.logging - INFO - Downloading data for symbol: CBRE
+2026-03-10 22:35:22,999 - app.core.logging - INFO - Successfully downloaded 1553 data points for CBRE
+2026-03-10 22:35:23,007 - app.core.logging - INFO - Downloading data for symbol: GNRC
+2026-03-10 22:35:23,168 - app.core.logging - INFO - Successfully downloaded 1553 data points for GNRC
+2026-03-10 22:35:23,181 - app.core.logging - INFO - Downloading data for symbol: RTX
+2026-03-10 22:35:23,392 - app.core.logging - INFO - Successfully downloaded 1553 data points for RTX
+2026-03-10 22:35:23,409 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for RTX
+2026-03-10 22:35:23,409 - app.core.logging - INFO - Downloading data for symbol: DOV
+2026-03-10 22:35:23,575 - app.core.logging - INFO - Successfully downloaded 1553 data points for DOV
+2026-03-10 22:35:23,582 - app.core.logging - INFO - Downloading data for symbol: ADSK
+2026-03-10 22:35:23,757 - app.core.logging - INFO - Successfully downloaded 1553 data points for ADSK
+2026-03-10 22:35:23,765 - app.core.logging - INFO - Downloading data for symbol: UPS
+2026-03-10 22:35:23,947 - app.core.logging - INFO - Successfully downloaded 1553 data points for UPS
+2026-03-10 22:35:23,956 - app.core.logging - INFO - Downloading data for symbol: XYL
+2026-03-10 22:35:24,102 - app.core.logging - INFO - Successfully downloaded 1553 data points for XYL
+2026-03-10 22:35:24,111 - app.core.logging - INFO - Downloading data for symbol: MO
+2026-03-10 22:35:24,283 - app.core.logging - INFO - Successfully downloaded 1553 data points for MO
+2026-03-10 22:35:24,292 - app.core.logging - INFO - Downloading data for symbol: EME
+2026-03-10 22:35:24,437 - app.core.logging - INFO - Successfully downloaded 1553 data points for EME
+2026-03-10 22:35:24,444 - app.core.logging - INFO - Downloading data for symbol: Q
+2026-03-10 22:35:24,518 - app.core.logging - INFO - Successfully downloaded 91 data points for Q
+2026-03-10 22:35:24,518 - app.core.logging - INFO - Downloading data for symbol: MAA
+2026-03-10 22:35:24,649 - app.core.logging - INFO - Successfully downloaded 1553 data points for MAA
+2026-03-10 22:35:24,656 - app.core.logging - INFO - Downloading data for symbol: UNI.MI
+2026-03-10 22:35:24,811 - app.core.logging - INFO - Successfully downloaded 1573 data points for UNI.MI
+2026-03-10 22:35:24,820 - app.core.logging - INFO - Downloading data for symbol: TSN
+2026-03-10 22:35:24,997 - app.core.logging - INFO - Successfully downloaded 1553 data points for TSN
+2026-03-10 22:35:25,005 - app.core.logging - INFO - Downloading data for symbol: IT
+2026-03-10 22:35:25,128 - app.core.logging - INFO - Successfully downloaded 1553 data points for IT
+2026-03-10 22:35:25,137 - app.core.logging - INFO - Downloading data for symbol: AMAT
+2026-03-10 22:35:25,266 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMAT
+2026-03-10 22:35:25,276 - app.core.logging - INFO - Downloading data for symbol: NVDA
+2026-03-10 22:35:25,432 - app.core.logging - INFO - Successfully downloaded 1553 data points for NVDA
+2026-03-10 22:35:25,440 - app.core.logging - INFO - Downloading data for symbol: LRCX
+2026-03-10 22:35:25,699 - app.core.logging - INFO - Successfully downloaded 1553 data points for LRCX
+2026-03-10 22:35:25,710 - app.core.logging - INFO - Downloading data for symbol: VTR
+2026-03-10 22:35:25,889 - app.core.logging - INFO - Successfully downloaded 1553 data points for VTR
+2026-03-10 22:35:25,902 - app.core.logging - INFO - Downloading data for symbol: DSY.PA
+2026-03-10 22:35:26,054 - app.core.logging - INFO - Successfully downloaded 1585 data points for DSY.PA
+2026-03-10 22:35:26,066 - app.core.logging - INFO - Downloading data for symbol: AMP
+2026-03-10 22:35:26,189 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMP
+2026-03-10 22:35:26,198 - app.core.logging - INFO - Downloading data for symbol: PHIA.AS
+2026-03-10 22:35:26,488 - app.core.logging - INFO - Successfully downloaded 1585 data points for PHIA.AS
+2026-03-10 22:35:26,496 - app.core.logging - INFO - Downloading data for symbol: AAPL
+2026-03-10 22:35:26,645 - app.core.logging - INFO - Successfully downloaded 1553 data points for AAPL
+2026-03-10 22:35:26,654 - app.core.logging - INFO - Downloading data for symbol: CMS
+2026-03-10 22:35:26,810 - app.core.logging - INFO - Successfully downloaded 1553 data points for CMS
+2026-03-10 22:35:26,817 - app.core.logging - INFO - Downloading data for symbol: PLTR
+2026-03-10 22:35:26,944 - app.core.logging - INFO - Successfully downloaded 1365 data points for PLTR
+2026-03-10 22:35:26,952 - app.core.logging - INFO - Downloading data for symbol: EDPR.LS
+2026-03-10 22:35:27,112 - app.core.logging - INFO - Successfully downloaded 1585 data points for EDPR.LS
+2026-03-10 22:35:27,128 - app.core.logging - INFO - Downloading data for symbol: NWSA
+2026-03-10 22:35:27,244 - app.core.logging - INFO - Successfully downloaded 1553 data points for NWSA
+2026-03-10 22:35:27,252 - app.core.logging - INFO - Downloading data for symbol: SPM.MI
+2026-03-10 22:35:27,402 - app.core.logging - INFO - Successfully downloaded 1573 data points for SPM.MI
+2026-03-10 22:35:27,410 - app.core.logging - INFO - Downloading data for symbol: A2A.MI
+2026-03-10 22:35:27,672 - app.core.logging - INFO - Successfully downloaded 1573 data points for A2A.MI
+2026-03-10 22:35:27,680 - app.core.logging - INFO - Downloading data for symbol: AXON
+2026-03-10 22:35:27,813 - app.core.logging - INFO - Successfully downloaded 1553 data points for AXON
+2026-03-10 22:35:27,820 - app.core.logging - INFO - Downloading data for symbol: LDO.MI
+2026-03-10 22:35:28,021 - app.core.logging - INFO - Successfully downloaded 1573 data points for LDO.MI
+2026-03-10 22:35:28,035 - app.core.logging - INFO - Downloading data for symbol: MNST
+2026-03-10 22:35:28,133 - app.core.logging - INFO - Successfully downloaded 1553 data points for MNST
+2026-03-10 22:35:28,142 - app.core.logging - INFO - Downloading data for symbol: ROST
+2026-03-10 22:35:28,273 - app.core.logging - INFO - Successfully downloaded 1553 data points for ROST
+2026-03-10 22:35:28,281 - app.core.logging - INFO - Downloading data for symbol: TSCO
+2026-03-10 22:35:28,442 - app.core.logging - INFO - Successfully downloaded 1553 data points for TSCO
+2026-03-10 22:35:28,450 - app.core.logging - INFO - Downloading data for symbol: SPG
+2026-03-10 22:35:28,623 - app.core.logging - INFO - Successfully downloaded 1553 data points for SPG
+2026-03-10 22:35:28,631 - app.core.logging - INFO - Downloading data for symbol: HAL
+2026-03-10 22:35:28,786 - app.core.logging - INFO - Successfully downloaded 1553 data points for HAL
+2026-03-10 22:35:28,795 - app.core.logging - INFO - Downloading data for symbol: TXT
+2026-03-10 22:35:29,006 - app.core.logging - INFO - Successfully downloaded 1553 data points for TXT
+2026-03-10 22:35:29,014 - app.core.logging - INFO - Downloading data for symbol: CARR
+2026-03-10 22:35:29,150 - app.core.logging - INFO - Successfully downloaded 1500 data points for CARR
+2026-03-10 22:35:29,158 - app.core.logging - INFO - Downloading data for symbol: MAS
+2026-03-10 22:35:29,355 - app.core.logging - INFO - Successfully downloaded 1553 data points for MAS
+2026-03-10 22:35:29,367 - app.core.logging - INFO - Downloading data for symbol: SCHW
+2026-03-10 22:35:29,521 - app.core.logging - INFO - Successfully downloaded 1553 data points for SCHW
+2026-03-10 22:35:29,529 - app.core.logging - INFO - Downloading data for symbol: HOLX
+2026-03-10 22:35:29,624 - app.core.logging - INFO - Successfully downloaded 1553 data points for HOLX
+2026-03-10 22:35:29,633 - app.core.logging - INFO - Downloading data for symbol: GEN
+2026-03-10 22:35:29,773 - app.core.logging - INFO - Successfully downloaded 1553 data points for GEN
+2026-03-10 22:35:29,780 - app.core.logging - INFO - Downloading data for symbol: KHC
+2026-03-10 22:35:29,891 - app.core.logging - INFO - Successfully downloaded 1553 data points for KHC
+2026-03-10 22:35:29,899 - app.core.logging - INFO - Downloading data for symbol: GOOGL
+2026-03-10 22:35:30,106 - app.core.logging - INFO - Successfully downloaded 1553 data points for GOOGL
+2026-03-10 22:35:30,113 - app.core.logging - INFO - Downloading data for symbol: SYY
+2026-03-10 22:35:30,255 - app.core.logging - INFO - Successfully downloaded 1553 data points for SYY
+2026-03-10 22:35:30,264 - app.core.logging - INFO - Downloading data for symbol: ANET
+2026-03-10 22:35:30,362 - app.core.logging - INFO - Successfully downloaded 1553 data points for ANET
+2026-03-10 22:35:30,370 - app.core.logging - INFO - Downloading data for symbol: SAF.PA
+2026-03-10 22:35:30,547 - app.core.logging - INFO - Successfully downloaded 1585 data points for SAF.PA
+2026-03-10 22:35:30,563 - app.core.logging - INFO - Downloading data for symbol: ALGN
+2026-03-10 22:35:30,690 - app.core.logging - INFO - Successfully downloaded 1553 data points for ALGN
+2026-03-10 22:35:30,698 - app.core.logging - INFO - Downloading data for symbol: GS
+2026-03-10 22:35:30,861 - app.core.logging - INFO - Successfully downloaded 1553 data points for GS
+2026-03-10 22:35:30,869 - app.core.logging - INFO - Downloading data for symbol: UHS
+2026-03-10 22:35:31,039 - app.core.logging - INFO - Successfully downloaded 1553 data points for UHS
+2026-03-10 22:35:31,048 - app.core.logging - INFO - Downloading data for symbol: FTV
+2026-03-10 22:35:31,224 - app.core.logging - INFO - Successfully downloaded 1553 data points for FTV
+2026-03-10 22:35:31,231 - app.core.logging - INFO - Downloading data for symbol: PTC
+2026-03-10 22:35:31,327 - app.core.logging - INFO - Successfully downloaded 1553 data points for PTC
+2026-03-10 22:35:31,335 - app.core.logging - INFO - Downloading data for symbol: UNP
+2026-03-10 22:35:31,517 - app.core.logging - INFO - Successfully downloaded 1553 data points for UNP
+2026-03-10 22:35:31,524 - app.core.logging - INFO - Downloading data for symbol: RMD
+2026-03-10 22:35:31,709 - app.core.logging - INFO - Successfully downloaded 1553 data points for RMD
+2026-03-10 22:35:31,722 - app.core.logging - INFO - Downloading data for symbol: AVGO
+2026-03-10 22:35:31,944 - app.core.logging - INFO - Successfully downloaded 1553 data points for AVGO
+2026-03-10 22:35:31,953 - app.core.logging - INFO - Downloading data for symbol: EXR
+2026-03-10 22:35:32,099 - app.core.logging - INFO - Successfully downloaded 1553 data points for EXR
+2026-03-10 22:35:32,108 - app.core.logging - INFO - Downloading data for symbol: KRX.IR
+2026-03-10 22:35:32,313 - app.core.logging - INFO - Successfully downloaded 1575 data points for KRX.IR
+2026-03-10 22:35:32,321 - app.core.logging - INFO - Downloading data for symbol: PODD
+2026-03-10 22:35:32,417 - app.core.logging - INFO - Successfully downloaded 1553 data points for PODD
+2026-03-10 22:35:32,424 - app.core.logging - INFO - Downloading data for symbol: PKG
+2026-03-10 22:35:32,555 - app.core.logging - INFO - Successfully downloaded 1553 data points for PKG
+2026-03-10 22:35:32,562 - app.core.logging - INFO - Downloading data for symbol: TRMB
+2026-03-10 22:35:32,648 - app.core.logging - INFO - Successfully downloaded 1553 data points for TRMB
+2026-03-10 22:35:32,656 - app.core.logging - INFO - Downloading data for symbol: GEHC
+2026-03-10 22:35:32,780 - app.core.logging - INFO - Successfully downloaded 808 data points for GEHC
+2026-03-10 22:35:32,787 - app.core.logging - INFO - Downloading data for symbol: APD
+2026-03-10 22:35:32,922 - app.core.logging - INFO - Successfully downloaded 1553 data points for APD
+2026-03-10 22:35:32,930 - app.core.logging - INFO - Downloading data for symbol: HOOD
+2026-03-10 22:35:33,047 - app.core.logging - INFO - Successfully downloaded 1157 data points for HOOD
+2026-03-10 22:35:33,056 - app.core.logging - INFO - Downloading data for symbol: FANG
+2026-03-10 22:35:33,199 - app.core.logging - INFO - Successfully downloaded 1553 data points for FANG
+2026-03-10 22:35:33,206 - app.core.logging - INFO - Downloading data for symbol: WYNN
+2026-03-10 22:35:33,352 - app.core.logging - INFO - Successfully downloaded 1553 data points for WYNN
+2026-03-10 22:35:33,360 - app.core.logging - INFO - Downloading data for symbol: MT.AS
+2026-03-10 22:35:33,632 - app.core.logging - INFO - Successfully downloaded 1585 data points for MT.AS
+2026-03-10 22:35:33,641 - app.core.logging - INFO - Downloading data for symbol: CVNA
+2026-03-10 22:35:33,756 - app.core.logging - INFO - Successfully downloaded 1553 data points for CVNA
+2026-03-10 22:35:33,765 - app.core.logging - INFO - Downloading data for symbol: CB
+2026-03-10 22:35:33,906 - app.core.logging - INFO - Successfully downloaded 1553 data points for CB
+2026-03-10 22:35:33,916 - app.core.logging - INFO - Downloading data for symbol: VRSK
+2026-03-10 22:35:34,035 - app.core.logging - INFO - Successfully downloaded 1553 data points for VRSK
+2026-03-10 22:35:34,042 - app.core.logging - INFO - Downloading data for symbol: BEN
+2026-03-10 22:35:34,243 - app.core.logging - INFO - Successfully downloaded 1553 data points for BEN
+2026-03-10 22:35:34,251 - app.core.logging - INFO - Downloading data for symbol: ORA.PA
+2026-03-10 22:35:34,420 - app.core.logging - INFO - Successfully downloaded 1585 data points for ORA.PA
+2026-03-10 22:35:34,427 - app.core.logging - INFO - Downloading data for symbol: BPSO.MI
+2026-03-10 22:35:34,557 - app.core.logging - INFO - Successfully downloaded 1573 data points for BPSO.MI
+2026-03-10 22:35:34,566 - app.core.logging - INFO - Downloading data for symbol: DSFIR.AS
+2026-03-10 22:35:34,689 - app.core.logging - INFO - Successfully downloaded 739 data points for DSFIR.AS
+2026-03-10 22:35:34,696 - app.core.logging - INFO - Downloading data for symbol: FOX
+2026-03-10 22:35:34,833 - app.core.logging - INFO - Successfully downloaded 1553 data points for FOX
+2026-03-10 22:35:34,841 - app.core.logging - INFO - Downloading data for symbol: HRL
+2026-03-10 22:35:35,067 - app.core.logging - INFO - Successfully downloaded 1553 data points for HRL
+2026-03-10 22:35:35,077 - app.core.logging - INFO - Downloading data for symbol: BLK
+2026-03-10 22:35:35,238 - app.core.logging - INFO - Successfully downloaded 1553 data points for BLK
+2026-03-10 22:35:35,246 - app.core.logging - INFO - Downloading data for symbol: DXCM
+2026-03-10 22:35:35,341 - app.core.logging - INFO - Successfully downloaded 1553 data points for DXCM
+2026-03-10 22:35:35,351 - app.core.logging - INFO - Downloading data for symbol: KEY
+2026-03-10 22:35:35,629 - app.core.logging - INFO - Successfully downloaded 1553 data points for KEY
+2026-03-10 22:35:35,636 - app.core.logging - INFO - Downloading data for symbol: WST
+2026-03-10 22:35:35,843 - app.core.logging - INFO - Successfully downloaded 1553 data points for WST
+2026-03-10 22:35:35,851 - app.core.logging - INFO - Downloading data for symbol: ATO
+2026-03-10 22:35:36,042 - app.core.logging - INFO - Successfully downloaded 1553 data points for ATO
+2026-03-10 22:35:36,050 - app.core.logging - INFO - Downloading data for symbol: TRV
+2026-03-10 22:35:36,212 - app.core.logging - INFO - Successfully downloaded 1553 data points for TRV
+2026-03-10 22:35:36,220 - app.core.logging - INFO - Downloading data for symbol: INTU
+2026-03-10 22:35:36,462 - app.core.logging - INFO - Successfully downloaded 1553 data points for INTU
+2026-03-10 22:35:36,470 - app.core.logging - INFO - Downloading data for symbol: MOWI.OL
+2026-03-10 22:35:36,588 - app.core.logging - INFO - Successfully downloaded 1555 data points for MOWI.OL
+2026-03-10 22:35:36,595 - app.core.logging - INFO - Downloading data for symbol: SHW
+2026-03-10 22:35:36,739 - app.core.logging - INFO - Successfully downloaded 1553 data points for SHW
+2026-03-10 22:35:36,746 - app.core.logging - INFO - Downloading data for symbol: SBUX
+2026-03-10 22:35:36,926 - app.core.logging - INFO - Successfully downloaded 1553 data points for SBUX
+2026-03-10 22:35:36,933 - app.core.logging - INFO - Downloading data for symbol: JBHT
+2026-03-10 22:35:37,073 - app.core.logging - INFO - Successfully downloaded 1553 data points for JBHT
+2026-03-10 22:35:37,080 - app.core.logging - INFO - Downloading data for symbol: UCB.BR
+2026-03-10 22:35:37,318 - app.core.logging - INFO - Successfully downloaded 1585 data points for UCB.BR
+2026-03-10 22:35:37,325 - app.core.logging - INFO - Downloading data for symbol: TDG
+2026-03-10 22:35:37,494 - app.core.logging - INFO - Successfully downloaded 1553 data points for TDG
+2026-03-10 22:35:37,501 - app.core.logging - INFO - Downloading data for symbol: AME
+2026-03-10 22:35:37,674 - app.core.logging - INFO - Successfully downloaded 1553 data points for AME
+2026-03-10 22:35:37,682 - app.core.logging - INFO - Downloading data for symbol: ROK
+2026-03-10 22:35:37,824 - app.core.logging - INFO - Successfully downloaded 1553 data points for ROK
+2026-03-10 22:35:37,831 - app.core.logging - INFO - Downloading data for symbol: EL
+2026-03-10 22:35:37,961 - app.core.logging - INFO - Successfully downloaded 1553 data points for EL
+2026-03-10 22:35:37,970 - app.core.logging - INFO - Downloading data for symbol: TROW
+2026-03-10 22:35:38,114 - app.core.logging - INFO - Successfully downloaded 1553 data points for TROW
+2026-03-10 22:35:38,121 - app.core.logging - INFO - Downloading data for symbol: TSLA
+2026-03-10 22:35:38,284 - app.core.logging - INFO - Successfully downloaded 1553 data points for TSLA
+2026-03-10 22:35:38,291 - app.core.logging - INFO - Downloading data for symbol: AZO
+2026-03-10 22:35:38,384 - app.core.logging - INFO - Successfully downloaded 1553 data points for AZO
+2026-03-10 22:35:38,391 - app.core.logging - INFO - Downloading data for symbol: YUM
+2026-03-10 22:35:38,514 - app.core.logging - INFO - Successfully downloaded 1553 data points for YUM
+2026-03-10 22:35:38,522 - app.core.logging - INFO - Downloading data for symbol: EW
+2026-03-10 22:35:38,649 - app.core.logging - INFO - Successfully downloaded 1553 data points for EW
+2026-03-10 22:35:38,656 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for EW
+2026-03-10 22:35:38,656 - app.core.logging - INFO - Downloading data for symbol: EXPD
+2026-03-10 22:35:38,859 - app.core.logging - INFO - Successfully downloaded 1553 data points for EXPD
+2026-03-10 22:35:38,867 - app.core.logging - INFO - Downloading data for symbol: NEXI.MI
+2026-03-10 22:35:38,964 - app.core.logging - INFO - Successfully downloaded 1573 data points for NEXI.MI
+2026-03-10 22:35:38,971 - app.core.logging - INFO - Downloading data for symbol: SU.PA
+2026-03-10 22:35:39,103 - app.core.logging - INFO - Successfully downloaded 1585 data points for SU.PA
+2026-03-10 22:35:39,110 - app.core.logging - INFO - Downloading data for symbol: PPG
+2026-03-10 22:35:39,384 - app.core.logging - INFO - Successfully downloaded 1553 data points for PPG
+2026-03-10 22:35:39,391 - app.core.logging - INFO - Downloading data for symbol: CSX
+2026-03-10 22:35:39,547 - app.core.logging - INFO - Successfully downloaded 1553 data points for CSX
+2026-03-10 22:35:39,554 - app.core.logging - INFO - Downloading data for symbol: BK
+2026-03-10 22:35:39,746 - app.core.logging - INFO - Successfully downloaded 1553 data points for BK
+2026-03-10 22:35:39,753 - app.core.logging - INFO - Downloading data for symbol: LYB
+2026-03-10 22:35:39,889 - app.core.logging - INFO - Successfully downloaded 1553 data points for LYB
+2026-03-10 22:35:39,896 - app.core.logging - INFO - Downloading data for symbol: OTIS
+2026-03-10 22:35:40,039 - app.core.logging - INFO - Successfully downloaded 1500 data points for OTIS
+2026-03-10 22:35:40,047 - app.core.logging - INFO - Downloading data for symbol: TEL
+2026-03-10 22:35:40,165 - app.core.logging - INFO - Successfully downloaded 1553 data points for TEL
+2026-03-10 22:35:40,173 - app.core.logging - INFO - Downloading data for symbol: STE
+2026-03-10 22:35:40,334 - app.core.logging - INFO - Successfully downloaded 1553 data points for STE
+2026-03-10 22:35:40,341 - app.core.logging - INFO - Downloading data for symbol: HUBB
+2026-03-10 22:35:40,616 - app.core.logging - INFO - Successfully downloaded 1553 data points for HUBB
+2026-03-10 22:35:40,623 - app.core.logging - INFO - Downloading data for symbol: NFLX
+2026-03-10 22:35:40,748 - app.core.logging - INFO - Successfully downloaded 1553 data points for NFLX
+2026-03-10 22:35:40,755 - app.core.logging - INFO - Downloading data for symbol: PFG
+2026-03-10 22:35:40,922 - app.core.logging - INFO - Successfully downloaded 1553 data points for PFG
+2026-03-10 22:35:40,930 - app.core.logging - INFO - Downloading data for symbol: STX
+2026-03-10 22:35:41,109 - app.core.logging - INFO - Successfully downloaded 1553 data points for STX
+2026-03-10 22:35:41,116 - app.core.logging - INFO - Downloading data for symbol: WKL.AS
+2026-03-10 22:35:41,322 - app.core.logging - INFO - Successfully downloaded 1585 data points for WKL.AS
+2026-03-10 22:35:41,330 - app.core.logging - INFO - Downloading data for symbol: UNH
+2026-03-10 22:35:41,503 - app.core.logging - INFO - Successfully downloaded 1553 data points for UNH
+2026-03-10 22:35:41,511 - app.core.logging - INFO - Downloading data for symbol: XEL
+2026-03-10 22:35:41,664 - app.core.logging - INFO - Successfully downloaded 1553 data points for XEL
+2026-03-10 22:35:41,672 - app.core.logging - INFO - Downloading data for symbol: PM
+2026-03-10 22:35:41,822 - app.core.logging - INFO - Successfully downloaded 1553 data points for PM
+2026-03-10 22:35:41,830 - app.core.logging - INFO - Downloading data for symbol: WMT
+2026-03-10 22:35:42,009 - app.core.logging - INFO - Successfully downloaded 1553 data points for WMT
+2026-03-10 22:35:42,017 - app.core.logging - INFO - Downloading data for symbol: SW.PA
+2026-03-10 22:35:42,180 - app.core.logging - INFO - Successfully downloaded 1585 data points for SW.PA
+2026-03-10 22:35:42,187 - app.core.logging - INFO - Downloading data for symbol: CDNS
+2026-03-10 22:35:42,317 - app.core.logging - INFO - Successfully downloaded 1553 data points for CDNS
+2026-03-10 22:35:42,325 - app.core.logging - INFO - Downloading data for symbol: LII
+2026-03-10 22:35:42,512 - app.core.logging - INFO - Successfully downloaded 1553 data points for LII
+2026-03-10 22:35:42,519 - app.core.logging - INFO - Downloading data for symbol: ZBRA
+2026-03-10 22:35:42,664 - app.core.logging - INFO - Successfully downloaded 1553 data points for ZBRA
+2026-03-10 22:35:42,671 - app.core.logging - INFO - Downloading data for symbol: D
+2026-03-10 22:35:42,962 - app.core.logging - INFO - Successfully downloaded 1553 data points for D
+2026-03-10 22:35:42,971 - app.core.logging - INFO - Downloading data for symbol: APA
+2026-03-10 22:35:43,191 - app.core.logging - INFO - Successfully downloaded 1553 data points for APA
+2026-03-10 22:35:43,198 - app.core.logging - INFO - Downloading data for symbol: ROP
+2026-03-10 22:35:43,334 - app.core.logging - INFO - Successfully downloaded 1553 data points for ROP
+2026-03-10 22:35:43,342 - app.core.logging - INFO - Downloading data for symbol: CAP.PA
+2026-03-10 22:35:43,493 - app.core.logging - INFO - Successfully downloaded 1585 data points for CAP.PA
+2026-03-10 22:35:43,501 - app.core.logging - INFO - Downloading data for symbol: HD
+2026-03-10 22:35:43,656 - app.core.logging - INFO - Successfully downloaded 1553 data points for HD
+2026-03-10 22:35:43,663 - app.core.logging - INFO - Downloading data for symbol: IG.MI
+2026-03-10 22:35:43,782 - app.core.logging - INFO - Successfully downloaded 1573 data points for IG.MI
+2026-03-10 22:35:43,789 - app.core.logging - INFO - Downloading data for symbol: CLX
+2026-03-10 22:35:44,106 - app.core.logging - INFO - Successfully downloaded 1553 data points for CLX
+2026-03-10 22:35:44,113 - app.core.logging - INFO - Downloading data for symbol: KVUE
+2026-03-10 22:35:44,201 - app.core.logging - INFO - Successfully downloaded 713 data points for KVUE
+2026-03-10 22:35:44,208 - app.core.logging - INFO - Downloading data for symbol: INTC
+2026-03-10 22:35:44,346 - app.core.logging - INFO - Successfully downloaded 1553 data points for INTC
+2026-03-10 22:35:44,353 - app.core.logging - INFO - Downloading data for symbol: BKR
+2026-03-10 22:35:44,492 - app.core.logging - INFO - Successfully downloaded 1553 data points for BKR
+2026-03-10 22:35:44,499 - app.core.logging - INFO - Downloading data for symbol: RNO.PA
+2026-03-10 22:35:44,682 - app.core.logging - INFO - Successfully downloaded 1585 data points for RNO.PA
+2026-03-10 22:35:44,689 - app.core.logging - INFO - Downloading data for symbol: ADBE
+2026-03-10 22:35:44,859 - app.core.logging - INFO - Successfully downloaded 1553 data points for ADBE
+2026-03-10 22:35:44,866 - app.core.logging - INFO - Downloading data for symbol: SNA
+2026-03-10 22:35:45,028 - app.core.logging - INFO - Successfully downloaded 1553 data points for SNA
+2026-03-10 22:35:45,035 - app.core.logging - INFO - Downloading data for symbol: URW.PA
+2026-03-10 22:35:45,146 - app.core.logging - INFO - Successfully downloaded 741 data points for URW.PA
+2026-03-10 22:35:45,153 - app.core.logging - INFO - Downloading data for symbol: WM
+2026-03-10 22:35:45,299 - app.core.logging - INFO - Successfully downloaded 1553 data points for WM
+2026-03-10 22:35:45,307 - app.core.logging - INFO - Downloading data for symbol: DVN
+2026-03-10 22:35:45,498 - app.core.logging - INFO - Successfully downloaded 1553 data points for DVN
+2026-03-10 22:35:45,506 - app.core.logging - INFO - Downloading data for symbol: IRM
+2026-03-10 22:35:45,666 - app.core.logging - INFO - Successfully downloaded 1553 data points for IRM
+2026-03-10 22:35:45,673 - app.core.logging - INFO - Downloading data for symbol: CSGP
+2026-03-10 22:35:45,796 - app.core.logging - INFO - Successfully downloaded 1553 data points for CSGP
+2026-03-10 22:35:45,803 - app.core.logging - INFO - Downloading data for symbol: FITB
+2026-03-10 22:35:45,980 - app.core.logging - INFO - Successfully downloaded 1553 data points for FITB
+2026-03-10 22:35:45,987 - app.core.logging - INFO - Downloading data for symbol: BIRG.IR
+2026-03-10 22:35:46,179 - app.core.logging - INFO - Successfully downloaded 1575 data points for BIRG.IR
+2026-03-10 22:35:46,186 - app.core.logging - INFO - Downloading data for symbol: BAX
+2026-03-10 22:35:46,442 - app.core.logging - INFO - Successfully downloaded 1553 data points for BAX
+2026-03-10 22:35:46,450 - app.core.logging - INFO - Downloading data for symbol: WBD
+2026-03-10 22:35:46,546 - app.core.logging - INFO - Successfully downloaded 1553 data points for WBD
+2026-03-10 22:35:46,554 - app.core.logging - INFO - Downloading data for symbol: VICI
+2026-03-10 22:35:46,738 - app.core.logging - INFO - Successfully downloaded 1553 data points for VICI
+2026-03-10 22:35:46,745 - app.core.logging - INFO - Downloading data for symbol: ADYEN.AS
+2026-03-10 22:35:46,867 - app.core.logging - INFO - Successfully downloaded 1585 data points for ADYEN.AS
+2026-03-10 22:35:46,875 - app.core.logging - INFO - Downloading data for symbol: AMGN
+2026-03-10 22:35:46,980 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMGN
+2026-03-10 22:35:46,989 - app.core.logging - INFO - Downloading data for symbol: BNP.PA
+2026-03-10 22:35:47,262 - app.core.logging - INFO - Successfully downloaded 1585 data points for BNP.PA
+2026-03-10 22:35:47,270 - app.core.logging - INFO - Downloading data for symbol: IFF
+2026-03-10 22:35:47,423 - app.core.logging - INFO - Successfully downloaded 1553 data points for IFF
+2026-03-10 22:35:47,432 - app.core.logging - INFO - Downloading data for symbol: MDLZ
+2026-03-10 22:35:47,565 - app.core.logging - INFO - Successfully downloaded 1553 data points for MDLZ
+2026-03-10 22:35:47,572 - app.core.logging - INFO - Downloading data for symbol: NEE
+2026-03-10 22:35:47,878 - app.core.logging - INFO - Successfully downloaded 1553 data points for NEE
+2026-03-10 22:35:47,886 - app.core.logging - INFO - Downloading data for symbol: HER.MI
+2026-03-10 22:35:48,054 - app.core.logging - INFO - Successfully downloaded 1573 data points for HER.MI
+2026-03-10 22:35:48,063 - app.core.logging - INFO - Downloading data for symbol: XOM
+2026-03-10 22:35:48,295 - app.core.logging - INFO - Successfully downloaded 1553 data points for XOM
+2026-03-10 22:35:48,303 - app.core.logging - INFO - Downloading data for symbol: EMR
+2026-03-10 22:35:48,488 - app.core.logging - INFO - Successfully downloaded 1553 data points for EMR
+2026-03-10 22:35:48,495 - app.core.logging - INFO - Downloading data for symbol: MTCH
+2026-03-10 22:35:48,610 - app.core.logging - INFO - Successfully downloaded 1553 data points for MTCH
+2026-03-10 22:35:48,617 - app.core.logging - INFO - Downloading data for symbol: CAG
+2026-03-10 22:35:48,756 - app.core.logging - INFO - Successfully downloaded 1553 data points for CAG
+2026-03-10 22:35:48,764 - app.core.logging - INFO - Downloading data for symbol: LR.PA
+2026-03-10 22:35:48,881 - app.core.logging - INFO - Successfully downloaded 1585 data points for LR.PA
+2026-03-10 22:35:48,889 - app.core.logging - INFO - Downloading data for symbol: WEC
+2026-03-10 22:35:49,071 - app.core.logging - INFO - Successfully downloaded 1553 data points for WEC
+2026-03-10 22:35:49,079 - app.core.logging - INFO - Downloading data for symbol: BZU.MI
+2026-03-10 22:35:49,263 - app.core.logging - INFO - Successfully downloaded 1573 data points for BZU.MI
+2026-03-10 22:35:49,271 - app.core.logging - INFO - Downloading data for symbol: TGT
+2026-03-10 22:35:49,452 - app.core.logging - INFO - Successfully downloaded 1553 data points for TGT
+2026-03-10 22:35:49,459 - app.core.logging - INFO - Downloading data for symbol: TDY
+2026-03-10 22:35:49,547 - app.core.logging - INFO - Successfully downloaded 1553 data points for TDY
+2026-03-10 22:35:49,555 - app.core.logging - INFO - Downloading data for symbol: C
+2026-03-10 22:35:49,733 - app.core.logging - INFO - Successfully downloaded 1553 data points for C
+2026-03-10 22:35:49,740 - app.core.logging - INFO - Downloading data for symbol: IVZ
+2026-03-10 22:35:49,910 - app.core.logging - INFO - Successfully downloaded 1553 data points for IVZ
+2026-03-10 22:35:49,918 - app.core.logging - INFO - Downloading data for symbol: IP
+2026-03-10 22:35:50,117 - app.core.logging - INFO - Successfully downloaded 1553 data points for IP
+2026-03-10 22:35:50,125 - app.core.logging - INFO - Downloading data for symbol: ALB
+2026-03-10 22:35:50,253 - app.core.logging - INFO - Successfully downloaded 1553 data points for ALB
+2026-03-10 22:35:50,261 - app.core.logging - INFO - Downloading data for symbol: CPT
+2026-03-10 22:35:50,403 - app.core.logging - INFO - Successfully downloaded 1553 data points for CPT
+2026-03-10 22:35:50,410 - app.core.logging - INFO - Downloading data for symbol: NOW
+2026-03-10 22:35:50,510 - app.core.logging - INFO - Successfully downloaded 1553 data points for NOW
+2026-03-10 22:35:50,517 - app.core.logging - INFO - Downloading data for symbol: GRMN
+2026-03-10 22:35:50,640 - app.core.logging - INFO - Successfully downloaded 1553 data points for GRMN
+2026-03-10 22:35:50,648 - app.core.logging - INFO - Downloading data for symbol: RVTY
+2026-03-10 22:35:50,937 - app.core.logging - INFO - Successfully downloaded 1553 data points for RVTY
+2026-03-10 22:35:50,945 - app.core.logging - INFO - Downloading data for symbol: T
+2026-03-10 22:35:51,094 - app.core.logging - INFO - Successfully downloaded 1553 data points for T
+2026-03-10 22:35:51,101 - app.core.logging - INFO - Downloading data for symbol: KMI
+2026-03-10 22:35:51,281 - app.core.logging - INFO - Successfully downloaded 1553 data points for KMI
+2026-03-10 22:35:51,289 - app.core.logging - INFO - Downloading data for symbol: KEYS
+2026-03-10 22:35:51,426 - app.core.logging - INFO - Successfully downloaded 1553 data points for KEYS
+2026-03-10 22:35:51,434 - app.core.logging - INFO - Downloading data for symbol: FTNT
+2026-03-10 22:35:51,522 - app.core.logging - INFO - Successfully downloaded 1553 data points for FTNT
+2026-03-10 22:35:51,529 - app.core.logging - INFO - Downloading data for symbol: FAST
+2026-03-10 22:35:51,743 - app.core.logging - INFO - Successfully downloaded 1553 data points for FAST
+2026-03-10 22:35:51,751 - app.core.logging - INFO - Downloading data for symbol: REG
+2026-03-10 22:35:51,924 - app.core.logging - INFO - Successfully downloaded 1553 data points for REG
+2026-03-10 22:35:51,931 - app.core.logging - INFO - Downloading data for symbol: DGX
+2026-03-10 22:35:52,194 - app.core.logging - INFO - Successfully downloaded 1553 data points for DGX
+2026-03-10 22:35:52,202 - app.core.logging - INFO - Downloading data for symbol: ODFL
+2026-03-10 22:35:52,344 - app.core.logging - INFO - Successfully downloaded 1553 data points for ODFL
+2026-03-10 22:35:52,352 - app.core.logging - INFO - Downloading data for symbol: APP
+2026-03-10 22:35:52,471 - app.core.logging - INFO - Successfully downloaded 1230 data points for APP
+2026-03-10 22:35:52,478 - app.core.logging - INFO - Downloading data for symbol: PNR
+2026-03-10 22:35:52,689 - app.core.logging - INFO - Successfully downloaded 1553 data points for PNR
+2026-03-10 22:35:52,696 - app.core.logging - INFO - Downloading data for symbol: FRT
+2026-03-10 22:35:52,843 - app.core.logging - INFO - Successfully downloaded 1553 data points for FRT
+2026-03-10 22:35:52,851 - app.core.logging - INFO - Downloading data for symbol: MLM
+2026-03-10 22:35:53,025 - app.core.logging - INFO - Successfully downloaded 1553 data points for MLM
+2026-03-10 22:35:53,032 - app.core.logging - INFO - Downloading data for symbol: WAT
+2026-03-10 22:35:53,126 - app.core.logging - INFO - Successfully downloaded 1553 data points for WAT
+2026-03-10 22:35:53,133 - app.core.logging - INFO - Downloading data for symbol: A
+2026-03-10 22:35:53,251 - app.core.logging - INFO - Successfully downloaded 1553 data points for A
+2026-03-10 22:35:53,261 - app.core.logging - INFO - Downloading data for symbol: WRB
+2026-03-10 22:35:53,590 - app.core.logging - INFO - Successfully downloaded 1553 data points for WRB
+2026-03-10 22:35:53,597 - app.core.logging - INFO - Downloading data for symbol: TAP
+2026-03-10 22:35:53,736 - app.core.logging - INFO - Successfully downloaded 1553 data points for TAP
+2026-03-10 22:35:53,743 - app.core.logging - INFO - Downloading data for symbol: DASH
+2026-03-10 22:35:53,862 - app.core.logging - INFO - Successfully downloaded 1316 data points for DASH
+2026-03-10 22:35:53,871 - app.core.logging - INFO - Downloading data for symbol: ESS
+2026-03-10 22:35:54,049 - app.core.logging - INFO - Successfully downloaded 1553 data points for ESS
+2026-03-10 22:35:54,056 - app.core.logging - INFO - Downloading data for symbol: TTD
+2026-03-10 22:35:54,190 - app.core.logging - INFO - Successfully downloaded 1553 data points for TTD
+2026-03-10 22:35:54,198 - app.core.logging - INFO - Downloading data for symbol: JBL
+2026-03-10 22:35:54,350 - app.core.logging - INFO - Successfully downloaded 1553 data points for JBL
+2026-03-10 22:35:54,357 - app.core.logging - INFO - Downloading data for symbol: BMPS.MI
+2026-03-10 22:35:54,574 - app.core.logging - INFO - Successfully downloaded 1573 data points for BMPS.MI
+2026-03-10 22:35:54,582 - app.core.logging - INFO - Downloading data for symbol: DAL
+2026-03-10 22:35:54,695 - app.core.logging - INFO - Successfully downloaded 1553 data points for DAL
+2026-03-10 22:35:54,702 - app.core.logging - INFO - Downloading data for symbol: WTW
+2026-03-10 22:35:54,824 - app.core.logging - INFO - Successfully downloaded 1553 data points for WTW
+2026-03-10 22:35:54,832 - app.core.logging - INFO - Downloading data for symbol: PNW
+2026-03-10 22:35:55,029 - app.core.logging - INFO - Successfully downloaded 1553 data points for PNW
+2026-03-10 22:35:55,038 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for PNW
+2026-03-10 22:35:55,038 - app.core.logging - INFO - Downloading data for symbol: WY
+2026-03-10 22:35:55,245 - app.core.logging - INFO - Successfully downloaded 1553 data points for WY
+2026-03-10 22:35:55,252 - app.core.logging - INFO - Downloading data for symbol: JKHY
+2026-03-10 22:35:55,570 - app.core.logging - INFO - Successfully downloaded 1553 data points for JKHY
+2026-03-10 22:35:55,578 - app.core.logging - INFO - Downloading data for symbol: LMT
+2026-03-10 22:35:55,753 - app.core.logging - INFO - Successfully downloaded 1553 data points for LMT
+2026-03-10 22:35:55,760 - app.core.logging - INFO - Downloading data for symbol: LULU
+2026-03-10 22:35:55,885 - app.core.logging - INFO - Successfully downloaded 1553 data points for LULU
+2026-03-10 22:35:55,894 - app.core.logging - INFO - Downloading data for symbol: JNJ
+2026-03-10 22:35:56,120 - app.core.logging - INFO - Successfully downloaded 1553 data points for JNJ
+2026-03-10 22:35:56,127 - app.core.logging - INFO - Downloading data for symbol: KPN.AS
+2026-03-10 22:35:56,306 - app.core.logging - INFO - Successfully downloaded 1585 data points for KPN.AS
+2026-03-10 22:35:56,313 - app.core.logging - INFO - Downloading data for symbol: AIG
+2026-03-10 22:35:56,472 - app.core.logging - INFO - Successfully downloaded 1553 data points for AIG
+2026-03-10 22:35:56,479 - app.core.logging - INFO - Downloading data for symbol: SGO.PA
+2026-03-10 22:35:56,653 - app.core.logging - INFO - Successfully downloaded 1585 data points for SGO.PA
+2026-03-10 22:35:56,661 - app.core.logging - INFO - Downloading data for symbol: UCG.MI
+2026-03-10 22:35:56,825 - app.core.logging - INFO - Successfully downloaded 1573 data points for UCG.MI
+2026-03-10 22:35:56,833 - app.core.logging - INFO - Downloading data for symbol: INGA.AS
+2026-03-10 22:35:57,035 - app.core.logging - INFO - Successfully downloaded 1585 data points for INGA.AS
+2026-03-10 22:35:57,043 - app.core.logging - INFO - Downloading data for symbol: ADP
+2026-03-10 22:35:57,199 - app.core.logging - INFO - Successfully downloaded 1553 data points for ADP
+2026-03-10 22:35:57,207 - app.core.logging - INFO - Downloading data for symbol: TPL
+2026-03-10 22:35:57,368 - app.core.logging - INFO - Successfully downloaded 1553 data points for TPL
+2026-03-10 22:35:57,375 - app.core.logging - INFO - Downloading data for symbol: VLTO
+2026-03-10 22:35:57,566 - app.core.logging - INFO - Successfully downloaded 608 data points for VLTO
+2026-03-10 22:35:57,573 - app.core.logging - INFO - Downloading data for symbol: COST
+2026-03-10 22:35:57,757 - app.core.logging - INFO - Successfully downloaded 1553 data points for COST
+2026-03-10 22:35:57,765 - app.core.logging - INFO - Downloading data for symbol: CPB
+2026-03-10 22:35:57,975 - app.core.logging - INFO - Successfully downloaded 1553 data points for CPB
+2026-03-10 22:35:57,982 - app.core.logging - INFO - Downloading data for symbol: CVX
+2026-03-10 22:35:58,181 - app.core.logging - INFO - Successfully downloaded 1553 data points for CVX
+2026-03-10 22:35:58,189 - app.core.logging - INFO - Downloading data for symbol: IBM
+2026-03-10 22:35:58,408 - app.core.logging - INFO - Successfully downloaded 1553 data points for IBM
+2026-03-10 22:35:58,416 - app.core.logging - INFO - Downloading data for symbol: HON
+2026-03-10 22:35:58,610 - app.core.logging - INFO - Successfully downloaded 1553 data points for HON
+2026-03-10 22:35:58,618 - app.core.logging - INFO - Downloading data for symbol: VIE.PA
+2026-03-10 22:35:58,780 - app.core.logging - INFO - Successfully downloaded 1585 data points for VIE.PA
+2026-03-10 22:35:58,788 - app.core.logging - INFO - Downloading data for symbol: ALLE
+2026-03-10 22:35:58,954 - app.core.logging - INFO - Successfully downloaded 1553 data points for ALLE
+2026-03-10 22:35:58,962 - app.core.logging - INFO - Downloading data for symbol: REC.MI
+2026-03-10 22:35:59,097 - app.core.logging - INFO - Successfully downloaded 1573 data points for REC.MI
+2026-03-10 22:35:59,106 - app.core.logging - INFO - Downloading data for symbol: CI
+2026-03-10 22:35:59,321 - app.core.logging - INFO - Successfully downloaded 1553 data points for CI
+2026-03-10 22:35:59,330 - app.core.logging - INFO - Downloading data for symbol: TECH
+2026-03-10 22:35:59,484 - app.core.logging - INFO - Successfully downloaded 1553 data points for TECH
+2026-03-10 22:35:59,491 - app.core.logging - INFO - Downloading data for symbol: TMUS
+2026-03-10 22:35:59,657 - app.core.logging - INFO - Successfully downloaded 1553 data points for TMUS
+2026-03-10 22:35:59,665 - app.core.logging - INFO - Downloading data for symbol: TRN.MI
+2026-03-10 22:35:59,787 - app.core.logging - INFO - Successfully downloaded 1573 data points for TRN.MI
+2026-03-10 22:35:59,796 - app.core.logging - INFO - Downloading data for symbol: PAYC
+2026-03-10 22:35:59,897 - app.core.logging - INFO - Successfully downloaded 1553 data points for PAYC
+2026-03-10 22:35:59,905 - app.core.logging - INFO - Downloading data for symbol: TYL
+2026-03-10 22:36:00,035 - app.core.logging - INFO - Successfully downloaded 1553 data points for TYL
+2026-03-10 22:36:00,043 - app.core.logging - INFO - Downloading data for symbol: VST
+2026-03-10 22:36:00,206 - app.core.logging - INFO - Successfully downloaded 1553 data points for VST
+2026-03-10 22:36:00,214 - app.core.logging - INFO - Downloading data for symbol: RACE.MI
+2026-03-10 22:36:00,357 - app.core.logging - INFO - Successfully downloaded 1573 data points for RACE.MI
+2026-03-10 22:36:00,364 - app.core.logging - INFO - Downloading data for symbol: ON
+2026-03-10 22:36:00,488 - app.core.logging - INFO - Successfully downloaded 1553 data points for ON
+2026-03-10 22:36:00,496 - app.core.logging - INFO - Downloading data for symbol: KR
+2026-03-10 22:36:00,661 - app.core.logging - INFO - Successfully downloaded 1553 data points for KR
+2026-03-10 22:36:00,671 - app.core.logging - INFO - Downloading data for symbol: CAT
+2026-03-10 22:36:00,906 - app.core.logging - INFO - Successfully downloaded 1553 data points for CAT
+2026-03-10 22:36:00,913 - app.core.logging - INFO - Downloading data for symbol: NN.AS
+2026-03-10 22:36:01,162 - app.core.logging - INFO - Successfully downloaded 1585 data points for NN.AS
+2026-03-10 22:36:01,169 - app.core.logging - INFO - Downloading data for symbol: EFX
+2026-03-10 22:36:01,308 - app.core.logging - INFO - Successfully downloaded 1553 data points for EFX
+2026-03-10 22:36:01,315 - app.core.logging - INFO - Downloading data for symbol: EQIX
+2026-03-10 22:36:01,484 - app.core.logging - INFO - Successfully downloaded 1553 data points for EQIX
+2026-03-10 22:36:01,491 - app.core.logging - INFO - Downloading data for symbol: WAB
+2026-03-10 22:36:01,624 - app.core.logging - INFO - Successfully downloaded 1553 data points for WAB
+2026-03-10 22:36:01,632 - app.core.logging - INFO - Downloading data for symbol: GLE.PA
+2026-03-10 22:36:01,758 - app.core.logging - INFO - Successfully downloaded 1585 data points for GLE.PA
+2026-03-10 22:36:01,766 - app.core.logging - INFO - Downloading data for symbol: CS.PA
+2026-03-10 22:36:01,987 - app.core.logging - INFO - Successfully downloaded 1585 data points for CS.PA
+2026-03-10 22:36:01,995 - app.core.logging - INFO - Downloading data for symbol: BBY
+2026-03-10 22:36:02,173 - app.core.logging - INFO - Successfully downloaded 1553 data points for BBY
+2026-03-10 22:36:02,180 - app.core.logging - INFO - Downloading data for symbol: RSG
+2026-03-10 22:36:02,367 - app.core.logging - INFO - Successfully downloaded 1553 data points for RSG
+2026-03-10 22:36:02,374 - app.core.logging - INFO - Downloading data for symbol: PEP
+2026-03-10 22:36:02,600 - app.core.logging - INFO - Successfully downloaded 1553 data points for PEP
+2026-03-10 22:36:02,608 - app.core.logging - INFO - Downloading data for symbol: NOC
+2026-03-10 22:36:02,821 - app.core.logging - INFO - Successfully downloaded 1553 data points for NOC
+2026-03-10 22:36:02,828 - app.core.logging - INFO - Downloading data for symbol: ASM.AS
+2026-03-10 22:36:02,989 - app.core.logging - INFO - Successfully downloaded 1585 data points for ASM.AS
+2026-03-10 22:36:02,999 - app.core.logging - INFO - Downloading data for symbol: AOS
+2026-03-10 22:36:03,199 - app.core.logging - INFO - Successfully downloaded 1553 data points for AOS
+2026-03-10 22:36:03,208 - app.core.logging - INFO - Downloading data for symbol: FE
+2026-03-10 22:36:03,364 - app.core.logging - INFO - Successfully downloaded 1553 data points for FE
+2026-03-10 22:36:03,371 - app.core.logging - INFO - Downloading data for symbol: KER.PA
+2026-03-10 22:36:03,533 - app.core.logging - INFO - Successfully downloaded 1585 data points for KER.PA
+2026-03-10 22:36:03,540 - app.core.logging - INFO - Downloading data for symbol: ABNB
+2026-03-10 22:36:03,653 - app.core.logging - INFO - Successfully downloaded 1315 data points for ABNB
+2026-03-10 22:36:03,660 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for ABNB
+2026-03-10 22:36:03,660 - app.core.logging - INFO - Downloading data for symbol: MTD
+2026-03-10 22:36:03,751 - app.core.logging - INFO - Successfully downloaded 1553 data points for MTD
+2026-03-10 22:36:03,758 - app.core.logging - INFO - Downloading data for symbol: TEL.OL
+2026-03-10 22:36:03,887 - app.core.logging - INFO - Successfully downloaded 1555 data points for TEL.OL
+2026-03-10 22:36:03,895 - app.core.logging - INFO - Downloading data for symbol: PPL
+2026-03-10 22:36:04,039 - app.core.logging - INFO - Successfully downloaded 1553 data points for PPL
+2026-03-10 22:36:04,047 - app.core.logging - INFO - Downloading data for symbol: IDXX
+2026-03-10 22:36:04,146 - app.core.logging - INFO - Successfully downloaded 1553 data points for IDXX
+2026-03-10 22:36:04,153 - app.core.logging - INFO - Downloading data for symbol: RF
+2026-03-10 22:36:04,289 - app.core.logging - INFO - Successfully downloaded 1553 data points for RF
+2026-03-10 22:36:04,297 - app.core.logging - INFO - Downloading data for symbol: AKAM
+2026-03-10 22:36:04,389 - app.core.logging - INFO - Successfully downloaded 1553 data points for AKAM
+2026-03-10 22:36:04,396 - app.core.logging - INFO - Downloading data for symbol: TEN.MI
+2026-03-10 22:36:04,544 - app.core.logging - INFO - Successfully downloaded 1573 data points for TEN.MI
+2026-03-10 22:36:04,551 - app.core.logging - INFO - Downloading data for symbol: PANW
+2026-03-10 22:36:04,687 - app.core.logging - INFO - Successfully downloaded 1553 data points for PANW
+2026-03-10 22:36:04,694 - app.core.logging - INFO - Downloading data for symbol: HPQ
+2026-03-10 22:36:04,968 - app.core.logging - INFO - Successfully downloaded 1553 data points for HPQ
+2026-03-10 22:36:04,975 - app.core.logging - INFO - Downloading data for symbol: STZ
+2026-03-10 22:36:05,217 - app.core.logging - INFO - Successfully downloaded 1553 data points for STZ
+2026-03-10 22:36:05,224 - app.core.logging - INFO - Downloading data for symbol: ERF.PA
+2026-03-10 22:36:05,394 - app.core.logging - INFO - Successfully downloaded 1585 data points for ERF.PA
+2026-03-10 22:36:05,401 - app.core.logging - INFO - Downloading data for symbol: OMC
+2026-03-10 22:36:05,577 - app.core.logging - INFO - Successfully downloaded 1553 data points for OMC
+2026-03-10 22:36:05,584 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for OMC
+2026-03-10 22:36:05,584 - app.core.logging - INFO - Downloading data for symbol: BIM.PA
+2026-03-10 22:36:05,705 - app.core.logging - INFO - Successfully downloaded 1585 data points for BIM.PA
+2026-03-10 22:36:05,712 - app.core.logging - INFO - Downloading data for symbol: MRSH
+2026-03-10 22:36:05,956 - app.core.logging - INFO - Successfully downloaded 1553 data points for MRSH
+2026-03-10 22:36:05,963 - app.core.logging - INFO - Downloading data for symbol: KLAC
+2026-03-10 22:36:06,121 - app.core.logging - INFO - Successfully downloaded 1553 data points for KLAC
+2026-03-10 22:36:06,128 - app.core.logging - INFO - Downloading data for symbol: BRK-B
+2026-03-10 22:36:06,252 - app.core.logging - INFO - Successfully downloaded 1553 data points for BRK-B
+2026-03-10 22:36:06,263 - app.core.logging - INFO - Downloading data for symbol: PWR
+2026-03-10 22:36:06,426 - app.core.logging - INFO - Successfully downloaded 1553 data points for PWR
+2026-03-10 22:36:06,433 - app.core.logging - INFO - Downloading data for symbol: NDAQ
+2026-03-10 22:36:06,626 - app.core.logging - INFO - Successfully downloaded 1553 data points for NDAQ
+2026-03-10 22:36:06,633 - app.core.logging - INFO - Downloading data for symbol: MCHP
+2026-03-10 22:36:06,786 - app.core.logging - INFO - Successfully downloaded 1553 data points for MCHP
+2026-03-10 22:36:06,793 - app.core.logging - INFO - Downloading data for symbol: AXP
+2026-03-10 22:36:07,041 - app.core.logging - INFO - Successfully downloaded 1553 data points for AXP
+2026-03-10 22:36:07,049 - app.core.logging - INFO - Downloading data for symbol: DAY
+2026-03-10 22:36:07,175 - app.core.logging - INFO - Successfully downloaded 1530 data points for DAY
+2026-03-10 22:36:07,183 - app.core.logging - INFO - Downloading data for symbol: QCOM
+2026-03-10 22:36:07,445 - app.core.logging - INFO - Successfully downloaded 1553 data points for QCOM
+2026-03-10 22:36:07,453 - app.core.logging - INFO - Downloading data for symbol: KMB
+2026-03-10 22:36:07,611 - app.core.logging - INFO - Successfully downloaded 1553 data points for KMB
+2026-03-10 22:36:07,619 - app.core.logging - INFO - Downloading data for symbol: LW
+2026-03-10 22:36:07,855 - app.core.logging - INFO - Successfully downloaded 1553 data points for LW
+2026-03-10 22:36:07,862 - app.core.logging - INFO - Downloading data for symbol: DG
+2026-03-10 22:36:07,972 - app.core.logging - INFO - Successfully downloaded 1553 data points for DG
+2026-03-10 22:36:07,979 - app.core.logging - INFO - Downloading data for symbol: RYA.IR
+2026-03-10 22:36:08,129 - app.core.logging - INFO - Successfully downloaded 1575 data points for RYA.IR
+2026-03-10 22:36:08,136 - app.core.logging - INFO - Downloading data for symbol: VLO
+2026-03-10 22:36:08,387 - app.core.logging - INFO - Successfully downloaded 1553 data points for VLO
+2026-03-10 22:36:08,394 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for VLO
+2026-03-10 22:36:08,395 - app.core.logging - INFO - Downloading data for symbol: SRG.MI
+2026-03-10 22:36:08,650 - app.core.logging - INFO - Successfully downloaded 1573 data points for SRG.MI
+2026-03-10 22:36:08,658 - app.core.logging - INFO - Downloading data for symbol: ROL
+2026-03-10 22:36:08,816 - app.core.logging - INFO - Successfully downloaded 1553 data points for ROL
+2026-03-10 22:36:08,824 - app.core.logging - INFO - Downloading data for symbol: GDDY
+2026-03-10 22:36:08,954 - app.core.logging - INFO - Successfully downloaded 1553 data points for GDDY
+2026-03-10 22:36:08,961 - app.core.logging - INFO - Downloading data for symbol: FDS
+2026-03-10 22:36:09,089 - app.core.logging - INFO - Successfully downloaded 1553 data points for FDS
+2026-03-10 22:36:09,097 - app.core.logging - INFO - Downloading data for symbol: RCL
+2026-03-10 22:36:09,240 - app.core.logging - INFO - Successfully downloaded 1553 data points for RCL
+2026-03-10 22:36:09,248 - app.core.logging - INFO - Downloading data for symbol: ADP.PA
+2026-03-10 22:36:09,400 - app.core.logging - INFO - Successfully downloaded 1585 data points for ADP.PA
+2026-03-10 22:36:09,408 - app.core.logging - INFO - Downloading data for symbol: CL
+2026-03-10 22:36:09,611 - app.core.logging - INFO - Successfully downloaded 1553 data points for CL
+2026-03-10 22:36:09,618 - app.core.logging - INFO - Downloading data for symbol: MDT
+2026-03-10 22:36:09,775 - app.core.logging - INFO - Successfully downloaded 1553 data points for MDT
+2026-03-10 22:36:09,783 - app.core.logging - INFO - Downloading data for symbol: NI
+2026-03-10 22:36:10,058 - app.core.logging - INFO - Successfully downloaded 1553 data points for NI
+2026-03-10 22:36:10,066 - app.core.logging - INFO - Downloading data for symbol: EL.PA
+2026-03-10 22:36:10,233 - app.core.logging - INFO - Successfully downloaded 1585 data points for EL.PA
+2026-03-10 22:36:10,241 - app.core.logging - INFO - Downloading data for symbol: LEN
+2026-03-10 22:36:10,426 - app.core.logging - INFO - Successfully downloaded 1553 data points for LEN
+2026-03-10 22:36:10,434 - app.core.logging - INFO - Downloading data for symbol: EDP.LS
+2026-03-10 22:36:10,593 - app.core.logging - INFO - Successfully downloaded 1585 data points for EDP.LS
+2026-03-10 22:36:10,600 - app.core.logging - INFO - Downloading data for symbol: CHTR
+2026-03-10 22:36:10,736 - app.core.logging - INFO - Successfully downloaded 1553 data points for CHTR
+2026-03-10 22:36:10,744 - app.core.logging - INFO - Downloading data for symbol: PRU
+2026-03-10 22:36:10,869 - app.core.logging - INFO - Successfully downloaded 1553 data points for PRU
+2026-03-10 22:36:10,877 - app.core.logging - INFO - Downloading data for symbol: MB.MI
+2026-03-10 22:36:11,082 - app.core.logging - INFO - Successfully downloaded 1573 data points for MB.MI
+2026-03-10 22:36:11,090 - app.core.logging - INFO - Downloading data for symbol: LH
+2026-03-10 22:36:11,256 - app.core.logging - INFO - Successfully downloaded 1553 data points for LH
+2026-03-10 22:36:11,263 - app.core.logging - INFO - Downloading data for symbol: MCD
+2026-03-10 22:36:11,427 - app.core.logging - INFO - Successfully downloaded 1553 data points for MCD
+2026-03-10 22:36:11,435 - app.core.logging - INFO - Downloading data for symbol: AC.PA
+2026-03-10 22:36:11,584 - app.core.logging - INFO - Successfully downloaded 1585 data points for AC.PA
+2026-03-10 22:36:11,592 - app.core.logging - INFO - Downloading data for symbol: PLD
+2026-03-10 22:36:11,743 - app.core.logging - INFO - Successfully downloaded 1553 data points for PLD
+2026-03-10 22:36:11,750 - app.core.logging - INFO - Downloading data for symbol: COIN
+2026-03-10 22:36:11,944 - app.core.logging - INFO - Successfully downloaded 1231 data points for COIN
+2026-03-10 22:36:11,951 - app.core.logging - INFO - Downloading data for symbol: EPAM
+2026-03-10 22:36:12,043 - app.core.logging - INFO - Successfully downloaded 1553 data points for EPAM
+2026-03-10 22:36:12,051 - app.core.logging - INFO - Downloading data for symbol: CINF
+2026-03-10 22:36:12,330 - app.core.logging - INFO - Successfully downloaded 1553 data points for CINF
+2026-03-10 22:36:12,337 - app.core.logging - INFO - Downloading data for symbol: PSA
+2026-03-10 22:36:12,482 - app.core.logging - INFO - Successfully downloaded 1553 data points for PSA
+2026-03-10 22:36:12,491 - app.core.logging - INFO - Downloading data for symbol: SAN.PA
+2026-03-10 22:36:12,687 - app.core.logging - INFO - Successfully downloaded 1585 data points for SAN.PA
+2026-03-10 22:36:12,694 - app.core.logging - INFO - Downloading data for symbol: EOG
+2026-03-10 22:36:12,827 - app.core.logging - INFO - Successfully downloaded 1553 data points for EOG
+2026-03-10 22:36:12,835 - app.core.logging - INFO - Downloading data for symbol: IVG.MI
+2026-03-10 22:36:12,958 - app.core.logging - INFO - Successfully downloaded 1062 data points for IVG.MI
+2026-03-10 22:36:12,965 - app.core.logging - INFO - Downloading data for symbol: CPR.MI
+2026-03-10 22:36:13,133 - app.core.logging - INFO - Successfully downloaded 1573 data points for CPR.MI
+2026-03-10 22:36:13,141 - app.core.logging - INFO - Downloading data for symbol: BAC
+2026-03-10 22:36:13,293 - app.core.logging - INFO - Successfully downloaded 1553 data points for BAC
+2026-03-10 22:36:13,302 - app.core.logging - INFO - Downloading data for symbol: FFIV
+2026-03-10 22:36:13,513 - app.core.logging - INFO - Successfully downloaded 1553 data points for FFIV
+2026-03-10 22:36:13,520 - app.core.logging - INFO - Downloading data for symbol: BLDR
+2026-03-10 22:36:13,721 - app.core.logging - INFO - Successfully downloaded 1553 data points for BLDR
+2026-03-10 22:36:13,728 - app.core.logging - INFO - Downloading data for symbol: CTVA
+2026-03-10 22:36:13,939 - app.core.logging - INFO - Successfully downloaded 1553 data points for CTVA
+2026-03-10 22:36:13,946 - app.core.logging - INFO - Downloading data for symbol: ELV
+2026-03-10 22:36:14,089 - app.core.logging - INFO - Successfully downloaded 1553 data points for ELV
+2026-03-10 22:36:14,096 - app.core.logging - INFO - Downloading data for symbol: FGR.PA
+2026-03-10 22:36:14,245 - app.core.logging - INFO - Successfully downloaded 1585 data points for FGR.PA
+2026-03-10 22:36:14,253 - app.core.logging - INFO - Downloading data for symbol: CRL
+2026-03-10 22:36:14,346 - app.core.logging - INFO - Successfully downloaded 1553 data points for CRL
+2026-03-10 22:36:14,353 - app.core.logging - INFO - Downloading data for symbol: SO
+2026-03-10 22:36:14,548 - app.core.logging - INFO - Successfully downloaded 1553 data points for SO
+2026-03-10 22:36:14,555 - app.core.logging - INFO - Downloading data for symbol: BA
+2026-03-10 22:36:14,794 - app.core.logging - INFO - Successfully downloaded 1553 data points for BA
+2026-03-10 22:36:14,802 - app.core.logging - INFO - Downloading data for symbol: HUM
+2026-03-10 22:36:14,976 - app.core.logging - INFO - Successfully downloaded 1553 data points for HUM
+2026-03-10 22:36:14,983 - app.core.logging - INFO - Downloading data for symbol: MSCI
+2026-03-10 22:36:15,093 - app.core.logging - INFO - Successfully downloaded 1553 data points for MSCI
+2026-03-10 22:36:15,101 - app.core.logging - INFO - Downloading data for symbol: TFC
+2026-03-10 22:36:15,327 - app.core.logging - INFO - Successfully downloaded 1553 data points for TFC
+2026-03-10 22:36:15,335 - app.core.logging - INFO - Downloading data for symbol: ARE
+2026-03-10 22:36:15,468 - app.core.logging - INFO - Successfully downloaded 1553 data points for ARE
+2026-03-10 22:36:15,475 - app.core.logging - INFO - Downloading data for symbol: AKZA.AS
+2026-03-10 22:36:15,604 - app.core.logging - INFO - Successfully downloaded 1585 data points for AKZA.AS
+2026-03-10 22:36:15,612 - app.core.logging - INFO - Downloading data for symbol: ADM
+2026-03-10 22:36:15,767 - app.core.logging - INFO - Successfully downloaded 1553 data points for ADM
+2026-03-10 22:36:15,775 - app.core.logging - INFO - Downloading data for symbol: VIV.PA
+2026-03-10 22:36:15,945 - app.core.logging - INFO - Successfully downloaded 1585 data points for VIV.PA
+2026-03-10 22:36:15,953 - app.core.logging - INFO - Downloading data for symbol: AWK
+2026-03-10 22:36:16,071 - app.core.logging - INFO - Successfully downloaded 1553 data points for AWK
+2026-03-10 22:36:16,078 - app.core.logging - INFO - Downloading data for symbol: NTRS
+2026-03-10 22:36:16,250 - app.core.logging - INFO - Successfully downloaded 1553 data points for NTRS
+2026-03-10 22:36:16,257 - app.core.logging - INFO - Downloading data for symbol: PGR
+2026-03-10 22:36:16,454 - app.core.logging - INFO - Successfully downloaded 1553 data points for PGR
+2026-03-10 22:36:16,461 - app.core.logging - INFO - Downloading data for symbol: PIRC.MI
+2026-03-10 22:36:16,580 - app.core.logging - INFO - Successfully downloaded 1573 data points for PIRC.MI
+2026-03-10 22:36:16,588 - app.core.logging - INFO - Downloading data for symbol: STLAM.MI
+2026-03-10 22:36:16,771 - app.core.logging - INFO - Successfully downloaded 1573 data points for STLAM.MI
+2026-03-10 22:36:16,778 - app.core.logging - INFO - Downloading data for symbol: FIS
+2026-03-10 22:36:16,958 - app.core.logging - INFO - Successfully downloaded 1553 data points for FIS
+2026-03-10 22:36:16,966 - app.core.logging - INFO - Downloading data for symbol: GPC
+2026-03-10 22:36:17,110 - app.core.logging - INFO - Successfully downloaded 1553 data points for GPC
+2026-03-10 22:36:17,117 - app.core.logging - INFO - Downloading data for symbol: UBER
+2026-03-10 22:36:17,240 - app.core.logging - INFO - Successfully downloaded 1553 data points for UBER
+2026-03-10 22:36:17,248 - app.core.logging - INFO - Downloading data for symbol: J
+2026-03-10 22:36:17,364 - app.core.logging - INFO - Successfully downloaded 1553 data points for J
+2026-03-10 22:36:17,371 - app.core.logging - INFO - Downloading data for symbol: EXC
+2026-03-10 22:36:17,588 - app.core.logging - INFO - Successfully downloaded 1553 data points for EXC
+2026-03-10 22:36:17,596 - app.core.logging - INFO - Downloading data for symbol: EDEN.PA
+2026-03-10 22:36:17,773 - app.core.logging - INFO - Successfully downloaded 1585 data points for EDEN.PA
+2026-03-10 22:36:17,781 - app.core.logging - INFO - Downloading data for symbol: VRSN
+2026-03-10 22:36:18,028 - app.core.logging - INFO - Successfully downloaded 1553 data points for VRSN
+2026-03-10 22:36:18,036 - app.core.logging - INFO - Downloading data for symbol: CFG
+2026-03-10 22:36:18,178 - app.core.logging - INFO - Successfully downloaded 1553 data points for CFG
+2026-03-10 22:36:18,186 - app.core.logging - INFO - Downloading data for symbol: PSKY
+2026-03-10 22:36:18,310 - app.core.logging - INFO - Successfully downloaded 1553 data points for PSKY
+2026-03-10 22:36:18,318 - app.core.logging - INFO - Downloading data for symbol: URI
+2026-03-10 22:36:18,461 - app.core.logging - INFO - Successfully downloaded 1553 data points for URI
+2026-03-10 22:36:18,469 - app.core.logging - INFO - Downloading data for symbol: AMP.MI
+2026-03-10 22:36:18,638 - app.core.logging - INFO - Successfully downloaded 1573 data points for AMP.MI
+2026-03-10 22:36:18,646 - app.core.logging - INFO - Downloading data for symbol: INVH
+2026-03-10 22:36:18,751 - app.core.logging - INFO - Successfully downloaded 1553 data points for INVH
+2026-03-10 22:36:18,759 - app.core.logging - INFO - Downloading data for symbol: DOW
+2026-03-10 22:36:18,866 - app.core.logging - INFO - Successfully downloaded 1553 data points for DOW
+2026-03-10 22:36:18,874 - app.core.logging - INFO - Downloading data for symbol: SWKS
+2026-03-10 22:36:19,033 - app.core.logging - INFO - Successfully downloaded 1553 data points for SWKS
+2026-03-10 22:36:19,041 - app.core.logging - INFO - Downloading data for symbol: HIG
+2026-03-10 22:36:19,196 - app.core.logging - INFO - Successfully downloaded 1553 data points for HIG
+2026-03-10 22:36:19,204 - app.core.logging - INFO - Downloading data for symbol: AFL
+2026-03-10 22:36:19,393 - app.core.logging - INFO - Successfully downloaded 1553 data points for AFL
+2026-03-10 22:36:19,401 - app.core.logging - INFO - Downloading data for symbol: STT
+2026-03-10 22:36:19,624 - app.core.logging - INFO - Successfully downloaded 1553 data points for STT
+2026-03-10 22:36:19,631 - app.core.logging - INFO - Downloading data for symbol: MRK
+2026-03-10 22:36:19,796 - app.core.logging - INFO - Successfully downloaded 1553 data points for MRK
+2026-03-10 22:36:19,805 - app.core.logging - INFO - Downloading data for symbol: CEG
+2026-03-10 22:36:19,928 - app.core.logging - INFO - Successfully downloaded 1037 data points for CEG
+2026-03-10 22:36:19,936 - app.core.logging - INFO - Downloading data for symbol: IR
+2026-03-10 22:36:20,096 - app.core.logging - INFO - Successfully downloaded 1553 data points for IR
+2026-03-10 22:36:20,104 - app.core.logging - INFO - Downloading data for symbol: TXN
+2026-03-10 22:36:20,359 - app.core.logging - INFO - Successfully downloaded 1553 data points for TXN
+2026-03-10 22:36:20,367 - app.core.logging - INFO - Downloading data for symbol: MGM
+2026-03-10 22:36:20,539 - app.core.logging - INFO - Successfully downloaded 1553 data points for MGM
+2026-03-10 22:36:20,547 - app.core.logging - INFO - Downloading data for symbol: CTAS
+2026-03-10 22:36:20,721 - app.core.logging - INFO - Successfully downloaded 1553 data points for CTAS
+2026-03-10 22:36:20,729 - app.core.logging - INFO - Downloading data for symbol: CTSH
+2026-03-10 22:36:20,857 - app.core.logging - INFO - Successfully downloaded 1553 data points for CTSH
+2026-03-10 22:36:20,865 - app.core.logging - INFO - Downloading data for symbol: HWM
+2026-03-10 22:36:21,031 - app.core.logging - INFO - Successfully downloaded 1553 data points for HWM
+2026-03-10 22:36:21,039 - app.core.logging - INFO - Downloading data for symbol: EQR
+2026-03-10 22:36:21,209 - app.core.logging - INFO - Successfully downloaded 1553 data points for EQR
+2026-03-10 22:36:21,217 - app.core.logging - INFO - Downloading data for symbol: ZTS
+2026-03-10 22:36:21,364 - app.core.logging - INFO - Successfully downloaded 1553 data points for ZTS
+2026-03-10 22:36:21,371 - app.core.logging - INFO - Downloading data for symbol: TMO
+2026-03-10 22:36:21,577 - app.core.logging - INFO - Successfully downloaded 1553 data points for TMO
+2026-03-10 22:36:21,584 - app.core.logging - INFO - Downloading data for symbol: STMMI.MI
+2026-03-10 22:36:21,753 - app.core.logging - INFO - Successfully downloaded 1573 data points for STMMI.MI
+2026-03-10 22:36:21,762 - app.core.logging - INFO - Downloading data for symbol: KOG.OL
+2026-03-10 22:36:21,934 - app.core.logging - INFO - Successfully downloaded 1555 data points for KOG.OL
+2026-03-10 22:36:21,941 - app.core.logging - INFO - Downloading data for symbol: CHRW
+2026-03-10 22:36:22,219 - app.core.logging - INFO - Successfully downloaded 1553 data points for CHRW
+2026-03-10 22:36:22,227 - app.core.logging - INFO - Downloading data for symbol: UAL
+2026-03-10 22:36:22,316 - app.core.logging - INFO - Successfully downloaded 1553 data points for UAL
+2026-03-10 22:36:22,323 - app.core.logging - INFO - Downloading data for symbol: MONC.MI
+2026-03-10 22:36:22,479 - app.core.logging - INFO - Successfully downloaded 1573 data points for MONC.MI
+2026-03-10 22:36:22,487 - app.core.logging - INFO - Downloading data for symbol: ISP.MI
+2026-03-10 22:36:22,670 - app.core.logging - INFO - Successfully downloaded 1573 data points for ISP.MI
+2026-03-10 22:36:22,677 - app.core.logging - INFO - Downloading data for symbol: HSIC
+2026-03-10 22:36:22,770 - app.core.logging - INFO - Successfully downloaded 1553 data points for HSIC
+2026-03-10 22:36:22,777 - app.core.logging - INFO - Downloading data for symbol: TER
+2026-03-10 22:36:22,903 - app.core.logging - INFO - Successfully downloaded 1553 data points for TER
+2026-03-10 22:36:22,910 - app.core.logging - INFO - Downloading data for symbol: IBKR
+2026-03-10 22:36:23,089 - app.core.logging - INFO - Successfully downloaded 1553 data points for IBKR
+2026-03-10 22:36:23,096 - app.core.logging - INFO - Downloading data for symbol: AIZ
+2026-03-10 22:36:23,210 - app.core.logging - INFO - Successfully downloaded 1553 data points for AIZ
+2026-03-10 22:36:23,218 - app.core.logging - INFO - Downloading data for symbol: GOOG
+2026-03-10 22:36:23,320 - app.core.logging - INFO - Successfully downloaded 1553 data points for GOOG
+2026-03-10 22:36:23,327 - app.core.logging - INFO - Downloading data for symbol: SMCI
+2026-03-10 22:36:23,422 - app.core.logging - INFO - Successfully downloaded 1553 data points for SMCI
+2026-03-10 22:36:23,429 - app.core.logging - INFO - Downloading data for symbol: FIX
+2026-03-10 22:36:23,548 - app.core.logging - INFO - Successfully downloaded 1553 data points for FIX
+2026-03-10 22:36:23,555 - app.core.logging - INFO - Downloading data for symbol: TKO
+2026-03-10 22:36:23,798 - app.core.logging - INFO - Successfully downloaded 1553 data points for TKO
+2026-03-10 22:36:23,805 - app.core.logging - INFO - Downloading data for symbol: WDC
+2026-03-10 22:36:23,926 - app.core.logging - INFO - Successfully downloaded 1553 data points for WDC
+2026-03-10 22:36:23,934 - app.core.logging - INFO - Downloading data for symbol: PCAR
+2026-03-10 22:36:24,104 - app.core.logging - INFO - Successfully downloaded 1553 data points for PCAR
+2026-03-10 22:36:24,112 - app.core.logging - INFO - Downloading data for symbol: BIIB
+2026-03-10 22:36:24,233 - app.core.logging - INFO - Successfully downloaded 1553 data points for BIIB
+2026-03-10 22:36:24,241 - app.core.logging - INFO - Downloading data for symbol: DPZ
+2026-03-10 22:36:24,399 - app.core.logging - INFO - Successfully downloaded 1553 data points for DPZ
+2026-03-10 22:36:24,407 - app.core.logging - INFO - Downloading data for symbol: MET
+2026-03-10 22:36:24,629 - app.core.logging - INFO - Successfully downloaded 1553 data points for MET
+2026-03-10 22:36:24,638 - app.core.logging - INFO - Downloading data for symbol: DHR
+2026-03-10 22:36:24,912 - app.core.logging - INFO - Successfully downloaded 1553 data points for DHR
+2026-03-10 22:36:24,920 - app.core.logging - INFO - Downloading data for symbol: TT
+2026-03-10 22:36:25,103 - app.core.logging - INFO - Successfully downloaded 1553 data points for TT
+2026-03-10 22:36:25,110 - app.core.logging - INFO - Downloading data for symbol: AJG
+2026-03-10 22:36:25,246 - app.core.logging - INFO - Successfully downloaded 1553 data points for AJG
+2026-03-10 22:36:25,253 - app.core.logging - INFO - Downloading data for symbol: KBC.BR
+2026-03-10 22:36:25,493 - app.core.logging - INFO - Successfully downloaded 1585 data points for KBC.BR
+2026-03-10 22:36:25,500 - app.core.logging - INFO - Downloading data for symbol: FSLR
+2026-03-10 22:36:25,630 - app.core.logging - INFO - Successfully downloaded 1553 data points for FSLR
+2026-03-10 22:36:25,638 - app.core.logging - INFO - Downloading data for symbol: HAS
+2026-03-10 22:36:25,813 - app.core.logging - INFO - Successfully downloaded 1553 data points for HAS
+2026-03-10 22:36:25,821 - app.core.logging - INFO - Downloading data for symbol: DDOG
+2026-03-10 22:36:25,908 - app.core.logging - INFO - Successfully downloaded 1553 data points for DDOG
+2026-03-10 22:36:25,915 - app.core.logging - INFO - Downloading data for symbol: DIE.BR
+2026-03-10 22:36:26,151 - app.core.logging - INFO - Successfully downloaded 1585 data points for DIE.BR
+2026-03-10 22:36:26,158 - app.core.logging - INFO - Downloading data for symbol: TJX
+2026-03-10 22:36:26,301 - app.core.logging - INFO - Successfully downloaded 1553 data points for TJX
+2026-03-10 22:36:26,308 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for TJX
+2026-03-10 22:36:26,308 - app.core.logging - INFO - Downloading data for symbol: CME
+2026-03-10 22:36:26,424 - app.core.logging - INFO - Successfully downloaded 1553 data points for CME
+2026-03-10 22:36:26,432 - app.core.logging - INFO - Downloading data for symbol: FDX
+2026-03-10 22:36:26,597 - app.core.logging - INFO - Successfully downloaded 1553 data points for FDX
+2026-03-10 22:36:26,604 - app.core.logging - INFO - Downloading data for symbol: DTE
+2026-03-10 22:36:26,854 - app.core.logging - INFO - Successfully downloaded 1553 data points for DTE
+2026-03-10 22:36:26,861 - app.core.logging - INFO - Downloading data for symbol: G.MI
+2026-03-10 22:36:27,033 - app.core.logging - INFO - Successfully downloaded 1573 data points for G.MI
+2026-03-10 22:36:27,041 - app.core.logging - INFO - Downloading data for symbol: PH
+2026-03-10 22:36:27,228 - app.core.logging - INFO - Successfully downloaded 1553 data points for PH
+2026-03-10 22:36:27,236 - app.core.logging - INFO - Downloading data for symbol: GWW
+2026-03-10 22:36:27,372 - app.core.logging - INFO - Successfully downloaded 1553 data points for GWW
+2026-03-10 22:36:27,379 - app.core.logging - INFO - Downloading data for symbol: CBOE
+2026-03-10 22:36:27,626 - app.core.logging - INFO - Successfully downloaded 1553 data points for CBOE
+2026-03-10 22:36:27,636 - app.core.logging - INFO - Downloading data for symbol: MA
+2026-03-10 22:36:27,762 - app.core.logging - INFO - Successfully downloaded 1553 data points for MA
+2026-03-10 22:36:27,771 - app.core.logging - INFO - Downloading data for symbol: DD
+2026-03-10 22:36:28,076 - app.core.logging - INFO - Successfully downloaded 1553 data points for DD
+2026-03-10 22:36:28,083 - app.core.logging - INFO - Downloading data for symbol: CF
+2026-03-10 22:36:28,281 - app.core.logging - INFO - Successfully downloaded 1553 data points for CF
+2026-03-10 22:36:28,290 - app.core.logging - INFO - Downloading data for symbol: HBAN
+2026-03-10 22:36:28,479 - app.core.logging - INFO - Successfully downloaded 1553 data points for HBAN
+2026-03-10 22:36:28,487 - app.core.logging - INFO - Downloading data for symbol: EXE
+2026-03-10 22:36:28,611 - app.core.logging - INFO - Successfully downloaded 1274 data points for EXE
+2026-03-10 22:36:28,619 - app.core.logging - INFO - Downloading data for symbol: GPN
+2026-03-10 22:36:28,880 - app.core.logging - INFO - Successfully downloaded 1553 data points for GPN
+2026-03-10 22:36:28,890 - app.core.logging - INFO - Downloading data for symbol: GALP.LS
+2026-03-10 22:36:29,098 - app.core.logging - INFO - Successfully downloaded 1585 data points for GALP.LS
+2026-03-10 22:36:29,106 - app.core.logging - INFO - Downloading data for symbol: LLY
+2026-03-10 22:36:29,321 - app.core.logging - INFO - Successfully downloaded 1553 data points for LLY
+2026-03-10 22:36:29,329 - app.core.logging - INFO - Downloading data for symbol: WSM
+2026-03-10 22:36:29,476 - app.core.logging - INFO - Successfully downloaded 1553 data points for WSM
+2026-03-10 22:36:29,483 - app.core.logging - INFO - Downloading data for symbol: COF
+2026-03-10 22:36:29,620 - app.core.logging - INFO - Successfully downloaded 1553 data points for COF
+2026-03-10 22:36:29,627 - app.core.logging - INFO - Downloading data for symbol: CCI
+2026-03-10 22:36:29,785 - app.core.logging - INFO - Successfully downloaded 1553 data points for CCI
+2026-03-10 22:36:29,792 - app.core.logging - INFO - Downloading data for symbol: DLTR
+2026-03-10 22:36:29,918 - app.core.logging - INFO - Successfully downloaded 1553 data points for DLTR
+2026-03-10 22:36:29,926 - app.core.logging - INFO - Downloading data for symbol: VMC
+2026-03-10 22:36:30,130 - app.core.logging - INFO - Successfully downloaded 1553 data points for VMC
+2026-03-10 22:36:30,139 - app.core.logging - INFO - Downloading data for symbol: AZM.MI
+2026-03-10 22:36:30,278 - app.core.logging - INFO - Successfully downloaded 1573 data points for AZM.MI
+2026-03-10 22:36:30,286 - app.core.logging - INFO - Downloading data for symbol: PNC
+2026-03-10 22:36:30,460 - app.core.logging - INFO - Successfully downloaded 1553 data points for PNC
+2026-03-10 22:36:30,468 - app.core.logging - INFO - Downloading data for symbol: FBK.MI
+2026-03-10 22:36:30,608 - app.core.logging - INFO - Successfully downloaded 1573 data points for FBK.MI
+2026-03-10 22:36:30,616 - app.core.logging - INFO - Downloading data for symbol: APO
+2026-03-10 22:36:30,865 - app.core.logging - INFO - Successfully downloaded 1553 data points for APO
+2026-03-10 22:36:30,873 - app.core.logging - INFO - Downloading data for symbol: BG
+2026-03-10 22:36:30,993 - app.core.logging - INFO - Successfully downloaded 1553 data points for BG
+2026-03-10 22:36:31,001 - app.core.logging - INFO - Downloading data for symbol: COO
+2026-03-10 22:36:31,144 - app.core.logging - INFO - Successfully downloaded 1553 data points for COO
+2026-03-10 22:36:31,155 - app.core.logging - INFO - Downloading data for symbol: CPRT
+2026-03-10 22:36:31,284 - app.core.logging - INFO - Successfully downloaded 1553 data points for CPRT
+2026-03-10 22:36:31,292 - app.core.logging - INFO - Downloading data for symbol: NRG
+2026-03-10 22:36:31,468 - app.core.logging - INFO - Successfully downloaded 1553 data points for NRG
+2026-03-10 22:36:31,475 - app.core.logging - INFO - Downloading data for symbol: TRGP
+2026-03-10 22:36:31,639 - app.core.logging - INFO - Successfully downloaded 1553 data points for TRGP
+2026-03-10 22:36:31,646 - app.core.logging - INFO - Downloading data for symbol: CRWD
+2026-03-10 22:36:31,790 - app.core.logging - INFO - Successfully downloaded 1553 data points for CRWD
+2026-03-10 22:36:31,798 - app.core.logging - INFO - Downloading data for symbol: MCK
+2026-03-10 22:36:31,991 - app.core.logging - INFO - Successfully downloaded 1553 data points for MCK
+2026-03-10 22:36:31,998 - app.core.logging - INFO - Downloading data for symbol: DE
+2026-03-10 22:36:32,249 - app.core.logging - INFO - Successfully downloaded 1553 data points for DE
+2026-03-10 22:36:32,256 - app.core.logging - INFO - Downloading data for symbol: USB
+2026-03-10 22:36:32,458 - app.core.logging - INFO - Successfully downloaded 1553 data points for USB
+2026-03-10 22:36:32,465 - app.core.logging - INFO - Downloading data for symbol: TTWO
+2026-03-10 22:36:32,690 - app.core.logging - INFO - Successfully downloaded 1553 data points for TTWO
+2026-03-10 22:36:32,698 - app.core.logging - INFO - Downloading data for symbol: ICE
+2026-03-10 22:36:32,848 - app.core.logging - INFO - Successfully downloaded 1553 data points for ICE
+2026-03-10 22:36:32,857 - app.core.logging - INFO - Downloading data for symbol: STMPA.PA
+2026-03-10 22:36:33,075 - app.core.logging - INFO - Successfully downloaded 1585 data points for STMPA.PA
+2026-03-10 22:36:33,082 - app.core.logging - INFO - Downloading data for symbol: EG
+2026-03-10 22:36:33,263 - app.core.logging - INFO - Successfully downloaded 1553 data points for EG
+2026-03-10 22:36:33,271 - app.core.logging - INFO - Downloading data for symbol: HPE
+2026-03-10 22:36:33,415 - app.core.logging - INFO - Successfully downloaded 1553 data points for HPE
+2026-03-10 22:36:33,422 - app.core.logging - INFO - Downloading data for symbol: ISRG
+2026-03-10 22:36:33,530 - app.core.logging - INFO - Successfully downloaded 1553 data points for ISRG
+2026-03-10 22:36:33,537 - app.core.logging - INFO - Downloading data for symbol: NVR
+2026-03-10 22:36:33,692 - app.core.logging - INFO - Successfully downloaded 1553 data points for NVR
+2026-03-10 22:36:33,700 - app.core.logging - INFO - Downloading data for symbol: IPN.PA
+2026-03-10 22:36:33,864 - app.core.logging - INFO - Successfully downloaded 1585 data points for IPN.PA
+2026-03-10 22:36:33,871 - app.core.logging - INFO - Downloading data for symbol: EBAY
+2026-03-10 22:36:34,006 - app.core.logging - INFO - Successfully downloaded 1553 data points for EBAY
+2026-03-10 22:36:34,014 - app.core.logging - INFO - Downloading data for symbol: NWS
+2026-03-10 22:36:34,144 - app.core.logging - INFO - Successfully downloaded 1553 data points for NWS
+2026-03-10 22:36:34,151 - app.core.logging - INFO - Downloading data for symbol: AD.AS
+2026-03-10 22:36:34,335 - app.core.logging - INFO - Successfully downloaded 1585 data points for AD.AS
+2026-03-10 22:36:34,343 - app.core.logging - INFO - Downloading data for symbol: APTV
+2026-03-10 22:36:34,472 - app.core.logging - INFO - Successfully downloaded 1553 data points for APTV
+2026-03-10 22:36:34,479 - app.core.logging - INFO - Downloading data for symbol: SWK
+2026-03-10 22:36:34,654 - app.core.logging - INFO - Successfully downloaded 1553 data points for SWK
+2026-03-10 22:36:34,661 - app.core.logging - INFO - Downloading data for symbol: APH
+2026-03-10 22:36:34,783 - app.core.logging - INFO - Successfully downloaded 1553 data points for APH
+2026-03-10 22:36:34,790 - app.core.logging - INFO - Downloading data for symbol: KIM
+2026-03-10 22:36:34,926 - app.core.logging - INFO - Successfully downloaded 1553 data points for KIM
+2026-03-10 22:36:34,934 - app.core.logging - INFO - Downloading data for symbol: PG
+2026-03-10 22:36:35,230 - app.core.logging - INFO - Successfully downloaded 1553 data points for PG
+2026-03-10 22:36:35,237 - app.core.logging - INFO - Downloading data for symbol: AKRBP.OL
+2026-03-10 22:36:35,481 - app.core.logging - INFO - Successfully downloaded 1555 data points for AKRBP.OL
+2026-03-10 22:36:35,488 - app.core.logging - INFO - Downloading data for symbol: ACA.PA
+2026-03-10 22:36:35,650 - app.core.logging - INFO - Successfully downloaded 1585 data points for ACA.PA
+2026-03-10 22:36:35,657 - app.core.logging - INFO - Downloading data for symbol: AEP
+2026-03-10 22:36:35,871 - app.core.logging - INFO - Successfully downloaded 1553 data points for AEP
+2026-03-10 22:36:35,879 - app.core.logging - INFO - Downloading data for symbol: AGN.AS
+2026-03-10 22:36:36,086 - app.core.logging - INFO - Successfully downloaded 1585 data points for AGN.AS
+2026-03-10 22:36:36,094 - app.core.logging - INFO - Downloading data for symbol: WMB
+2026-03-10 22:36:36,301 - app.core.logging - INFO - Successfully downloaded 1553 data points for WMB
+2026-03-10 22:36:36,308 - app.core.logging - INFO - Downloading data for symbol: DIA.MI
+2026-03-10 22:36:36,426 - app.core.logging - INFO - Successfully downloaded 1573 data points for DIA.MI
+2026-03-10 22:36:36,434 - app.core.logging - INFO - Downloading data for symbol: IP.MI
+2026-03-10 22:36:36,600 - app.core.logging - INFO - Successfully downloaded 1573 data points for IP.MI
+2026-03-10 22:36:36,607 - app.core.logging - INFO - Downloading data for symbol: V
+2026-03-10 22:36:36,724 - app.core.logging - INFO - Successfully downloaded 1553 data points for V
+2026-03-10 22:36:36,732 - app.core.logging - INFO - Downloading data for symbol: ENI.MI
+2026-03-10 22:36:36,903 - app.core.logging - INFO - Successfully downloaded 1573 data points for ENI.MI
+2026-03-10 22:36:36,911 - app.core.logging - INFO - Downloading data for symbol: AMT
+2026-03-10 22:36:37,079 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMT
+2026-03-10 22:36:37,086 - app.core.logging - INFO - Downloading data for symbol: BX
+2026-03-10 22:36:37,195 - app.core.logging - INFO - Successfully downloaded 1553 data points for BX
+2026-03-10 22:36:37,203 - app.core.logging - INFO - Downloading data for symbol: BKNG
+2026-03-10 22:36:37,438 - app.core.logging - INFO - Successfully downloaded 1553 data points for BKNG
+2026-03-10 22:36:37,445 - app.core.logging - INFO - Downloading data for symbol: BN.PA
+2026-03-10 22:36:37,681 - app.core.logging - INFO - Successfully downloaded 1585 data points for BN.PA
+2026-03-10 22:36:37,688 - app.core.logging - INFO - Downloading data for symbol: ACN
+2026-03-10 22:36:37,800 - app.core.logging - INFO - Successfully downloaded 1553 data points for ACN
+2026-03-10 22:36:37,808 - app.core.logging - INFO - Downloading data for symbol: LVS
+2026-03-10 22:36:37,935 - app.core.logging - INFO - Successfully downloaded 1553 data points for LVS
+2026-03-10 22:36:37,943 - app.core.logging - INFO - Downloading data for symbol: OKE
+2026-03-10 22:36:38,134 - app.core.logging - INFO - Successfully downloaded 1553 data points for OKE
+2026-03-10 22:36:38,142 - app.core.logging - INFO - Downloading data for symbol: DELL
+2026-03-10 22:36:38,247 - app.core.logging - INFO - Successfully downloaded 1553 data points for DELL
+2026-03-10 22:36:38,255 - app.core.logging - INFO - Downloading data for symbol: SBAC
+2026-03-10 22:36:38,367 - app.core.logging - INFO - Successfully downloaded 1553 data points for SBAC
+2026-03-10 22:36:38,374 - app.core.logging - INFO - Downloading data for symbol: REGN
+2026-03-10 22:36:38,484 - app.core.logging - INFO - Successfully downloaded 1553 data points for REGN
+2026-03-10 22:36:38,491 - app.core.logging - INFO - Downloading data for symbol: PEG
+2026-03-10 22:36:38,654 - app.core.logging - INFO - Successfully downloaded 1553 data points for PEG
+2026-03-10 22:36:38,663 - app.core.logging - INFO - Downloading data for symbol: EN.PA
+2026-03-10 22:36:38,817 - app.core.logging - INFO - Successfully downloaded 1585 data points for EN.PA
+2026-03-10 22:36:38,824 - app.core.logging - INFO - Downloading data for symbol: CSCO
+2026-03-10 22:36:38,997 - app.core.logging - INFO - Successfully downloaded 1553 data points for CSCO
+2026-03-10 22:36:39,005 - app.core.logging - INFO - Downloading data for symbol: PYPL
+2026-03-10 22:36:39,156 - app.core.logging - INFO - Successfully downloaded 1553 data points for PYPL
+2026-03-10 22:36:39,164 - app.core.logging - INFO - Downloading data for symbol: BC.MI
+2026-03-10 22:36:39,277 - app.core.logging - INFO - Successfully downloaded 1573 data points for BC.MI
+2026-03-10 22:36:39,284 - app.core.logging - INFO - Downloading data for symbol: SLB
+2026-03-10 22:36:39,483 - app.core.logging - INFO - Successfully downloaded 1553 data points for SLB
+2026-03-10 22:36:39,490 - app.core.logging - INFO - Downloading data for symbol: MPC
+2026-03-10 22:36:39,660 - app.core.logging - INFO - Successfully downloaded 1553 data points for MPC
+2026-03-10 22:36:39,667 - app.core.logging - INFO - Downloading data for symbol: PFE
+2026-03-10 22:36:39,843 - app.core.logging - INFO - Successfully downloaded 1553 data points for PFE
+2026-03-10 22:36:39,850 - app.core.logging - INFO - Downloading data for symbol: GD
+2026-03-10 22:36:40,124 - app.core.logging - INFO - Successfully downloaded 1553 data points for GD
+2026-03-10 22:36:40,131 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for GD
+2026-03-10 22:36:40,131 - app.core.logging - INFO - Downloading data for symbol: NEM
+2026-03-10 22:36:40,334 - app.core.logging - INFO - Successfully downloaded 1553 data points for NEM
+2026-03-10 22:36:40,342 - app.core.logging - INFO - Downloading data for symbol: DNB.OL
+2026-03-10 22:36:40,494 - app.core.logging - INFO - Successfully downloaded 1555 data points for DNB.OL
+2026-03-10 22:36:40,501 - app.core.logging - INFO - Downloading data for symbol: UDR
+2026-03-10 22:36:40,781 - app.core.logging - INFO - Successfully downloaded 1553 data points for UDR
+2026-03-10 22:36:40,788 - app.core.logging - INFO - Downloading data for symbol: BMED.MI
+2026-03-10 22:36:40,976 - app.core.logging - INFO - Successfully downloaded 1573 data points for BMED.MI
+2026-03-10 22:36:40,983 - app.core.logging - INFO - Downloading data for symbol: ABBV
+2026-03-10 22:36:41,188 - app.core.logging - INFO - Successfully downloaded 1553 data points for ABBV
+2026-03-10 22:36:41,195 - app.core.logging - INFO - Downloading data for symbol: SW
+2026-03-10 22:36:41,327 - app.core.logging - INFO - Successfully downloaded 1553 data points for SW
+2026-03-10 22:36:41,335 - app.core.logging - INFO - Downloading data for symbol: LYV
+2026-03-10 22:36:41,461 - app.core.logging - INFO - Successfully downloaded 1553 data points for LYV
+2026-03-10 22:36:41,468 - app.core.logging - INFO - Downloading data for symbol: MOS
+2026-03-10 22:36:41,654 - app.core.logging - INFO - Successfully downloaded 1553 data points for MOS
+2026-03-10 22:36:41,662 - app.core.logging - INFO - Downloading data for symbol: PHM
+2026-03-10 22:36:41,988 - app.core.logging - INFO - Successfully downloaded 1553 data points for PHM
+2026-03-10 22:36:41,995 - app.core.logging - INFO - Downloading data for symbol: BALL
+2026-03-10 22:36:42,181 - app.core.logging - INFO - Successfully downloaded 1553 data points for BALL
+2026-03-10 22:36:42,188 - app.core.logging - INFO - Downloading data for symbol: HEIA.AS
+2026-03-10 22:36:42,359 - app.core.logging - INFO - Successfully downloaded 1585 data points for HEIA.AS
+2026-03-10 22:36:42,368 - app.core.logging - INFO - Downloading data for symbol: FCX
+2026-03-10 22:36:42,538 - app.core.logging - INFO - Successfully downloaded 1553 data points for FCX
+2026-03-10 22:36:42,546 - app.core.logging - INFO - Downloading data for symbol: CA.PA
+2026-03-10 22:36:42,736 - app.core.logging - INFO - Successfully downloaded 1585 data points for CA.PA
+2026-03-10 22:36:42,744 - app.core.logging - INFO - Downloading data for symbol: CAH
+2026-03-10 22:36:43,056 - app.core.logging - INFO - Successfully downloaded 1553 data points for CAH
+2026-03-10 22:36:43,064 - app.core.logging - INFO - Downloading data for symbol: AES
+2026-03-10 22:36:43,198 - app.core.logging - INFO - Successfully downloaded 1553 data points for AES
+2026-03-10 22:36:43,205 - app.core.logging - INFO - Downloading data for symbol: GE
+2026-03-10 22:36:43,429 - app.core.logging - INFO - Successfully downloaded 1553 data points for GE
+2026-03-10 22:36:43,436 - app.core.logging - INFO - Downloading data for symbol: CMI
+2026-03-10 22:36:43,680 - app.core.logging - INFO - Successfully downloaded 1553 data points for CMI
+2026-03-10 22:36:43,687 - app.core.logging - INFO - Downloading data for symbol: DIM.PA
+2026-03-10 22:36:43,849 - app.core.logging - INFO - Successfully downloaded 1585 data points for DIM.PA
+2026-03-10 22:36:43,856 - app.core.logging - INFO - Downloading data for symbol: MTB
+2026-03-10 22:36:44,004 - app.core.logging - INFO - Successfully downloaded 1553 data points for MTB
+2026-03-10 22:36:44,012 - app.core.logging - INFO - Downloading data for symbol: LHX
+2026-03-10 22:36:44,158 - app.core.logging - INFO - Successfully downloaded 1553 data points for LHX
+2026-03-10 22:36:44,167 - app.core.logging - INFO - Downloading data for symbol: CNC
+2026-03-10 22:36:44,254 - app.core.logging - INFO - Successfully downloaded 1553 data points for CNC
+2026-03-10 22:36:44,262 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for CNC
+2026-03-10 22:36:44,262 - app.core.logging - INFO - Downloading data for symbol: POOL
+2026-03-10 22:36:44,420 - app.core.logging - INFO - Successfully downloaded 1553 data points for POOL
+2026-03-10 22:36:44,427 - app.core.logging - INFO - Downloading data for symbol: MCO
+2026-03-10 22:36:44,546 - app.core.logging - INFO - Successfully downloaded 1553 data points for MCO
+2026-03-10 22:36:44,553 - app.core.logging - INFO - Downloading data for symbol: MU
+2026-03-10 22:36:44,711 - app.core.logging - INFO - Successfully downloaded 1553 data points for MU
+2026-03-10 22:36:44,718 - app.core.logging - INFO - Downloading data for symbol: PST.MI
+2026-03-10 22:36:44,829 - app.core.logging - INFO - Successfully downloaded 1573 data points for PST.MI
+2026-03-10 22:36:44,837 - app.core.logging - INFO - Downloading data for symbol: SHEEL.AS
+2026-03-10 22:36:45,654 - yfinance - ERROR - HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SHEEL.AS"}}}
+2026-03-10 22:36:45,850 - yfinance - ERROR - $SHEEL.AS: possibly delisted; no timezone found
+2026-03-10 22:36:45,851 - app.core.logging - WARNING - No data found for symbol: SHEEL.AS
+2026-03-10 22:36:45,851 - app.core.logging - INFO - Downloading data for symbol: KRZ.IR
+2026-03-10 22:36:45,983 - app.core.logging - INFO - Successfully downloaded 1575 data points for KRZ.IR
+2026-03-10 22:36:45,991 - app.core.logging - INFO - Downloading data for symbol: DHI
+2026-03-10 22:36:46,184 - app.core.logging - INFO - Successfully downloaded 1553 data points for DHI
+2026-03-10 22:36:46,192 - app.core.logging - INFO - Downloading data for symbol: DUK
+2026-03-10 22:36:46,331 - app.core.logging - INFO - Successfully downloaded 1553 data points for DUK
+2026-03-10 22:36:46,339 - app.core.logging - INFO - Downloading data for symbol: HLT
+2026-03-10 22:36:46,516 - app.core.logging - INFO - Successfully downloaded 1553 data points for HLT
+2026-03-10 22:36:46,523 - app.core.logging - INFO - Downloading data for symbol: HAVAS.AS
+2026-03-10 22:36:46,599 - app.core.logging - INFO - Successfully downloaded 312 data points for HAVAS.AS
+2026-03-10 22:36:46,605 - app.core.logging - INFO - Downloading data for symbol: PCG
+2026-03-10 22:36:46,781 - app.core.logging - INFO - Successfully downloaded 1553 data points for PCG
+2026-03-10 22:36:46,789 - app.core.logging - INFO - Downloading data for symbol: WFC
+2026-03-10 22:36:46,955 - app.core.logging - INFO - Successfully downloaded 1553 data points for WFC
+2026-03-10 22:36:46,963 - app.core.logging - INFO - Downloading data for symbol: SPGI
+2026-03-10 22:36:47,120 - app.core.logging - INFO - Successfully downloaded 1553 data points for SPGI
+2026-03-10 22:36:47,128 - app.core.logging - INFO - Downloading data for symbol: BF-B
+2026-03-10 22:36:47,332 - app.core.logging - INFO - Successfully downloaded 1553 data points for BF-B
+2026-03-10 22:36:47,339 - app.core.logging - INFO - Downloading data for symbol: SJM
+2026-03-10 22:36:47,517 - app.core.logging - INFO - Successfully downloaded 1553 data points for SJM
+2026-03-10 22:36:47,524 - app.core.logging - INFO - Downloading data for symbol: ARES
+2026-03-10 22:36:47,691 - app.core.logging - INFO - Successfully downloaded 1553 data points for ARES
+2026-03-10 22:36:47,698 - app.core.logging - INFO - Downloading data for symbol: NSC
+2026-03-10 22:36:47,903 - app.core.logging - INFO - Successfully downloaded 1553 data points for NSC
+2026-03-10 22:36:47,911 - app.core.logging - INFO - Downloading data for symbol: INW.MI
+2026-03-10 22:36:48,054 - app.core.logging - INFO - Successfully downloaded 1573 data points for INW.MI
+2026-03-10 22:36:48,061 - app.core.logging - INFO - Downloading data for symbol: DG.PA
+2026-03-10 22:36:48,342 - app.core.logging - INFO - Successfully downloaded 1585 data points for DG.PA
+2026-03-10 22:36:48,349 - app.core.logging - INFO - Downloading data for symbol: O
+2026-03-10 22:36:48,491 - app.core.logging - INFO - Successfully downloaded 1553 data points for O
+2026-03-10 22:36:48,499 - app.core.logging - INFO - Downloading data for symbol: IEX
+2026-03-10 22:36:48,678 - app.core.logging - INFO - Successfully downloaded 1553 data points for IEX
+2026-03-10 22:36:48,686 - app.core.logging - INFO - Downloading data for symbol: NUE
+2026-03-10 22:36:48,851 - app.core.logging - INFO - Successfully downloaded 1553 data points for NUE
+2026-03-10 22:36:48,858 - app.core.logging - INFO - Downloading data for symbol: NTAP
+2026-03-10 22:36:49,107 - app.core.logging - INFO - Successfully downloaded 1553 data points for NTAP
+2026-03-10 22:36:49,114 - app.core.logging - INFO - Downloading data for symbol: ECL
+2026-03-10 22:36:49,280 - app.core.logging - INFO - Successfully downloaded 1553 data points for ECL
+2026-03-10 22:36:49,287 - app.core.logging - INFO - Downloading data for symbol: BDX
+2026-03-10 22:36:49,498 - app.core.logging - INFO - Successfully downloaded 1553 data points for BDX
+2026-03-10 22:36:49,505 - app.core.logging - INFO - Downloading data for symbol: HCA
+2026-03-10 22:36:49,609 - app.core.logging - INFO - Successfully downloaded 1553 data points for HCA
+2026-03-10 22:36:49,616 - app.core.logging - INFO - Downloading data for symbol: L
+2026-03-10 22:36:49,815 - app.core.logging - INFO - Successfully downloaded 1553 data points for L
+2026-03-10 22:36:49,824 - app.core.logging - INFO - Downloading data for symbol: JCI
+2026-03-10 22:36:50,088 - app.core.logging - INFO - Successfully downloaded 1553 data points for JCI
+2026-03-10 22:36:50,095 - app.core.logging - INFO - Downloading data for symbol: NHY.OL
+2026-03-10 22:36:50,292 - app.core.logging - INFO - Successfully downloaded 1555 data points for NHY.OL
+2026-03-10 22:36:50,300 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for NHY.OL
+2026-03-10 22:36:50,300 - app.core.logging - INFO - Downloading data for symbol: EQNR.OL
+2026-03-10 22:36:50,473 - app.core.logging - INFO - Successfully downloaded 1555 data points for EQNR.OL
+2026-03-10 22:36:50,482 - app.core.logging - INFO - Downloading data for symbol: F
+2026-03-10 22:36:50,668 - app.core.logging - INFO - Successfully downloaded 1553 data points for F
+2026-03-10 22:36:50,676 - app.core.logging - INFO - Downloading data for symbol: AMD
+2026-03-10 22:36:50,769 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMD
+2026-03-10 22:36:50,776 - app.core.logging - INFO - Downloading data for symbol: ARGX.BR
+2026-03-10 22:36:50,959 - app.core.logging - INFO - Successfully downloaded 1585 data points for ARGX.BR
+2026-03-10 22:36:50,967 - app.core.logging - INFO - Downloading data for symbol: BVI.PA
+2026-03-10 22:36:51,123 - app.core.logging - INFO - Successfully downloaded 1585 data points for BVI.PA
+2026-03-10 22:36:51,130 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for BVI.PA
+2026-03-10 22:36:51,130 - app.core.logging - INFO - Downloading data for symbol: BPE.MI
+2026-03-10 22:36:51,269 - app.core.logging - INFO - Successfully downloaded 1573 data points for BPE.MI
+2026-03-10 22:36:51,277 - app.core.logging - INFO - Downloading data for symbol: CHD
+2026-03-10 22:36:51,412 - app.core.logging - INFO - Successfully downloaded 1553 data points for CHD
+2026-03-10 22:36:51,419 - app.core.logging - INFO - Downloading data for symbol: EQT
+2026-03-10 22:36:51,641 - app.core.logging - INFO - Successfully downloaded 1553 data points for EQT
+2026-03-10 22:36:51,649 - app.core.logging - INFO - Downloading data for symbol: ETN
+2026-03-10 22:36:51,840 - app.core.logging - INFO - Successfully downloaded 1553 data points for ETN
+2026-03-10 22:36:51,847 - app.core.logging - INFO - Downloading data for symbol: FOXA
+2026-03-10 22:36:52,007 - app.core.logging - INFO - Successfully downloaded 1553 data points for FOXA
+2026-03-10 22:36:52,014 - app.core.logging - INFO - Downloading data for symbol: DVA
+2026-03-10 22:36:52,103 - app.core.logging - INFO - Successfully downloaded 1553 data points for DVA
+2026-03-10 22:36:52,110 - app.core.logging - INFO - Downloading data for symbol: OXY
+2026-03-10 22:36:52,251 - app.core.logging - INFO - Successfully downloaded 1553 data points for OXY
+2026-03-10 22:36:52,259 - app.core.logging - INFO - Downloading data for symbol: DIS
+2026-03-10 22:36:52,515 - app.core.logging - INFO - Successfully downloaded 1553 data points for DIS
+2026-03-10 22:36:52,522 - app.core.logging - INFO - Downloading data for symbol: AVB
+2026-03-10 22:36:52,666 - app.core.logging - INFO - Successfully downloaded 1553 data points for AVB
+2026-03-10 22:36:52,673 - app.core.logging - INFO - Downloading data for symbol: MSFT
+2026-03-10 22:36:52,832 - app.core.logging - INFO - Successfully downloaded 1553 data points for MSFT
+2026-03-10 22:36:52,840 - app.core.logging - INFO - Downloading data for symbol: SNDK
+2026-03-10 22:36:52,909 - app.core.logging - INFO - Successfully downloaded 267 data points for SNDK
+2026-03-10 22:36:52,915 - app.core.logging - INFO - Downloading data for symbol: LIN
+2026-03-10 22:36:53,148 - app.core.logging - INFO - Successfully downloaded 1553 data points for LIN
+2026-03-10 22:36:53,156 - app.core.logging - INFO - Downloading data for symbol: ORCL
+2026-03-10 22:36:53,299 - app.core.logging - INFO - Successfully downloaded 1553 data points for ORCL
+2026-03-10 22:36:53,307 - app.core.logging - INFO - Downloading data for symbol: SRE
+2026-03-10 22:36:53,500 - app.core.logging - INFO - Successfully downloaded 1553 data points for SRE
+2026-03-10 22:36:53,508 - app.core.logging - INFO - Downloading data for symbol: ENEL.MI
+2026-03-10 22:36:53,712 - app.core.logging - INFO - Successfully downloaded 1573 data points for ENEL.MI
+2026-03-10 22:36:53,719 - app.core.logging - INFO - Downloading data for symbol: ML.PA
+2026-03-10 22:36:53,902 - app.core.logging - INFO - Successfully downloaded 1585 data points for ML.PA
+2026-03-10 22:36:53,910 - app.core.logging - INFO - Downloading data for symbol: CVS
+2026-03-10 22:36:54,122 - app.core.logging - INFO - Successfully downloaded 1553 data points for CVS
+2026-03-10 22:36:54,129 - app.core.logging - INFO - Downloading data for symbol: DOC
+2026-03-10 22:36:54,306 - app.core.logging - INFO - Successfully downloaded 1553 data points for DOC
+2026-03-10 22:36:54,313 - app.core.logging - INFO - Found Swing Precision 'BUY' signal for DOC
+2026-03-10 22:36:54,313 - app.core.logging - INFO - Downloading data for symbol: SYF
+2026-03-10 22:36:54,422 - app.core.logging - INFO - Successfully downloaded 1553 data points for SYF
+2026-03-10 22:36:54,430 - app.core.logging - INFO - Downloading data for symbol: PAYX
+2026-03-10 22:36:54,576 - app.core.logging - INFO - Successfully downloaded 1553 data points for PAYX
+2026-03-10 22:36:54,583 - app.core.logging - INFO - Downloading data for symbol: VZ
+2026-03-10 22:36:54,731 - app.core.logging - INFO - Successfully downloaded 1553 data points for VZ
+2026-03-10 22:36:54,738 - app.core.logging - INFO - Downloading data for symbol: COP
+2026-03-10 22:36:54,885 - app.core.logging - INFO - Successfully downloaded 1553 data points for COP
+2026-03-10 22:36:54,893 - app.core.logging - INFO - Downloading data for symbol: HO.PA
+2026-03-10 22:36:55,031 - app.core.logging - INFO - Successfully downloaded 1585 data points for HO.PA
+2026-03-10 22:36:55,038 - app.core.logging - INFO - Downloading data for symbol: XYZ
+2026-03-10 22:36:55,131 - app.core.logging - INFO - Successfully downloaded 1553 data points for XYZ
+2026-03-10 22:36:55,139 - app.core.logging - INFO - Downloading data for symbol: SNPS
+2026-03-10 22:36:55,229 - app.core.logging - INFO - Successfully downloaded 1553 data points for SNPS
+2026-03-10 22:36:55,237 - app.core.logging - INFO - Downloading data for symbol: ASRNL.AS
+2026-03-10 22:36:55,348 - app.core.logging - INFO - Successfully downloaded 1585 data points for ASRNL.AS
+2026-03-10 22:36:55,356 - app.core.logging - INFO - Downloading data for symbol: ASML.AS
+2026-03-10 22:36:55,612 - app.core.logging - INFO - Successfully downloaded 1585 data points for ASML.AS
+2026-03-10 22:36:55,620 - app.core.logging - INFO - Downloading data for symbol: AVY
+2026-03-10 22:36:55,810 - app.core.logging - INFO - Successfully downloaded 1553 data points for AVY
+2026-03-10 22:36:55,818 - app.core.logging - INFO - Downloading data for symbol: RJF
+2026-03-10 22:36:55,995 - app.core.logging - INFO - Successfully downloaded 1553 data points for RJF
+2026-03-10 22:36:56,003 - app.core.logging - INFO - Downloading data for symbol: HSY
+2026-03-10 22:36:56,230 - app.core.logging - INFO - Successfully downloaded 1553 data points for HSY
+2026-03-10 22:36:56,237 - app.core.logging - INFO - Downloading data for symbol: KKR
+2026-03-10 22:36:56,348 - app.core.logging - INFO - Successfully downloaded 1553 data points for KKR
+2026-03-10 22:36:56,356 - app.core.logging - INFO - Downloading data for symbol: ABT
+2026-03-10 22:36:56,498 - app.core.logging - INFO - Successfully downloaded 1553 data points for ABT
+2026-03-10 22:36:56,505 - app.core.logging - INFO - Downloading data for symbol: RI.PA
+2026-03-10 22:36:56,691 - app.core.logging - INFO - Successfully downloaded 1585 data points for RI.PA
+2026-03-10 22:36:56,698 - app.core.logging - INFO - Downloading data for symbol: MKC
+2026-03-10 22:36:57,017 - app.core.logging - INFO - Successfully downloaded 1553 data points for MKC
+2026-03-10 22:36:57,024 - app.core.logging - INFO - Downloading data for symbol: RL
+2026-03-10 22:36:57,215 - app.core.logging - INFO - Successfully downloaded 1553 data points for RL
+2026-03-10 22:36:57,222 - app.core.logging - INFO - Downloading data for symbol: ACGL
+2026-03-10 22:36:57,358 - app.core.logging - INFO - Successfully downloaded 1553 data points for ACGL
+2026-03-10 22:36:57,366 - app.core.logging - INFO - Downloading data for symbol: PSX
+2026-03-10 22:36:57,484 - app.core.logging - INFO - Successfully downloaded 1553 data points for PSX
+2026-03-10 22:36:57,491 - app.core.logging - INFO - Downloading data for symbol: ENX.PA
+2026-03-10 22:36:57,600 - app.core.logging - INFO - Successfully downloaded 1585 data points for ENX.PA
+2026-03-10 22:36:57,607 - app.core.logging - INFO - Downloading data for symbol: AMZN
+2026-03-10 22:36:57,734 - app.core.logging - INFO - Successfully downloaded 1553 data points for AMZN
+2026-03-10 22:36:57,741 - app.core.logging - INFO - Downloading data for symbol: EIX
+2026-03-10 22:36:57,906 - app.core.logging - INFO - Successfully downloaded 1553 data points for EIX
+2026-03-10 22:36:57,913 - app.core.logging - INFO - Downloading data for symbol: NKE
+2026-03-10 22:36:58,145 - app.core.logging - INFO - Successfully downloaded 1553 data points for NKE
+2026-03-10 22:36:58,152 - app.core.logging - INFO - Downloading data for symbol: LUV
+2026-03-10 22:36:58,381 - app.core.logging - INFO - Successfully downloaded 1553 data points for LUV
+2026-03-10 22:36:58,388 - app.core.logging - INFO - Downloading data for symbol: MPWR
+2026-03-10 22:36:58,632 - app.core.logging - INFO - Successfully downloaded 1553 data points for MPWR
+2026-03-10 22:36:58,641 - app.core.logging - INFO - Downloading data for symbol: CDW
+2026-03-10 22:36:58,783 - app.core.logging - INFO - Successfully downloaded 1553 data points for CDW
+2026-03-10 22:36:58,790 - app.core.logging - INFO - Downloading data for symbol: ZBH
+2026-03-10 22:36:58,946 - app.core.logging - INFO - Successfully downloaded 1553 data points for ZBH
+2026-03-10 22:36:58,955 - app.core.logging - INFO - Downloading data for symbol: CRM
+2026-03-10 22:36:59,074 - app.core.logging - INFO - Successfully downloaded 1553 data points for CRM
+2026-03-10 22:36:59,082 - app.core.logging - INFO - Downloading data for symbol: GILD
+2026-03-10 22:36:59,230 - app.core.logging - INFO - Successfully downloaded 1553 data points for GILD
+2026-03-10 22:36:59,237 - app.core.logging - INFO - Downloading data for symbol: CMG
+2026-03-10 22:36:59,330 - app.core.logging - INFO - Successfully downloaded 1553 data points for CMG
+2026-03-10 22:36:59,337 - app.core.logging - INFO - Downloading data for symbol: JPM
+2026-03-10 22:36:59,515 - app.core.logging - INFO - Successfully downloaded 1553 data points for JPM
+2026-03-10 22:36:59,522 - app.core.logging - INFO - Downloading data for symbol: STLD
+2026-03-10 22:36:59,706 - app.core.logging - INFO - Successfully downloaded 1553 data points for STLD
+2026-03-10 22:36:59,714 - app.core.logging - INFO - Downloading data for symbol: JMT.LS
+2026-03-10 22:36:59,834 - app.core.logging - INFO - Successfully downloaded 1585 data points for JMT.LS
+2026-03-10 22:36:59,842 - app.core.logging - INFO - Downloading data for symbol: DRI
+2026-03-10 22:37:00,104 - app.core.logging - INFO - Successfully downloaded 1553 data points for DRI
+2026-03-10 22:37:00,111 - app.core.logging - INFO - Downloading data for symbol: ENGI.PA
+2026-03-10 22:37:00,259 - app.core.logging - INFO - Successfully downloaded 1585 data points for ENGI.PA
+2026-03-10 22:37:00,267 - app.core.logging - INFO - Downloading data for symbol: ORLY
+2026-03-10 22:37:00,367 - app.core.logging - INFO - Successfully downloaded 1553 data points for ORLY
+2026-03-10 22:37:00,376 - app.core.logging - INFO - Downloading data for symbol: CNP
+2026-03-10 22:37:00,539 - app.core.logging - INFO - Successfully downloaded 1553 data points for CNP
+2026-03-10 22:37:00,547 - app.core.logging - INFO - Downloading data for symbol: ETR
+2026-03-10 22:37:00,747 - app.core.logging - INFO - Successfully downloaded 1553 data points for ETR
+2026-03-10 22:37:00,755 - app.core.logging - INFO - Downloading data for symbol: ULTA
+2026-03-10 22:37:00,840 - app.core.logging - INFO - Successfully downloaded 1553 data points for ULTA
+2026-03-10 22:37:00,849 - app.core.logging - INFO - Downloading data for symbol: CTRA
+2026-03-10 22:37:01,128 - app.core.logging - INFO - Successfully downloaded 1553 data points for CTRA
+2026-03-10 22:37:01,136 - app.core.logging - INFO - Downloading data for symbol: INCY
+2026-03-10 22:37:01,230 - app.core.logging - INFO - Successfully downloaded 1553 data points for INCY
+2026-03-10 22:37:01,237 - app.core.logging - INFO - Downloading data for symbol: MSI
+2026-03-10 22:37:01,456 - app.core.logging - INFO - Successfully downloaded 1553 data points for MSI
+2026-03-10 22:37:01,463 - app.core.logging - INFO - Downloading data for symbol: FICO
+2026-03-10 22:37:01,621 - app.core.logging - INFO - Successfully downloaded 1553 data points for FICO
+2026-03-10 22:37:01,629 - app.core.logging - INFO - Downloading data for symbol: SYK
+2026-03-10 22:37:01,766 - app.core.logging - INFO - Successfully downloaded 1553 data points for SYK
+2026-03-10 22:37:01,773 - app.core.logging - INFO - Downloading data for symbol: EXPE
+2026-03-10 22:37:01,896 - app.core.logging - INFO - Successfully downloaded 1553 data points for EXPE
+2026-03-10 22:37:01,904 - app.core.logging - INFO - Downloading data for symbol: MRNA
+2026-03-10 22:37:02,032 - app.core.logging - INFO - Successfully downloaded 1553 data points for MRNA
+2026-03-10 22:37:02,040 - app.core.logging - INFO - Downloading data for symbol: KO
+2026-03-10 22:37:02,250 - app.core.logging - INFO - Successfully downloaded 1553 data points for KO
+2026-03-10 22:37:02,258 - app.core.logging - INFO - Downloading data for symbol: CPAY
+2026-03-10 22:37:02,349 - app.core.logging - INFO - Successfully downloaded 1553 data points for CPAY
+2026-03-10 22:37:02,356 - app.core.logging - INFO - Downloading data for symbol: A5G.IR
+2026-03-10 22:37:02,508 - app.core.logging - INFO - Successfully downloaded 1575 data points for A5G.IR
+2026-03-10 22:37:02,516 - app.core.logging - INFO - Downloading data for symbol: LNT
+2026-03-10 22:37:02,653 - app.core.logging - INFO - Successfully downloaded 1553 data points for LNT
+2026-03-10 22:37:02,661 - app.core.logging - INFO - Downloading data for symbol: AEE
+2026-03-10 22:37:02,786 - app.core.logging - INFO - Successfully downloaded 1553 data points for AEE
+2026-03-10 22:37:02,796 - app.core.logging - INFO - Downloading data for symbol: HII
+2026-03-10 22:37:02,965 - app.core.logging - INFO - Successfully downloaded 1553 data points for HII
+2026-03-10 22:37:02,973 - app.core.logging - INFO - Downloading data for symbol: BSX
+2026-03-10 22:37:03,065 - app.core.logging - INFO - Successfully downloaded 1553 data points for BSX
+2026-03-10 22:37:03,073 - app.core.logging - INFO - Downloading data for symbol: IQV
+2026-03-10 22:37:03,164 - app.core.logging - INFO - Successfully downloaded 1553 data points for IQV
+2026-03-10 22:37:03,172 - app.core.logging - INFO - Downloading data for symbol: ALL
+2026-03-10 22:37:03,297 - app.core.logging - INFO - Successfully downloaded 1553 data points for ALL
+2026-03-10 22:37:03,305 - app.core.logging - INFO - Downloading data for symbol: CCL
+2026-03-10 22:37:03,440 - app.core.logging - INFO - Successfully downloaded 1553 data points for CCL
+2026-03-10 22:37:03,448 - app.core.logging - INFO - Downloading data for symbol: ES
+2026-03-10 22:37:03,733 - app.core.logging - INFO - Successfully downloaded 1553 data points for ES
+2026-03-10 22:37:03,741 - app.core.logging - INFO - Downloading data for symbol: NDSN
+2026-03-10 22:37:03,876 - app.core.logging - INFO - Successfully downloaded 1553 data points for NDSN
+2026-03-10 22:37:03,884 - app.core.logging - INFO - Downloading data for symbol: WELL
+2026-03-10 22:37:04,089 - app.core.logging - INFO - Successfully downloaded 1553 data points for WELL
+2026-03-10 22:37:04,096 - app.core.logging - INFO - Downloading data for symbol: FISV
+2026-03-10 22:37:04,185 - app.core.logging - INFO - Successfully downloaded 1552 data points for FISV
+2026-03-10 22:37:04,192 - app.core.logging - INFO - Downloading data for symbol: PRY.MI
+2026-03-10 22:37:04,342 - app.core.logging - INFO - Successfully downloaded 1573 data points for PRY.MI
+2026-03-10 22:37:04,350 - app.core.logging - INFO - Downloading data for symbol: BMY
+2026-03-10 22:37:04,538 - app.core.logging - INFO - Successfully downloaded 1553 data points for BMY
+2026-03-10 22:37:04,546 - app.core.logging - INFO - Downloading data for symbol: ERIE
+2026-03-10 22:37:04,751 - app.core.logging - INFO - Successfully downloaded 1553 data points for ERIE
+2026-03-10 22:37:04,762 - app.core.logging - INFO - Downloading data for symbol: GIS
+2026-03-10 22:37:04,932 - app.core.logging - INFO - Successfully downloaded 1553 data points for GIS
+2026-03-10 22:37:04,940 - app.core.logging - INFO - Downloading data for symbol: DLR
+2026-03-10 22:37:05,053 - app.core.logging - INFO - Successfully downloaded 1553 data points for DLR
+2026-03-10 22:37:05,060 - app.core.logging - INFO - Downloading data for symbol: BXP
+2026-03-10 22:37:05,234 - app.core.logging - INFO - Successfully downloaded 1553 data points for BXP
+2026-03-10 22:37:05,241 - app.core.logging - INFO - Downloading data for symbol: COR
+2026-03-10 22:37:05,392 - app.core.logging - INFO - Successfully downloaded 1553 data points for COR
+2026-03-10 22:37:05,400 - app.core.logging - INFO - Downloading data for symbol: VTRS
+2026-03-10 22:37:05,667 - app.core.logging - INFO - Successfully downloaded 1553 data points for VTRS
+2026-03-10 22:37:05,674 - app.core.logging - INFO - Downloading data for symbol: ITW
+2026-03-10 22:37:05,867 - app.core.logging - INFO - Successfully downloaded 1553 data points for ITW
+2026-03-10 22:37:05,874 - app.core.logging - INFO - Downloading data for symbol: VRTX
+2026-03-10 22:37:06,000 - app.core.logging - INFO - Successfully downloaded 1553 data points for VRTX
+2026-03-10 22:37:06,008 - app.core.logging - INFO - Downloading data for symbol: CMCSA
+2026-03-10 22:37:06,179 - app.core.logging - INFO - Successfully downloaded 1553 data points for CMCSA
+2026-03-10 22:37:06,187 - app.core.logging - INFO - Downloading data for symbol: GEV
+2026-03-10 22:37:06,266 - app.core.logging - INFO - Successfully downloaded 488 data points for GEV
+2026-03-10 22:37:06,273 - app.core.logging - INFO - Downloading data for symbol: EVRG
+2026-03-10 22:37:06,464 - app.core.logging - INFO - Successfully downloaded 1553 data points for EVRG
+2026-03-10 22:37:06,472 - app.core.logging - INFO - Downloading data for symbol: MS
+2026-03-10 22:37:06,618 - app.core.logging - INFO - Successfully downloaded 1553 data points for MS
+2026-03-10 22:37:06,625 - app.core.logging - INFO - Downloading data for symbol: BESI.AS
+2026-03-10 22:37:06,819 - app.core.logging - INFO - Successfully downloaded 1585 data points for BESI.AS
+2026-03-10 22:37:06,827 - app.core.logging - INFO - Downloading data for symbol: AIR.PA
+2026-03-10 22:37:07,099 - app.core.logging - INFO - Successfully downloaded 1585 data points for AIR.PA
+2026-03-10 22:37:07,107 - app.core.logging - INFO - Downloading data for symbol: GBLB.BR
+2026-03-10 22:37:07,436 - app.core.logging - INFO - Successfully downloaded 1585 data points for GBLB.BR
+2026-03-10 22:37:07,443 - app.core.logging - INFO - Downloading data for symbol: META
+2026-03-10 22:37:07,647 - app.core.logging - INFO - Successfully downloaded 1553 data points for META
+2026-03-10 22:37:07,655 - app.core.logging - INFO - Downloading data for symbol: GM
+2026-03-10 22:37:07,919 - app.core.logging - INFO - Successfully downloaded 1553 data points for GM
+2026-03-10 22:37:07,926 - app.core.logging - INFO - Downloading data for symbol: HST
+2026-03-10 22:37:08,089 - app.core.logging - INFO - Successfully downloaded 1553 data points for HST
+2026-03-10 22:37:08,096 - app.core.logging - INFO - Downloading data for symbol: BAMI.MI
+2026-03-10 22:37:08,226 - app.core.logging - INFO - Successfully downloaded 1573 data points for BAMI.MI
+2026-03-10 22:37:08,234 - app.core.logging - INFO - Downloading data for symbol: TTE.PA
+2026-03-10 22:37:08,446 - app.core.logging - INFO - Successfully downloaded 1585 data points for TTE.PA
+2026-03-10 22:37:08,453 - app.core.logging - INFO - Downloading data for symbol: AI.PA
+2026-03-10 22:37:08,604 - app.core.logging - INFO - Successfully downloaded 1585 data points for AI.PA
+2026-03-10 22:37:08,612 - app.core.logging - INFO - Downloading data for symbol: NXPI
+2026-03-10 22:37:08,714 - app.core.logging - INFO - Successfully downloaded 1553 data points for NXPI
+2026-03-10 22:37:08,722 - app.core.logging - INFO - Downloading data for symbol: GLW
+2026-03-10 22:37:08,904 - app.core.logging - INFO - Successfully downloaded 1553 data points for GLW
+2026-03-10 22:37:08,911 - app.core.logging - INFO - Downloading data for symbol: DECK
+2026-03-10 22:37:09,004 - app.core.logging - INFO - Successfully downloaded 1553 data points for DECK
+2026-03-10 22:37:09,012 - app.core.logging - INFO - Downloading data for symbol: PUB.PA
+2026-03-10 22:37:09,197 - app.core.logging - INFO - Successfully downloaded 1585 data points for PUB.PA
+2026-03-10 22:37:09,205 - app.core.logging - INFO - Downloading data for symbol: MMM
+2026-03-10 22:37:09,454 - app.core.logging - INFO - Successfully downloaded 1553 data points for MMM
+2026-03-10 22:37:09,462 - app.core.logging - INFO - Downloading data for symbol: NCLH
+2026-03-10 22:37:09,583 - app.core.logging - INFO - Successfully downloaded 1553 data points for NCLH
+2026-03-10 22:37:09,630 - app.services.database - INFO - Saved/Updated 12 Swing Precision scan results for 2026-03-10
+2026-03-10 22:37:09,630 - app.core.logging - INFO - Swing Precision scan completed. Found and saved 12 results.
+2026-03-10 22:40:07,266 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-08
+2026-03-10 22:40:11,135 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-07
+2026-03-10 22:41:26,325 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-09
+2026-03-10 22:42:45,210 - app.core.logging - INFO - Getting Swing Chart data for symbol: CNC
+2026-03-10 22:42:45,478 - app.core.logging - INFO - Downloading data for symbol: CNC
+2026-03-10 22:42:45,618 - app.core.logging - INFO - Successfully downloaded 1553 data points for CNC
+2026-03-10 22:43:57,248 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-05
+2026-03-10 22:44:05,464 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-04
+2026-03-10 22:44:09,254 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-02
+2026-03-10 22:44:13,616 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-05
+2026-03-10 22:44:16,234 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-04
+2026-03-10 22:45:01,897 - app.core.logging - WARNING - No Swing Precision scan found for date: 2026-03-08
+2026-03-10 22:45:17,568 - app.core.logging - INFO - Getting Swing Chart data for symbol: ABNB
+2026-03-10 22:45:17,839 - app.core.logging - INFO - Downloading data for symbol: ABNB
+2026-03-10 22:45:17,971 - app.core.logging - INFO - Successfully downloaded 1315 data points for ABNB
+2026-03-10 22:46:31,510 - app.core.logging - INFO - Getting Swing Chart data for symbol: BVI.PA
+2026-03-10 22:46:31,729 - app.core.logging - INFO - Downloading data for symbol: BVI.PA
+2026-03-10 22:46:31,894 - app.core.logging - INFO - Successfully downloaded 1585 data points for BVI.PA
+2026-03-10 22:46:46,998 - app.core.logging - INFO - Getting Swing Chart data for symbol: RTX
+2026-03-10 22:46:47,202 - app.core.logging - INFO - Downloading data for symbol: RTX
+2026-03-10 22:46:47,430 - app.core.logging - INFO - Successfully downloaded 1553 data points for RTX
+2026-03-10 22:50:47,358 - app.core.logging - INFO - Getting Swing Chart data for symbol: NHY.OL
+2026-03-10 22:50:47,679 - app.core.logging - INFO - Downloading data for symbol: NHY.OL
+2026-03-10 22:50:47,886 - app.core.logging - INFO - Successfully downloaded 1555 data points for NHY.OL
+2026-03-10 22:51:05,020 - app.core.logging - INFO - Getting Swing Chart data for symbol: GD
+2026-03-10 22:51:05,293 - app.core.logging - INFO - Downloading data for symbol: GD
+2026-03-10 22:51:05,572 - app.core.logging - INFO - Successfully downloaded 1553 data points for GD
+2026-03-10 22:51:19,752 - app.core.logging - INFO - Getting Swing Chart data for symbol: CNC
+2026-03-10 22:51:19,964 - app.core.logging - INFO - Downloading data for symbol: CNC
+2026-03-10 22:51:19,978 - app.core.logging - INFO - Successfully downloaded 1553 data points for CNC

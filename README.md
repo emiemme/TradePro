@@ -155,7 +155,7 @@ npm install
 ```bash
 cd backend
 source venv/bin/activate
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 7500
 ```
 
 #### Terminale 2 - Frontend:
@@ -167,9 +167,9 @@ npm run dev
 ### Accesso all'Applicazione
 
 - **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:8000
-- **Documentazione API**: http://localhost:8000/docs
-- **Documentazione API Alternativa**: http://localhost:8000/redoc
+- **Backend API**: http://localhost:7500
+- **Documentazione API**: http://localhost:7500/docs
+- **Documentazione API Alternativa**: http://localhost:7500/redoc
 
 ## 🔧 Build per Produzione
 
@@ -183,7 +183,7 @@ source venv/bin/activate
 # Il backend è pronto per produzione con uvicorn
 
 # Avvio produzione
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+uvicorn app.main:app --host 0.0.0.0 --port 7500 --workers 4
 ```
 
 ### Frontend
@@ -337,7 +337,7 @@ npm ERR! code ENOTFOUND
 ```
 Error: [Errno 48] Address already in use
 ```
-**Soluzione**: Cambia porta nel comando uvicorn o termina il processo che usa la porta 8000.
+**Soluzione**: Cambia porta nel comando uvicorn o termina il processo che usa la porta 7500.
 
 ### Log di Debug
 
@@ -381,9 +381,9 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY . .
-EXPOSE 8000
+EXPOSE 7500
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7500"]
 ```
 
 ```dockerfile

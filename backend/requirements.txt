@@ -17,4 +17,5 @@ python-jose[cryptography]==3.3.0
 bcrypt==4.2.0
 lxml==5.2.2
 requests-cache==1.2.0
-
+psutil==7.2.1
+email-validator==2.3.0

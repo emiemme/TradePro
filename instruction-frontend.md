@@ -143,7 +143,7 @@ export async function apiFetch<T>(path: string): Promise<T> {
   return res.json()
 }
 .env
-VITE_API_URL=http://localhost:8000/api/v1
+VITE_API_URL=http://localhost:7500/api/v1
 6️⃣ Analysis API Wrapper
 lib/api/analysis.ts
 import { apiFetch } from './client'
