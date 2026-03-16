@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8080/api/v1/auth';
+const API_BASE = 'http://localhost:8000/api/v1/auth';
 
 export interface User {
     id: number;

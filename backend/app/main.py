@@ -3,9 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.router import api_router
 from app.services.database import db_service
 from app.core.logging import logger
+from app.core.config import settings
 
 app = FastAPI(
-    title="Financial Analysis API",
+    title=settings.project_name,
     description="API per analisi finanziarie avanzate con indicatori tecnici, valuation e forecasting",
     version="1.0.0"
 )
@@ -13,7 +14,7 @@ app = FastAPI(
 # CORS middleware per connessione frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In produzione specifica i domini consentiti
+    allow_origins=settings.backend_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8080/api/v1/charts';
+const API_BASE = 'http://localhost:8000/api/v1/charts';
 
 export interface CandleData {
     date: string;

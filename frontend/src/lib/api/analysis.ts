@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8080/api/v1/analysis';
+const API_BASE = 'http://localhost:8000/api/v1/analysis';
 
 export interface IndicatorsData {
     rsi?: number;
