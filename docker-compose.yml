@@ -36,7 +36,7 @@ services:
       - ALGORITHM=${ALGORITHM}
       - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES}
       - DEBUG=True
-      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CROS_ORIGINS}
     restart: unless-stopped
     depends_on:
       db:
