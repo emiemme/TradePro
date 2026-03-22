@@ -30,6 +30,10 @@ class Settings(BaseSettings):
             return v
         
         raise ValueError(f"Invalid type for backend_cors_origins: {type(v)}")
+    # Security / JWT — SECRET_KEY deve essere impostato come variabile d'ambiente
+    secret_key: str
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
 
     # Database - I default qui verranno sovrascritti dal .env di Docker
     database_host: str = "db"  # Cambiato da localhost a db
@@ -42,7 +46,16 @@ class Settings(BaseSettings):
     def database_url(self) -> str:
         return f"postgresql://{self.database_user}:{self.database_password}@{self.database_host}:{self.database_port}/{self.database_name}"
 
-    # ... resto dei settings ...
+    # Market Data
+    default_start_date: str = "2020-01-01"
+    max_data_points: int = 10000
+
+    # Forecasting
+    forecast_days: int = 30
+    train_test_split: float = 0.8
+
+    # Logging
+    log_level: str = "INFO"
 
     model_config = {
         "case_sensitive": False, # Metti False per evitare problemi tra DATABASE_HOST e database_host

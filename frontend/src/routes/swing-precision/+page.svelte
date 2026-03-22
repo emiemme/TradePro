@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
-  import SwingUplotChart from '$lib/components/charts/SwingUplotChart.svelte';
-  import { PUBLIC_API_URL } from '$env/static/public';
+  import UplotChart from '$lib/components/charts/UplotChart.svelte';
+
+  const fmt = (v: number | null | undefined, decimals = 2) =>
+    v != null ? v.toFixed(decimals) : '—';
 
   let scanning = false;
   let loading = false;
@@ -21,7 +23,7 @@
     expandedTicker = null;
     chartDataStore = {};
     try {
-      const response = await fetch(`${PUBLIC_API_URL}/api/v1/analysis/scan/swing-precision`);
+      const response = await fetch(`/api/v1/analysis/scan/swing-precision`);
       if (!response.ok) throw new Error('Scan failed');
       results = await response.json();
       selectedDate = today; // Reset date to today after a new scan
@@ -39,7 +41,7 @@
     expandedTicker = null;
     chartDataStore = {};
     try {
-      const response = await fetch(`${PUBLIC_API_URL}/api/v1/analysis/scan/swing-precision/${selectedDate}`);
+      const response = await fetch(`/api/v1/analysis/scan/swing-precision/${selectedDate}`);
       if (!response.ok) throw new Error('Failed to load data for the selected date');
       results = await response.json();
     } catch (error) {
@@ -56,7 +58,7 @@
       expandedTicker = ticker;
       if (!chartDataStore[ticker]) {
         try {
-          const response = await fetch(`${PUBLIC_API_URL}/api/v1/charts/swing-chart/${ticker}`);
+          const response = await fetch(`/api/v1/charts/swing-chart/${ticker}`);
           if (!response.ok) throw new Error('Failed to fetch chart data');
           chartDataStore[ticker] = await response.json();
         } catch (e) {
@@ -138,11 +140,11 @@
                   <span class="font-bold text-lg text-white">{result.ticker}</span>
                 </td>
                 <td>
-                  <span class="text-gray-300">€{result.price.toFixed(2)}</span>
+                  <span class="text-gray-300">€{fmt(result.price)}</span>
                 </td>
                 <td>
                   <span class:text-green-400={result.price_change_percent > 0} class:text-red-400={result.price_change_percent < 0}>
-                    {result.price_change_percent.toFixed(2)}%
+                    {result.price_change_percent != null ? fmt(result.price_change_percent) + '%' : '—'}
                   </span>
                 </td>
                 <td>
@@ -154,7 +156,7 @@
                   </span>
                 </td>
                 <td>
-                  <span class="text-red-400 font-semibold">€{result.stop_loss.toFixed(2)}</span>
+                  <span class="text-red-400 font-semibold">€{fmt(result.stop_loss)}</span>
                 </td>
                 <td class="details-cell">
                   <svg class="details-icon" class:expanded={expandedTicker === result.ticker} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -172,30 +174,43 @@
                       <ul>
                         <li>
                           <span>Prezzo (Scan / Attuale):</span>
-                          <span class="font-mono">€{result.price.toFixed(2)} / €{result.current_price.toFixed(2)}</span>
+                          <span class="font-mono">€{fmt(result.price)} / {result.current_price != null ? '€' + fmt(result.current_price) : '—'}</span>
                         </li>
                         <li>
                           <span>Prezzo / SMA 50:</span>
-                          <span class="font-mono">{result.price.toFixed(2)} / {result.sma50.toFixed(2)}</span>
+                          <span class="font-mono">{fmt(result.price)} / {fmt(result.sma50)}</span>
                         </li>
                         <li>
                           <span>Prezzo / SMA 200:</span>
-                          <span class="font-mono">{result.price.toFixed(2)} / {result.sma200.toFixed(2)}</span>
+                          <span class="font-mono">{fmt(result.price)} / {fmt(result.sma200)}</span>
                         </li>
                         <li>
                           <span>RSI (7):</span>
-                          <span class="font-mono">{result.rsi.toFixed(2)}</span>
+                          <span class="font-mono">{fmt(result.rsi)}</span>
                         </li>
                         <li>
                           <span>MACD / Signal Line:</span>
-                          <span class="font-mono">{result.macd.toFixed(2)} / {result.signal.toFixed(2)}</span>
+                          <span class="font-mono">{fmt(result.macd)} / {fmt(result.signal)}</span>
                         </li>
                       </ul>
                     </div>
                     <!-- Right Column: Chart -->
                     <div>
                       {#if chartDataStore[result.ticker] && !chartDataStore[result.ticker].error}
-                        <SwingUplotChart chartData={chartDataStore[result.ticker]} />
+                        {#if chartDataStore[result.ticker]?.data}
+                          <UplotChart
+                            timestamps={chartDataStore[result.ticker].data.dates.map((d: string) => new Date(d).getTime() / 1000)}
+                            open={chartDataStore[result.ticker].data.open}
+                            high={chartDataStore[result.ticker].data.high}
+                            low={chartDataStore[result.ticker].data.low}
+                            close={chartDataStore[result.ticker].data.close}
+                            sma50={chartDataStore[result.ticker].indicators?.sma_50 ?? null}
+                            sma200={chartDataStore[result.ticker].indicators?.sma_200 ?? null}
+                            rsi={chartDataStore[result.ticker].indicators?.rsi_7 ?? null}
+                            macd={chartDataStore[result.ticker].indicators?.macd ?? null}
+                            macdSignal={chartDataStore[result.ticker].indicators?.macd_signal ?? null}
+                          />
+                        {/if}
                       {:else if chartDataStore[result.ticker] && chartDataStore[result.ticker].error}
                         <p class="text-red-400">Error loading chart data.</p>
                       {:else}

@@ -1,8 +1,6 @@
 <script lang="ts">
   import { onMount, createEventDispatcher } from 'svelte';
   import { Chart, CandlestickSeries, LineSeries } from 'svelte-lightweight-charts';
-  import { PUBLIC_API_URL } from '$env/static/public';
-
   export let symbol: string;
 
   let chart;
@@ -18,7 +16,7 @@
   const dispatch = createEventDispatcher();
 
   async function getSwingChartData(symbol) {
-    const response = await fetch(`${PUBLIC_API_URL}/api/v1/charts/swing-chart/${symbol}`);
+    const response = await fetch(`/api/v1/charts/swing-chart/${symbol}`);
     if (!response.ok) {
       throw new Error('Failed to fetch swing chart data');
     }

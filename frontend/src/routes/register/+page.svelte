@@ -31,8 +31,8 @@
             return;
         }
 
-        if (password.length < 6) {
-            errorMessage = "La password deve essere di almeno 6 caratteri";
+        if (password.length < 8) {
+            errorMessage = "La password deve essere di almeno 8 caratteri";
             return;
         }
 

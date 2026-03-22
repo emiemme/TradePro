@@ -1,0 +1,13 @@
+.env
+.env.*
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+app.log
+*.log
+.git
+.gitignore

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends, status
+from fastapi import APIRouter, HTTPException, Depends, status, Header
 from typing import Optional
 
 from app.services.database import db_service
@@ -105,127 +105,57 @@ async def login(login_data: UserLogin):
 
 
 @router.get("/me", response_model=UserResponse)
-async def get_me(token: str = None):
+async def get_me(authorization: Optional[str] = Header(None)):
     """
     Ottieni informazioni sull'utente corrente.
-    Usa il token JWT per identificare l'utente.
+    Richiede header: Authorization: Bearer <token>
     """
     try:
-        if not token:
+        if not authorization:
             raise HTTPException(
                 status_code=401,
                 detail="Token non fornito"
             )
-        
-        # Rimuovi 'Bearer ' dal token
-        if token.startswith("Bearer "):
-            token = token[7:]
-        
+
+        if authorization.startswith("Bearer "):
+            token = authorization[7:]
+        else:
+            token = authorization
+
         # Decodifica token
         payload = db_service.decode_token(token)
-        
+
         if not payload:
             raise HTTPException(
                 status_code=401,
                 detail="Token non valido o scaduto"
             )
-        
+
         user_id = payload.get("sub")
-        email = payload.get("email")
-        
+
         if not user_id:
             raise HTTPException(
                 status_code=401,
                 detail="Token non valido"
             )
-        
+
         # Ottieni utente
         user = await db_service.get_user_by_id(user_id)
-        
+
         if not user:
             raise HTTPException(
                 status_code=404,
                 detail="Utente non trovato"
             )
-        
+
         if not user.is_active:
             raise HTTPException(
                 status_code=403,
                 detail="Account disattivato"
             )
-        
+
         return user
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Errore get_me: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Errore: {str(e)}"
-        )
 
-
-@router.post("/logout")
-async def logout():
-    """
-    Logout (il token viene invalidato lato client).
-    """
-    return {"message": "Logout effettuato con successo"}
-
-
-@router.get("/me", response_model=UserResponse)
-async def get_me(token: str = None):
-    """
-    Ottieni informazioni sull'utente corrente.
-    Usa il token JWT per identificare l'utente.
-    """
-    try:
-        if not token:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non fornito"
-            )
-        
-        # Rimuovi 'Bearer ' dal token
-        if token.startswith("Bearer "):
-            token = token[7:]
-        
-        # Decodifica token
-        payload = db_service.decode_token(token)
-        
-        if not payload:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non valido o scaduto"
-            )
-        
-        user_id = payload.get("sub")
-        email = payload.get("email")
-        
-        if not user_id:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non valido"
-            )
-        
-        # Ottieni utente
-        user = await db_service.get_user_by_id(user_id)
-        
-        if not user:
-            raise HTTPException(
-                status_code=404,
-                detail="Utente non trovato"
-            )
-        
-        if not user.is_active:
-            raise HTTPException(
-                status_code=403,
-                detail="Account disattivato"
-            )
-        
-        return user
-        
     except HTTPException:
         raise
     except Exception as e:

@@ -14,16 +14,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     openssh-client \
     && rm -rf /var/lib/apt/lists/*
 
+# Copia prima solo requirements per sfruttare il layer cache di Docker:
+# il layer pip viene ricostruito solo se requirements.txt cambia
+COPY requirements.txt ./
+RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
 
+# Copia il codice sorgente
 COPY . ./
-
-# Aggiorna pip e pulisci la cache per evitare problemi con indici stantii
-RUN pip install --upgrade pip
-RUN pip cache purge
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Il codice verrà montato tramite volume in docker-compose,
-# quindi non copiamo nulla qui.
 
 EXPOSE 7500
 # Il --reload è ideale per lo sviluppo

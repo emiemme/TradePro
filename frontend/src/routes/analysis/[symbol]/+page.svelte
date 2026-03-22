@@ -2,7 +2,7 @@
     import { page } from '$app/stores';
     import { onMount } from "svelte";
     import UplotChart from '$lib/components/charts/UplotChart.svelte';
-    import { getCandlestickData } from '$lib/api/charts';
+    import { getChartData } from '$lib/api/charts';
     import { getTickerSentiment, getTrendingTickers } from '$lib/api/reddit';
     import { getIndicators, getValuation, getScore, getForecast, getCompleteAnalysis } from '$lib/api/analysis';
 
@@ -10,7 +10,8 @@
     let loading = true;
     let analysisData = null;
     let activeTab = 'overview';
-    let chartDataForUplot = [];
+    let chartOhlc = { timestamps: [], open: [], high: [], low: [], close: [] };
+    let chartSma50 = null, chartSma200 = null, chartRsi = null, chartMacd = null, chartMacdSignal = null;
     let chartError = null;
     let selectedPeriod = '3mo';
     let redditData = null;
@@ -32,17 +33,20 @@
     async function loadChartData() {
         try {
             chartError = null;
-            const rawData = await getCandlestickData(symbol, selectedPeriod);
-            
-            const uplotData = [
-                rawData.data.map(d => new Date(d.date).getTime() / 1000),
-                rawData.data.map(d => d.open),
-                rawData.data.map(d => d.high),
-                rawData.data.map(d => d.low),
-                rawData.data.map(d => d.close),
-                rawData.data.map(d => d.volume),
-            ];
-            chartDataForUplot = uplotData;
+            const raw = await getChartData(symbol, selectedPeriod);
+            const { dates, open, high, low, close } = raw.data;
+
+            chartOhlc = {
+                timestamps: dates.map(d => new Date(d).getTime() / 1000),
+                open, high, low, close,
+            };
+
+            const ind = raw.indicators ?? {};
+            chartSma50      = ind.sma_50      ?? null;
+            chartSma200     = ind.sma_200     ?? null;
+            chartRsi        = ind.rsi         ?? null;
+            chartMacd       = ind.macd        ?? null;
+            chartMacdSignal = ind.macd_signal ?? null;
 
         } catch (error) {
             console.error('Errore caricamento grafico:', error);
@@ -151,7 +155,19 @@
                         {#if chartError}
                             <p>{chartError}</p>
                         {:else}
-                            <UplotChart data={chartDataForUplot} chartType={selectedChartType} />
+                            <UplotChart
+                                timestamps={chartOhlc.timestamps}
+                                open={chartOhlc.open}
+                                high={chartOhlc.high}
+                                low={chartOhlc.low}
+                                close={chartOhlc.close}
+                                chartType={selectedChartType}
+                                sma50={chartSma50}
+                                sma200={chartSma200}
+                                rsi={chartRsi}
+                                macd={chartMacd}
+                                macdSignal={chartMacdSignal}
+                            />
                         {/if}
                         <div class="chart-controls">
                             <div class="timeframe-buttons">
