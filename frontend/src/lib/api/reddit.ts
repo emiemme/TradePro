@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8000/api/v1/reddit';
+const API_BASE = '/api/v1/reddit';
 
 export interface TickerMention {
     ticker: string;

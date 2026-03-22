@@ -24,8 +24,6 @@ services:
     container_name: trading_app_backend
     build:
       context: ./backend
-    ports:
-      - "7500:7500"
     environment:
       - DATABASE_HOST=db
       - DATABASE_PORT=${DATABASE_PORT}
@@ -36,7 +34,7 @@ services:
       - ALGORITHM=${ALGORITHM}
       - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES}
       - DEBUG=True
-      - BACKEND_CORS_ORIGINS=${BACKEND_CROS_ORIGINS}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS}
     restart: unless-stopped
     depends_on:
       db:

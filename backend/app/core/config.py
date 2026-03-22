@@ -1,10 +1,7 @@
-import os
 import json
 from typing import List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings
-
-print(f"DEBUG: Value of BACKEND_CORS_ORIGINS env var is: '{os.getenv('BACKEND_CORS_ORIGINS')}'")
 
 class Settings(BaseSettings):
     # API Configuration
