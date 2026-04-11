@@ -30,13 +30,13 @@ class Settings(BaseSettings):
             return v
         
         raise ValueError(f"Invalid type for backend_cors_origins: {type(v)}")
-    # Security / JWT — SECRET_KEY deve essere impostato come variabile d'ambiente
-    secret_key: str
+    # Security / JWT
+    secret_key: str = "dev_secret_key_change_me_in_production"
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
     # Database - I default qui verranno sovrascritti dal .env di Docker
-    database_host: str = "db"  # Cambiato da localhost a db
+    database_host: str = "localhost"
     database_port: int = 5432
     database_name: str = "trading_app"
     database_user: str = "postgres"

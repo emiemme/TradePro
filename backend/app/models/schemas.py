@@ -90,6 +90,33 @@ class MarketDataResponse(BaseModel):
 
 
 # Indicator Data Schemas
+class VolumeAnalysis(BaseModel):
+    mfi: Optional[float] = None
+    obv: Optional[float] = None
+    volume_anomaly: bool = False
+    signal: str = "NEUTRAL"
+    description: str = ""
+
+class SupportResistance(BaseModel):
+    support: float
+    resistance: float
+    pivot: float
+    all_supports: List[float] = []
+    all_resistances: List[float] = []
+
+class NewsItem(BaseModel):
+    title: str
+    publisher: str
+    link: str
+    sentiment: float
+    published_at: Optional[str] = None
+
+class NewsSentiment(BaseModel):
+    average_sentiment: float
+    sentiment_label: str
+    news_count: int
+    news_items: List[NewsItem] = []
+
 class IndicatorData(BaseModel):
     rsi: Optional[float] = None
     rsi_signal: Optional[str] = None  # "overbought", "oversold", "neutral"
@@ -108,7 +135,11 @@ class IndicatorData(BaseModel):
     stoch_d: Optional[float] = None
     williams_r: Optional[float] = None
     atr: Optional[float] = None
-    volume_sma: Optional[float] = None
+    # Volume additions
+    mfi: Optional[float] = None
+    obv: Optional[float] = None
+    volume_anomaly: bool = False
+    volume_signal: str = "neutral"
 
 
 class TechnicalSignals(BaseModel):
@@ -203,6 +234,9 @@ class AnalysisResponse(BaseModel):
     valuation: Optional[ValuationMetrics] = None
     scoring: Optional[ScoringResult] = None
     forecast: Optional[ForecastData] = None
+    support_resistance: Optional[SupportResistance] = None
+    volume_analysis: Optional[VolumeAnalysis] = None
+    news_sentiment: Optional[NewsSentiment] = None
     last_updated: datetime
 
 

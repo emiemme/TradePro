@@ -1,5 +1,36 @@
 const API_BASE = '/api/v1/analysis';
 
+export interface VolumeAnalysis {
+    mfi?: number;
+    obv?: number;
+    volume_anomaly: boolean;
+    signal: string;
+    description: string;
+}
+
+export interface SupportResistance {
+    support: number;
+    resistance: number;
+    pivot: number;
+    all_supports: number[];
+    all_resistances: number[];
+}
+
+export interface NewsItem {
+    title: string;
+    publisher: string;
+    link: string;
+    sentiment: number;
+    published_at?: string;
+}
+
+export interface NewsSentiment {
+    average_sentiment: number;
+    sentiment_label: string;
+    news_count: number;
+    news_items: NewsItem[];
+}
+
 export interface IndicatorsData {
     rsi?: number;
     rsi_signal?: string;
@@ -18,6 +49,10 @@ export interface IndicatorsData {
     stoch_d?: number;
     williams_r?: number;
     atr?: number;
+    mfi?: number;
+    obv?: number;
+    volume_anomaly?: boolean;
+    volume_signal?: string;
 }
 
 export interface ValuationData {
@@ -57,6 +92,23 @@ export interface ForecastData {
     trend_direction: string;
 }
 
+export interface CompleteAnalysisData {
+    symbol: string;
+    last_price: number;
+    price_change: number;
+    price_change_percent: number;
+    volume?: number;
+    market_cap?: number;
+    indicators: IndicatorsData;
+    valuation?: ValuationData;
+    scoring?: ScoreData;
+    forecast?: ForecastData;
+    support_resistance?: SupportResistance;
+    volume_analysis?: VolumeAnalysis;
+    news_sentiment?: NewsSentiment;
+    last_updated: string;
+}
+
 export async function getIndicators(symbol: string): Promise<IndicatorsData> {
     const response = await fetch(`${API_BASE}/${symbol}/indicators`);
     if (!response.ok) {
@@ -82,20 +134,6 @@ export async function getScore(symbol: string): Promise<ScoreData> {
     }
     const data = await response.json();
     return data.scoring;
-}
-
-export interface CompleteAnalysisData {
-    symbol: string;
-    last_price: number;
-    price_change: number;
-    price_change_percent: number;
-    volume?: number;
-    market_cap?: number;
-    indicators: IndicatorsData;
-    valuation?: ValuationData;
-    scoring?: ScoreData;
-    forecast?: ForecastData;
-    last_updated: string;
 }
 
 export async function getCompleteAnalysis(

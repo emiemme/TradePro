@@ -21,8 +21,11 @@
     let valuationData = null;
     let scoreData = null;
     let forecastData = null;
+    let supportResistance = null;
+    let volumeAnalysis = null;
+    let newsSentiment = null;
     let analysisLoading = false;
-    let selectedChartType = 'candlestick'; // New state for chart type
+    let selectedChartType = 'candlestick';
 
     $: symbol = $page.params.symbol;
 
@@ -75,6 +78,10 @@
             valuationData = completeAnalysis.valuation;
             scoreData = completeAnalysis.scoring;
             forecastData = completeAnalysis.forecast;
+            supportResistance = completeAnalysis.support_resistance;
+            volumeAnalysis = completeAnalysis.volume_analysis;
+            newsSentiment = completeAnalysis.news_sentiment;
+            
             await loadRedditData();
         } catch (error) {
             console.error('Errore nel caricamento:', error);
@@ -96,7 +103,13 @@
     }
 
     function getScoreColor(score) { if (score >= 80) return '#00cc00'; if (score >= 60) return '#ff7f00'; return '#ff4444'; }
-    function getRecommendationColor(rec) { if (rec === 'BUY' || rec === 'STRONG_BUY') return '#00cc00'; if (rec === 'HOLD') return '#ff7f00'; return '#ff4444'; }
+    function getRecommendationColor(rec) { 
+        if (rec === 'BUY' || rec === 'STRONG_BUY' || rec === 'BULLISH') return '#00cc00'; 
+        if (rec === 'HOLD' || rec === 'NEUTRAL') return '#ff7f00'; 
+        if (rec === 'SELL' || rec === 'STRONG_SELL' || rec === 'BEARISH') return '#ff4444';
+        return '#888';
+    }
+    function getSentimentColor(sentiment) { if (sentiment > 0.1) return '#00cc00'; if (sentiment < -0.1) return '#ff4444'; return '#888'; }
 
     async function loadRedditData() {
         redditLoading = true;
@@ -135,21 +148,46 @@
         <div class="tabs">
             <button class="tab" class:active={activeTab === 'overview'} on:click={() => activeTab = 'overview'}>Panoramica</button>
             <button class="tab" class:active={activeTab === 'indicators'} on:click={() => activeTab = 'indicators'}>Indicatori</button>
+            <button class="tab" class:active={activeTab === 'smart-money'} on:click={() => activeTab = 'smart-money'}>Smart Money</button>
             <button class="tab" class:active={activeTab === 'valuation'} on:click={() => activeTab = 'valuation'}>Valutazione</button>
             <button class="tab" class:active={activeTab === 'forecast'} on:click={() => activeTab = 'forecast'}>Previsioni</button>
+            <button class="tab" class:active={activeTab === 'news'} on:click={() => activeTab = 'news'}>News</button>
             <button class="tab" class:active={activeTab === 'reddit'} on:click={() => activeTab = 'reddit'}>Reddit</button>
         </div>
 
         <div class="tab-content">
             {#if activeTab === 'overview'}
                 <div class="overview-grid">
-                    <div class="card">
-                        <h3>Dati di Mercato</h3>
-                        <div class="data-row"><span>Prezzo Attuale</span><span class="value">${analysisData.price}</span></div>
-                        <div class="data-row"><span>Variazione</span><span class="value" class:positive={parseFloat(analysisData.change) >= 0} class:negative={parseFloat(analysisData.change) < 0}>{parseFloat(analysisData.change) >= 0 ? '+' : ''}{analysisData.change}%</span></div>
-                        <div class="data-row"><span>Market Cap</span><span class="value">${analysisData.valuation.marketCap}</span></div>
-                        <div class="data-row"><span>Dividendo</span><span class="value">{analysisData.valuation.dividend}%</span></div>
+                    <div class="left-column">
+                        <div class="card mb-4">
+                            <h3>Dati di Mercato</h3>
+                            <div class="data-row"><span>Prezzo Attuale</span><span class="value">${analysisData.price}</span></div>
+                            <div class="data-row"><span>Variazione</span><span class="value" class:positive={parseFloat(analysisData.change) >= 0} class:negative={parseFloat(analysisData.change) < 0}>{parseFloat(analysisData.change) >= 0 ? '+' : ''}{analysisData.change}%</span></div>
+                            <div class="data-row"><span>Market Cap</span><span class="value">${analysisData.valuation.marketCap}</span></div>
+                            <div class="data-row"><span>Dividendo</span><span class="value">{analysisData.valuation.dividend}%</span></div>
+                        </div>
+
+                        {#if supportResistance}
+                            <div class="card">
+                                <h3>Livelli Chiave (S/R)</h3>
+                                <div class="data-row"><span class="label-sr resistance">Resistenza</span><span class="value resistance">${supportResistance.resistance.toFixed(2)}</span></div>
+                                <div class="data-row"><span class="label-sr pivot">Pivot Point</span><span class="value pivot">${supportResistance.pivot.toFixed(2)}</span></div>
+                                <div class="data-row"><span class="label-sr support">Supporto</span><span class="value support">${supportResistance.support.toFixed(2)}</span></div>
+                                
+                                {#if supportResistance.all_resistances.length > 1}
+                                    <div class="sr-list mt-4">
+                                        <p class="text-xs text-gray-500 mb-1">Altre Resistenze</p>
+                                        <div class="flex gap-2">
+                                            {#each supportResistance.all_resistances.slice(1) as r}
+                                                <span class="sr-tag resistance">${r.toFixed(2)}</span>
+                                            {/each}
+                                        </div>
+                                    </div>
+                                {/if}
+                            </div>
+                        {/if}
                     </div>
+
                     <div class="card chart-card">
                         <h3>Grafico Prezzo</h3>
                         {#if chartError}
@@ -184,6 +222,190 @@
                         </div>
                     </div>
                 </div>
+
+            {:else if activeTab === 'indicators'}
+                {#if indicatorsData}
+                    <div class="indicators-grid">
+                        <div class="card">
+                            <h3>Indicatori Tecnici</h3>
+                            <div class="data-row"><span>RSI (14)</span><span class="value" style="color: {indicatorsData.rsi_signal === 'oversold' ? '#00cc00' : indicatorsData.rsi_signal === 'overbought' ? '#ff4444' : '#fff'}">{indicatorsData.rsi?.toFixed(2)} ({indicatorsData.rsi_signal})</span></div>
+                            <div class="data-row"><span>MACD</span><span class="value">{indicatorsData.macd?.toFixed(2)}</span></div>
+                            <div class="data-row"><span>MACD Signal</span><span class="value">{indicatorsData.macd_signal?.toFixed(2)}</span></div>
+                            <div class="data-row"><span>SMA 20</span><span class="value">${indicatorsData.sma_20?.toFixed(2)}</span></div>
+                            <div class="data-row"><span>SMA 50</span><span class="value">${indicatorsData.sma_50?.toFixed(2)}</span></div>
+                            <div class="data-row"><span>SMA 200</span><span class="value">${indicatorsData.sma_200?.toFixed(2)}</span></div>
+                            <div class="data-row"><span>ATR</span><span class="value">{indicatorsData.atr?.toFixed(4)}</span></div>
+                        </div>
+                    </div>
+                {/if}
+
+            {:else if activeTab === 'smart-money'}
+                {#if volumeAnalysis}
+                    <div class="volume-analysis">
+                        <div class="card mb-4" style="border-left: 4px solid {getRecommendationColor(volumeAnalysis.signal)}">
+                            <div class="flex justify-between items-center">
+                                <h3>Flusso Smart Money</h3>
+                                <div class="status-badge" style="background: {getRecommendationColor(volumeAnalysis.signal)}20; color: {getRecommendationColor(volumeAnalysis.signal)}">
+                                    {volumeAnalysis.signal}
+                                </div>
+                            </div>
+                            <p class="description">{volumeAnalysis.description}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- MFI Card -->
+                            <div class="card" title="Conosciuto anche come l'RSI ponderato per i volumi. Valori > 80 (Ipercomprato), < 20 (Ipervenduto).">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <h4>Money Flow Index (MFI)</h4>
+                                        <span class="info-icon">ⓘ</span>
+                                    </div>
+                                    <div class="value-highlight">{volumeAnalysis.mfi?.toFixed(2) || '--'}</div>
+                                </div>
+                                
+                                <!-- Visual Indicator for MFI -->
+                                <div class="mfi-range-container">
+                                    <div class="mfi-range-bar">
+                                        <div class="mfi-marker" style="left: {volumeAnalysis.mfi}%"></div>
+                                        <div class="zone zone-oversold"></div>
+                                        <div class="zone zone-overbought"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                        <span>0</span><span>20</span><span>50</span><span>80</span><span>100</span>
+                                    </div>
+                                </div>
+
+                                {#if volumeAnalysis.mfi_history && volumeAnalysis.mfi_history.length > 0}
+                                    <div class="sparkline-container mt-4">
+                                        <p class="text-xs text-gray-500 mb-1">Trend Recente (20g)</p>
+                                        <svg viewBox="0 0 200 40" class="sparkline">
+                                            <polyline
+                                                fill="none"
+                                                stroke="#ff7f00"
+                                                stroke-width="2"
+                                                points="{volumeAnalysis.mfi_history.map((v, i) => `${(i * 200) / (volumeAnalysis.mfi_history.length - 1)},${40 - (v * 40) / 100}`).join(' ')}"
+                                            />
+                                        </svg>
+                                    </div>
+                                {/if}
+                            </div>
+
+                            <!-- OBV Card -->
+                            <div class="card" title="On-Balance Volume: conferma il trend se sale col prezzo. Divergenze indicano debolezza.">
+                                <div class="flex justify-between items-center mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <h4>On-Balance Volume (OBV)</h4>
+                                        <span class="info-icon">ⓘ</span>
+                                    </div>
+                                    <div class="value-highlight">{volumeAnalysis.obv?.toLocaleString() || '--'}</div>
+                                </div>
+
+                                {#if volumeAnalysis.obv_history && volumeAnalysis.obv_history.length > 1}
+                                    {@const last = volumeAnalysis.obv_history[volumeAnalysis.obv_history.length - 1]}
+                                    {@const first = volumeAnalysis.obv_history[0]}
+                                    {@const isUp = last >= first}
+                                    {@const validValues = volumeAnalysis.obv_history.filter(v => v !== null)}
+                                    {@const min = Math.min(...validValues)}
+                                    {@const max = Math.max(...validValues)}
+                                    {@const range = max - min || 1}
+                                    
+                                    <div class="trend-indicator" style="color: {isUp ? '#00cc00' : '#ff4444'}">
+                                        <span class="arrow">{isUp ? '▲' : '▼'}</span>
+                                        <span>Trend Recente: {isUp ? 'Accumulazione' : 'Distribuzione'}</span>
+                                    </div>
+
+                                    <div class="sparkline-container mt-4">
+                                        <p class="text-xs text-gray-500 mb-1">Trend Recente (20g)</p>
+                                        <svg viewBox="0 0 200 40" class="sparkline">
+                                            <polyline
+                                                fill="none"
+                                                stroke={isUp ? '#00cc00' : '#ff4444'}
+                                                stroke-width="2"
+                                                points="{volumeAnalysis.obv_history.map((v, i) => `${(i * 200) / (volumeAnalysis.obv_history.length - 1)},${40 - ((v - min) * 40) / range}`).join(' ')}"
+                                            />
+                                        </svg>
+                                    </div>
+                                {/if}
+                            </div>
+                        </div>
+                    </div>
+                {/if}
+
+            {:else if activeTab === 'valuation'}
+                {#if valuationData}
+                    <div class="valuation-grid">
+                        <div class="card">
+                            <h3>Analisi Fondamentale</h3>
+                            <div class="data-row"><span>P/E Ratio</span><span class="value">{valuationData.pe_ratio?.toFixed(2) || '--'}</span></div>
+                            <div class="data-row"><span>P/B Ratio</span><span class="value">{valuationData.pb_ratio?.toFixed(2) || '--'}</span></div>
+                            <div class="data-row"><span>P/S Ratio</span><span class="value">{valuationData.ps_ratio?.toFixed(2) || '--'}</span></div>
+                            <div class="data-row"><span>ROE</span><span class="value">{valuationData.roe ? (valuationData.roe * 100).toFixed(2) + '%' : '--'}</span></div>
+                            <div class="data-row"><span>Profit Margin</span><span class="value">{valuationData.profit_margin ? (valuationData.profit_margin * 100).toFixed(2) + '%' : '--'}</span></div>
+                            <div class="data-row"><span>Revenue Growth</span><span class="value">{valuationData.revenue_growth ? (valuationData.revenue_growth * 100).toFixed(2) + '%' : '--'}</span></div>
+                        </div>
+                    </div>
+                {/if}
+
+            {:else if activeTab === 'forecast'}
+                {#if forecastData}
+                    <div class="forecast-section">
+                        <div class="card mb-4">
+                            <h3>Previsioni (Modello: {forecastData.model})</h3>
+                            <div class="data-row"><span>Trend Atteso</span><span class="value" style="color: {getSentimentColor(forecastData.expected_return)}">{forecastData.trend_direction}</span></div>
+                            <div class="data-row"><span>Rendimento Atteso (30g)</span><span class="value" style="color: {getSentimentColor(forecastData.expected_return)}">{forecastData.expected_return.toFixed(2)}%</span></div>
+                            <div class="data-row"><span>Rischio (Score)</span><span class="value">{forecastData.risk_score.toFixed(2)}</span></div>
+                        </div>
+                    </div>
+                {/if}
+
+            {:else if activeTab === 'news'}
+                {#if newsSentiment}
+                    <div class="news-section">
+                        <div class="card mb-4 flex justify-between items-center">
+                            <div>
+                                <h3>Sentiment Notizie</h3>
+                                <p>Media calcolata su {newsSentiment.news_count} articoli recenti</p>
+                            </div>
+                            <div class="sentiment-gauge">
+                                <div class="sentiment-label" style="color: {getSentimentColor(newsSentiment.average_sentiment)}">
+                                    {newsSentiment.sentiment_label}
+                                </div>
+                                <div class="sentiment-value">{(newsSentiment.average_sentiment * 100).toFixed(1)}%</div>
+                            </div>
+                        </div>
+
+                        <div class="news-list">
+                            {#each newsSentiment.news_items as item}
+                                <a href={item.link} target="_blank" class="news-card">
+                                    <div class="news-header">
+                                        <span class="news-publisher">{item.publisher}</span>
+                                        <span class="news-date">{item.published_at ? new Date(item.published_at).toLocaleDateString() : 'Data N/A'}</span>
+                                    </div>
+                                    <h4>{item.title}</h4>
+                                    <div class="news-footer">
+                                        <span class="news-sentiment" style="color: {getSentimentColor(item.sentiment)}">
+                                            {item.sentiment > 0.1 ? 'Bullish' : item.sentiment < -0.1 ? 'Bearish' : 'Neutral'}
+                                        </span>
+                                    </div>
+                                </a>
+                            {/each}
+                        </div>
+                    </div>
+                {/if}
+
+            {:else if activeTab === 'reddit'}
+                <div class="reddit-section">
+                    {#if redditLoading}
+                        <p>Caricamento dati Reddit...</p>
+                    {:else if redditData}
+                        <div class="card mb-4">
+                            <h3>Sentiment Reddit</h3>
+                            <div class="data-row"><span>Menzioni Totali</span><span class="value">{redditData.mention_count}</span></div>
+                            <div class="data-row"><span>Sentiment Medio</span><span class="value" style="color: {getSentimentColor(redditData.sentiment_score)}">{redditData.sentiment_score.toFixed(2)}</span></div>
+                            <div class="data-row"><span>Label</span><span class="value">{redditData.sentiment_label}</span></div>
+                        </div>
+                    {/if}
+                </div>
             {/if}
         </div>
     {/if}
@@ -214,9 +436,66 @@
     .tab.active { background: #ff7f00; border-color: #ff7f00; color: #fff; }
     .card { background: #1a1a1a; border-radius: 12px; padding: 1.5rem; border: 1px solid #2a2a2a; }
     .card h3 { margin: 0 0 1.5rem; color: #ff7f00; font-size: 1.1rem; }
-    .chart-card { min-height: 300px; }
+    .chart-card { min-height: 300px; flex: 1; }
     .chart-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
     .timeframe-buttons, .chart-type-buttons { display: flex; gap: 0.5rem; }
     .tf-btn { padding: 0.5rem 1rem; background: transparent; border: 1px solid #333; border-radius: 4px; color: #888; cursor: pointer; font-size: 0.85rem; }
     .tf-btn:hover, .tf-btn.active { border-color: #ff7f00; color: #ff7f00; }
+    
+    .overview-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .left-column { display: flex; flex-direction: column; gap: 1.5rem; width: 350px; }
+    .data-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #222; }
+    .data-row:last-child { border-bottom: none; }
+    .value { font-weight: bold; }
+    .value.positive { color: #00cc00; }
+    .value.negative { color: #ff4444; }
+    
+    .label-sr { font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+    .resistance { color: #ff4444; }
+    .support { color: #00cc00; }
+    .pivot { color: #ff7f00; }
+    .sr-tag { background: #222; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+    
+    .value-large { font-size: 2rem; font-weight: bold; color: #fff; margin: 0.5rem 0; }
+    .status-badge { padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+    
+    .sentiment-gauge { text-align: right; }
+    .sentiment-label { font-size: 1.2rem; font-weight: bold; }
+    .sentiment-value { font-size: 0.9rem; color: #888; }
+    
+    .news-list { display: grid; grid-template-cols: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .news-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 1.25rem; text-decoration: none; color: inherit; transition: transform 0.2s; }
+    .news-card:hover { transform: translateY(-4px); border-color: #ff7f00; }
+    .news-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: #888; margin-bottom: 0.75rem; }
+    .news-card h4 { margin: 0 0 1rem; font-size: 1rem; line-height: 1.4; color: #fff; }
+    .news-footer { display: flex; justify-content: flex-end; }
+    .news-sentiment { font-weight: bold; font-size: 0.85rem; }
+    
+    .mb-4 { margin-bottom: 1rem; }
+    .mt-4 { margin-top: 1rem; }
+    .flex { display: flex; }
+    .justify-between { justify-content: space-between; }
+    .items-center { align-items: center; }
+    .gap-2 { gap: 0.5rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: 1fr; }
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-gray-500 { color: #666; }
+    .text-gray-400 { color: #888; }
+    .indicators-grid, .valuation-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .info-icon { background: #333; color: #ff7f00; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; cursor: help; }
+
+    /* Smart Money Visuals */
+    .value-highlight { font-size: 1.5rem; font-weight: bold; color: #ff7f00; }
+    .mfi-range-container { margin: 1rem 0; }
+    .mfi-range-bar { height: 8px; background: #333; border-radius: 4px; position: relative; overflow: hidden; }
+    .mfi-marker { position: absolute; width: 4px; height: 100%; background: #fff; z-index: 10; transition: left 0.5s ease; }
+    .zone { position: absolute; height: 100%; top: 0; }
+    .zone-oversold { left: 0; width: 20%; background: rgba(0, 204, 0, 0.2); }
+    .zone-overbought { left: 80%; width: 20%; background: rgba(255, 68, 68, 0.2); }
+    .sparkline { width: 100%; height: 40px; }
+    .trend-indicator { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem; }
+    .trend-indicator .arrow { font-size: 1.2rem; }
 </style>

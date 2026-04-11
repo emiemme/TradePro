@@ -15,7 +15,8 @@ from app.models.schemas import (
 )
 from app.models.enums import RecommendationType
 from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol, get_sp500_symbols, get_eurostoxx50_symbols
-from app.services.indicators import compute_indicators, get_indicator_summary, get_technical_signals
+from app.services.indicators import compute_indicators, get_indicator_summary, get_technical_signals, calculate_support_resistance, get_volume_analysis
+from app.services.news import get_news_sentiment_summary
 from app.services.valuation import calculate_fundamental_ratios
 from app.services.scoring import get_overall_score
 from app.services.forecasting import forecast_prices, simple_trend_forecast
@@ -84,7 +85,14 @@ def analyze_stock(
         # 6. Scoring complessivo
         scoring = get_overall_score(symbol, fundamentals, indicators_summary, technical_signals)
 
-        # 7. Previsioni (se richieste)
+        # 7. NEW: Supporti/Resistenze Avanzati e Volume Analysis
+        support_resistance = calculate_support_resistance(df_with_indicators)
+        volume_analysis = get_volume_analysis(df_with_indicators)
+        
+        # 8. NEW: News Sentiment Analysis
+        news_sentiment = get_news_sentiment_summary(symbol)
+
+        # 9. Previsioni (se richieste)
         forecast = None
         if include_forecast and len(df) >= 30:
             try:
@@ -151,6 +159,9 @@ def analyze_stock(
             valuation=ValuationMetrics(**fundamentals) if fundamentals else None,
             scoring=ScoringResult(**scoring) if scoring else None,
             forecast=forecast,
+            support_resistance=support_resistance,
+            volume_analysis=volume_analysis,
+            news_sentiment=news_sentiment,
             last_updated=datetime.now()
         )
 
