@@ -1,5 +1,5 @@
 import json
-from typing import List, Union
+from typing import List, Union, Any
 from pydantic import field_validator
 from pydantic_settings import BaseSettings
 
@@ -8,40 +8,42 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     debug: bool = False
     project_name: str = "Financial Analysis API"
-    
-    # CORS - Gestione migliorata per Docker
-    backend_cors_origins: List[str] = ["http://localhost:5173", "http://localhost:7500"]
+
+    # CORS - Gestione migliorata per Docker/Locale
+    backend_cors_origins: Any = ["http://localhost:5173", "http://localhost:7500"]
 
     @field_validator("backend_cors_origins", mode="before")
     @classmethod
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> Union[List[str], str]:
+    def assemble_cors_origins(cls, v: Any) -> List[str]:
         if isinstance(v, str):
-            if v.startswith("["):
+            if not v:
+                return []
+            if v.startswith("[") and v.endswith("]"):
                 try:
                     return json.loads(v)
                 except json.JSONDecodeError:
-                    # Fallback for invalid JSON that looks like a list
-                    v = v.strip('[]')
-            
-            # Split by comma and filter empty strings
+                    pass
+            # Gestione stringa separata da virgole
             return [origin.strip() for origin in v.split(',') if origin.strip()]
-        
         if isinstance(v, list):
             return v
-        
-        raise ValueError(f"Invalid type for backend_cors_origins: {type(v)}")
+        return [v]
     # Security / JWT
     secret_key: str = "dev_secret_key_change_me_in_production"
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
+    # Ollama / LLM Configuration
+    ollama_url: str = "http://localhost:11434/api/generate"
+    ollama_model: str = "qwen"
+
     # Database - I default qui verranno sovrascritti dal .env di Docker
-    database_host: str = "localhost"
+    database_host: str = "localhost"  # Impostato su localhost per esecuzione locale
     database_port: int = 5432
     database_name: str = "trading_app"
     database_user: str = "postgres"
     database_password: str = "postgres"
-    
+
     @property
     def database_url(self) -> str:
         return f"postgresql://{self.database_user}:{self.database_password}@{self.database_host}:{self.database_port}/{self.database_name}"
@@ -58,6 +60,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     model_config = {
+        "env_file": ".env",
+        "env_file_encoding": "utf-8",
         "case_sensitive": False, # Metti False per evitare problemi tra DATABASE_HOST e database_host
         "extra": "ignore"
     }

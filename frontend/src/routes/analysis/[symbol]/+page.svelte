@@ -27,11 +27,64 @@
     let analysisLoading = false;
     let selectedChartType = 'candlestick';
 
+    // AI Chat State
+    let aiMessages = [];
+    let aiLoading = false;
+    let aiInput = '';
+    let aiStreamedResponse = '';
+
     $: symbol = $page.params.symbol;
 
     onMount(async () => {
         await Promise.all([loadChartData(), loadAnalysis()]);
+        // Trigger automatic initial analysis
+        await startAiAnalysis("Effettua un'analisi rapida della situazione attuale.");
     });
+
+    async function startAiAnalysis(prompt) {
+        if (aiLoading) return;
+        
+        aiLoading = true;
+        aiStreamedResponse = '';
+        aiMessages = [...aiMessages, { role: 'user', content: prompt }];
+        
+        try {
+            const response = await fetch('/api/v1/chat/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: prompt,
+                    symbol: symbol,
+                    history: aiMessages.slice(-5, -1)
+                })
+            });
+
+            if (!response.ok) throw new Error('Errore connessione AI');
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                aiStreamedResponse += decoder.decode(value, { stream: true });
+            }
+            
+            aiMessages = [...aiMessages, { role: 'assistant', content: aiStreamedResponse }];
+            aiStreamedResponse = '';
+        } catch (error) {
+            aiMessages = [...aiMessages, { role: 'assistant', content: 'Impossibile connettersi all\'agente locale. Verifica che Ollama sia attivo.' }];
+        } finally {
+            aiLoading = false;
+        }
+    }
+
+    async function handleAiSubmit() {
+        if (!aiInput.trim()) return;
+        const msg = aiInput;
+        aiInput = '';
+        await startAiAnalysis(msg);
+    }
 
     async function loadChartData() {
         try {
@@ -104,9 +157,9 @@
 
     function getScoreColor(score) { if (score >= 80) return '#00cc00'; if (score >= 60) return '#ff7f00'; return '#ff4444'; }
     function getRecommendationColor(rec) { 
-        if (rec === 'BUY' || rec === 'STRONG_BUY' || rec === 'BULLISH') return '#00cc00'; 
+        if (rec === 'BUY' || rec === 'STRONG_BUY' || rec === 'BULLISH' || rec === 'BULLISH') return '#00cc00'; 
         if (rec === 'HOLD' || rec === 'NEUTRAL') return '#ff7f00'; 
-        if (rec === 'SELL' || rec === 'STRONG_SELL' || rec === 'BEARISH') return '#ff4444';
+        if (rec === 'SELL' || rec === 'STRONG_SELL' || rec === 'BEARISH' || rec === 'BEARISH') return '#ff4444';
         return '#888';
     }
     function getSentimentColor(sentiment) { if (sentiment > 0.1) return '#00cc00'; if (sentiment < -0.1) return '#ff4444'; return '#888'; }
@@ -136,26 +189,51 @@
             </div>
         </div>
 
-        <div class="score-section">
-            <div class="score-card">
-                <div class="score-circle" style="background: conic-gradient({getScoreColor(analysisData.score)} {analysisData.score * 3.6}deg, #333 0deg)">
-                    <div class="score-inner"><span class="score-value">{analysisData.score}</span><span class="score-label">Score</span></div>
+        <!-- RIGA 1: SCORE + MINI TILE SEZIONI -->
+        <div class="dashboard-summary-row">
+            <div class="score-card mini">
+                <div class="score-circle-small" style="background: conic-gradient({getScoreColor(analysisData.score)} {analysisData.score * 3.6}deg, #333 0deg)">
+                    <div class="score-inner-small"><span class="score-value-small">{analysisData.score}</span></div>
                 </div>
-                <h3>Punteggio di Trading</h3><p>Basato su analisi tecnica e fondamentale</p>
+                <span class="score-label-small">PRO Score</span>
+            </div>
+
+            <div class="summary-tiles-container">
+                <button class="nav-tile" class:active={activeTab === 'overview'} on:click={() => activeTab = 'overview'}>
+                    <span class="tile-label">Panoramica</span>
+                    <span class="tile-value">${analysisData.price}</span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'indicators'} on:click={() => activeTab = 'indicators'}>
+                    <span class="tile-label">Indicatori</span>
+                    <span class="tile-value" style="color: {getRecommendationColor(indicatorsData?.rsi_signal === 'neutral' ? 'HOLD' : (indicatorsData?.rsi_signal === 'oversold' ? 'BUY' : 'SELL'))}">
+                        {indicatorsData?.rsi?.toFixed(0) || '--'} RSI
+                    </span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'smart-money'} on:click={() => activeTab = 'smart-money'}>
+                    <span class="tile-label">Smart Money</span>
+                    <span class="tile-value" style="color: {getRecommendationColor(volumeAnalysis?.signal)}">{volumeAnalysis?.signal || '--'}</span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'valuation'} on:click={() => activeTab = 'valuation'}>
+                    <span class="tile-label">Valutazione</span>
+                    <span class="tile-value">{valuationData?.pe_ratio?.toFixed(1) || '--'} P/E</span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'forecast'} on:click={() => activeTab = 'forecast'}>
+                    <span class="tile-label">Previsioni</span>
+                    <span class="tile-value" style="color: {getSentimentColor(forecastData?.expected_return)}">{forecastData?.expected_return?.toFixed(1) || '--'}%</span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'news'} on:click={() => activeTab = 'news'}>
+                    <span class="tile-label">News</span>
+                    <span class="tile-value" style="color: {getSentimentColor(newsSentiment?.average_sentiment)}">{newsSentiment?.sentiment_label || '--'}</span>
+                </button>
+                <button class="nav-tile" class:active={activeTab === 'reddit'} on:click={() => activeTab = 'reddit'}>
+                    <span class="tile-label">Reddit</span>
+                    <span class="tile-value" style="color: {getSentimentColor(redditData?.sentiment_score)}">{redditData?.mention_count || '0'} Menz.</span>
+                </button>
             </div>
         </div>
 
-        <div class="tabs">
-            <button class="tab" class:active={activeTab === 'overview'} on:click={() => activeTab = 'overview'}>Panoramica</button>
-            <button class="tab" class:active={activeTab === 'indicators'} on:click={() => activeTab = 'indicators'}>Indicatori</button>
-            <button class="tab" class:active={activeTab === 'smart-money'} on:click={() => activeTab = 'smart-money'}>Smart Money</button>
-            <button class="tab" class:active={activeTab === 'valuation'} on:click={() => activeTab = 'valuation'}>Valutazione</button>
-            <button class="tab" class:active={activeTab === 'forecast'} on:click={() => activeTab = 'forecast'}>Previsioni</button>
-            <button class="tab" class:active={activeTab === 'news'} on:click={() => activeTab = 'news'}>News</button>
-            <button class="tab" class:active={activeTab === 'reddit'} on:click={() => activeTab = 'reddit'}>Reddit</button>
-        </div>
-
-        <div class="tab-content">
+        <!-- CONTENUTO DETTAGLIATO (Grafici, Indicatori, ecc.) -->
+        <div class="tab-content mb-8">
             {#if activeTab === 'overview'}
                 <div class="overview-grid">
                     <div class="left-column">
@@ -408,15 +486,56 @@
                 </div>
             {/if}
         </div>
+
+        <!-- RIGA 3: ASK PRO AI ASSISTANT (Sotto i dati) -->
+        <div class="ai-full-row mb-6">
+            <div class="card ai-analyst-card wide">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="ai-badge">PRO AI</span>
+                        <h3>IntelliTrade</h3>
+                    </div>
+                    <div class="status-dot-ai" class:pulsing={aiLoading}></div>
+                </div>
+                
+                <div class="ai-chat-content-wide">
+                    {#if aiMessages.length === 0 && !aiLoading}
+                        <p class="text-gray-400">Inizializzazione analisi...</p>
+                    {:else}
+                        <div class="ai-history-horizontal">
+                            {#each aiMessages as msg}
+                                <div class="ai-bubble" class:user={msg.role === 'user'}>
+                                    <span class="role-tag">{msg.role === 'user' ? 'Tu' : 'IntelliTrade'}:</span>
+                                    <p>{msg.content}</p>
+                                </div>
+                                {/each}
+                                {#if aiStreamedResponse}
+                                <div class="ai-bubble assistant streamed">
+                                    <span class="role-tag">IntelliTrade:</span>
+                                    <p>{aiStreamedResponse}</p>
+                                </div>
+                                {/if}
+                        </div>
+                    {/if}
+                </div>
+
+                <form class="ai-input-form-inline" on:submit|preventDefault={handleAiSubmit}>
+                    <input type="text" placeholder="Fai una domanda specifica su {symbol}..." bind:value={aiInput} disabled={aiLoading} />
+                    <button type="submit" disabled={aiLoading || !aiInput.trim()}>
+                        {aiLoading ? 'Analizzando...' : 'Invia'}
+                    </button>
+                </form>
+            </div>
+        </div>
     {/if}
 </div>
 
 <style>
-    .analysis-page { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+    .analysis-page { padding: 2rem; max-width: 1600px; margin: 0 auto; }
     .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; color: #888; }
     .spinner { width: 50px; height: 50px; border: 3px solid #333; border-top-color: #ff7f00; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
     .header-left h1 { font-size: 2.5rem; margin: 0; color: #ff7f00; }
     .header-left h2 { font-size: 1.2rem; color: #888; margin: 0.5rem 0 0; font-weight: normal; }
     .header-right { text-align: right; }
@@ -425,17 +544,39 @@
     .price-change.positive { color: #00cc00; }
     .price-change.negative { color: #ff4444; }
     .recommendation { display: inline-block; padding: 0.5rem 1.5rem; border-radius: 8px; font-weight: bold; border: 2px solid; margin-top: 0.5rem; }
-    .score-card { background: #1a1a1a; border-radius: 16px; padding: 2rem; text-align: center; border: 1px solid #2a2a2a; margin-bottom: 2rem; }
-    .score-circle { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
-    .score-inner { width: 120px; height: 120px; background: #1a1a1a; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .score-value { font-size: 2.5rem; font-weight: bold; color: #fff; }
-    .score-label { font-size: 0.9rem; color: #888; }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .tab { padding: 0.75rem 1.5rem; background: #1a1a1a; border: 1px solid #333; border-radius: 8px; color: #888; cursor: pointer; transition: all 0.3s ease; }
-    .tab:hover { border-color: #ff7f00; color: #fff; }
-    .tab.active { background: #ff7f00; border-color: #ff7f00; color: #fff; }
+    
+    /* Dashboard Row 1: Tiles */
+    .dashboard-summary-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+    .score-card.mini { background: #1a1a1a; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; align-items: center; border: 1px solid #2a2a2a; min-width: 120px; }
+    .score-circle-small { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem; }
+    .score-inner-small { width: 50px; height: 50px; background: #1a1a1a; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .score-value-small { font-size: 1.2rem; font-weight: bold; color: #fff; }
+    .score-label-small { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+
+    .summary-tiles-container { display: flex; gap: 0.75rem; flex: 1; }
+    .nav-tile { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; cursor: pointer; transition: all 0.3s; min-width: 140px; flex: 1; }
+    .nav-tile:hover { border-color: #ff7f00; transform: translateY(-2px); }
+    .nav-tile.active { border-color: #ff7f00; background: rgba(255, 127, 0, 0.05); box-shadow: 0 4px 15px rgba(255, 127, 0, 0.1); }
+    .tile-label { font-size: 0.75rem; color: #888; margin-bottom: 0.25rem; text-transform: uppercase; }
+    .tile-value { font-size: 1.1rem; font-weight: bold; color: #fff; }
+
+    /* Dashboard Row 2: AI Wide */
+    .ai-analyst-card.wide { border-left: 4px solid #ff7f00; background: #1a1a1a; padding: 1.25rem; }
+    .ai-badge { background: #ff7f00; color: white; font-size: 0.7rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
+    .ai-chat-content-wide { background: #0c0c0c; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; min-height: 80px; max-height: 250px; overflow-y: auto; }
+    .ai-history-horizontal { display: flex; flex-direction: column; gap: 0.75rem; }
+    .ai-bubble { font-size: 0.95rem; line-height: 1.5; color: #ddd; }
+    .ai-bubble.user { color: #ff7f00; }
+    .role-tag { font-weight: bold; margin-right: 0.5rem; text-transform: uppercase; font-size: 0.75rem; }
+    .ai-input-form-inline { display: flex; gap: 0.5rem; }
+    .ai-input-form-inline input { flex: 1; background: #111; border: 1px solid #333; color: #fff; padding: 0.6rem 1rem; border-radius: 6px; outline: none; }
+    .ai-input-form-inline button { background: #ff7f00; color: white; border: none; padding: 0 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .status-dot-ai { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+    .status-dot-ai.pulsing { background: #ff7f00; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
     .card { background: #1a1a1a; border-radius: 12px; padding: 1.5rem; border: 1px solid #2a2a2a; }
-    .card h3 { margin: 0 0 1.5rem; color: #ff7f00; font-size: 1.1rem; }
+    .card h3 { margin: 0; color: #ff7f00; font-size: 1.1rem; }
     .chart-card { min-height: 300px; flex: 1; }
     .chart-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
     .timeframe-buttons, .chart-type-buttons { display: flex; gap: 0.5rem; }
@@ -456,35 +597,13 @@
     .pivot { color: #ff7f00; }
     .sr-tag { background: #222; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
     
-    .value-large { font-size: 2rem; font-weight: bold; color: #fff; margin: 0.5rem 0; }
-    .status-badge { padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
-    
-    .sentiment-gauge { text-align: right; }
-    .sentiment-label { font-size: 1.2rem; font-weight: bold; }
-    .sentiment-value { font-size: 0.9rem; color: #888; }
-    
-    .news-list { display: grid; grid-template-cols: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .news-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 1.25rem; text-decoration: none; color: inherit; transition: transform 0.2s; }
-    .news-card:hover { transform: translateY(-4px); border-color: #ff7f00; }
-    .news-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: #888; margin-bottom: 0.75rem; }
-    .news-card h4 { margin: 0 0 1rem; font-size: 1rem; line-height: 1.4; color: #fff; }
-    .news-footer { display: flex; justify-content: flex-end; }
-    .news-sentiment { font-weight: bold; font-size: 0.85rem; }
-    
-    .mb-4 { margin-bottom: 1rem; }
-    .mt-4 { margin-top: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
     .flex { display: flex; }
     .justify-between { justify-content: space-between; }
     .items-center { align-items: center; }
     .gap-2 { gap: 0.5rem; }
-    .grid { display: grid; }
-    .grid-cols-1 { grid-template-columns: 1fr; }
-    .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .text-xs { font-size: 0.75rem; }
-    .text-sm { font-size: 0.875rem; }
-    .text-gray-500 { color: #666; }
-    .text-gray-400 { color: #888; }
-    .indicators-grid, .valuation-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .indicators-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
     .info-icon { background: #333; color: #ff7f00; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; cursor: help; }
 
     /* Smart Money Visuals */
@@ -497,5 +616,4 @@
     .zone-overbought { left: 80%; width: 20%; background: rgba(255, 68, 68, 0.2); }
     .sparkline { width: 100%; height: 40px; }
     .trend-indicator { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem; }
-    .trend-indicator .arrow { font-size: 1.2rem; }
 </style>

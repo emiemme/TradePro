@@ -2,9 +2,12 @@
     import { user, auth, logout } from "$lib/stores/auth";
     import { onMount } from "svelte";
     import { goto } from "$app/navigation";
+    import { page } from "$app/stores";
 
     let scrolled = false;
     let sidebarOpen = false;
+
+    $: currentSymbol = $page.params.symbol || '';
 
     onMount(() => {
         window.addEventListener("scroll", () => {
