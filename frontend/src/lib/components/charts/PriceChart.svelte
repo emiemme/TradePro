@@ -2,6 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { browser } from '$app/environment';
   import { colors as themeColors } from '$lib/theme';
+  import ChartWrapper from '$lib/components/ui/ChartWrapper.svelte';
 
   export let data: {
     symbol: string;
@@ -18,6 +19,7 @@
   };
 
   export let showBollinger: boolean = false;
+  export let loading: boolean = false;
 
   let chart: any = null;
   let error: string | null = null;
@@ -32,7 +34,7 @@
         }
       } catch (err) {
         console.error('Failed to initialize ApexCharts:', err);
-        error = 'Failed to initialize chart';
+        error = 'Impossibile inizializzare il grafico ApexCharts';
       }
     }
   });
@@ -45,12 +47,11 @@
 
   function createChart(ApexCharts: any) {
     if (!data?.data?.close || data.data.close.length === 0) {
-      error = 'No price data available';
       return;
     }
 
     const series = [{
-      name: 'Close Price',
+      name: 'Prezzo Chiusura',
       data: data.data.dates.map((date, i) => [new Date(date).getTime(), data.data.close[i]])
     }];
 
@@ -58,9 +59,9 @@
       const { bollinger_upper, bollinger_middle, bollinger_lower } = data.indicators;
       if (bollinger_upper && bollinger_middle && bollinger_lower) {
         series.push(
-          { name: 'Bollinger Upper', data: bollinger_upper.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) },
-          { name: 'Bollinger Middle', data: bollinger_middle.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) },
-          { name: 'Bollinger Lower', data: bollinger_lower.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) }
+          { name: 'Bollinger Superiore', data: bollinger_upper.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) },
+          { name: 'Bollinger Media', data: bollinger_middle.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) },
+          { name: 'Bollinger Inferiore', data: bollinger_lower.map((val, i) => [new Date(data.data.dates[i]).getTime(), val]) }
         );
       }
     }
@@ -142,18 +143,10 @@
   $: if (browser && chartElement && data) {
     createChart((window as any).ApexCharts);
   }
+
+  $: isEmpty = !loading && !error && (!data?.data?.close || data.data.close.length === 0);
 </script>
 
-<div class="relative h-full min-h-[384px]">
-  {#if error}
-    <div class="absolute inset-0 flex items-center justify-center bg-error-900/50 rounded-xl border border-error-800">
-      <div class="text-center p-6">
-        <div class="text-error-400 mb-3 text-4xl">❌</div>
-        <div class="text-lg font-bold text-white mb-2">Chart Error</div>
-        <div class="text-error-300">{error}</div>
-      </div>
-    </div>
-  {:else}
-    <div bind:this={chartElement} class="w-full h-full"></div>
-  {/if}
-</div>
+<ChartWrapper {loading} {error} {isEmpty} title={data?.symbol ? `Prezzi per ${data.symbol}` : 'Grafico Prezzi'}>
+  <div bind:this={chartElement} class="w-full h-full min-h-[350px]"></div>
+</ChartWrapper>

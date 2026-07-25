@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1/analysis';
+import { apiFetch } from './config';
 
 export interface VolumeAnalysis {
     mfi?: number;
@@ -110,29 +110,17 @@ export interface CompleteAnalysisData {
 }
 
 export async function getIndicators(symbol: string): Promise<IndicatorsData> {
-    const response = await fetch(`${API_BASE}/${symbol}/indicators`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch indicators for ${symbol}`);
-    }
-    const data = await response.json();
+    const data = await apiFetch<{ indicators: IndicatorsData }>(`/analysis/${symbol}/indicators`);
     return data.indicators;
 }
 
 export async function getValuation(symbol: string): Promise<ValuationData> {
-    const response = await fetch(`${API_BASE}/${symbol}/valuation`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch valuation for ${symbol}`);
-    }
-    const data = await response.json();
+    const data = await apiFetch<{ valuation: ValuationData }>(`/analysis/${symbol}/valuation`);
     return data.valuation;
 }
 
 export async function getScore(symbol: string): Promise<ScoreData> {
-    const response = await fetch(`${API_BASE}/${symbol}/score`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch score for ${symbol}`);
-    }
-    const data = await response.json();
+    const data = await apiFetch<{ scoring: ScoreData }>(`/analysis/${symbol}/score`);
     return data.scoring;
 }
 
@@ -159,19 +147,10 @@ export async function getCompleteAnalysis(
         forecast_model
     };
 
-    const response = await fetch(`${API_BASE}/${symbol}`, {
+    return apiFetch<CompleteAnalysisData>(`/analysis/${symbol}`, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         body: JSON.stringify(requestBody)
     });
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch complete analysis for ${symbol}`);
-    }
-    const data = await response.json();
-    return data;
 }
 
 export async function getForecast(
@@ -207,11 +186,7 @@ export async function getForecast(
     if (max_depth) params.append('max_depth', max_depth.toString());
     if (recent_data_days) params.append('recent_data_days', recent_data_days.toString());
 
-    const response = await fetch(`${API_BASE}/${symbol}/forecast?${params.toString()}`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch forecast for ${symbol}: ${params.toString()}`);
-    }
-    const data = await response.json();
+    const data = await apiFetch<{ forecast: ForecastData }>(`/analysis/${symbol}/forecast?${params.toString()}`);
     return data.forecast;
 }
 
@@ -221,7 +196,7 @@ export interface StockRecommendation {
     recommendation: string;
     overall_score: number;
     confidence: number;
-    execution_date: string; // Changed to string for frontend display
+    execution_date: string;
 }
 
 export async function scanSP500(recommendationType: string = 'ALL'): Promise<StockRecommendation[]> {
@@ -229,13 +204,7 @@ export async function scanSP500(recommendationType: string = 'ALL'): Promise<Sto
     if (recommendationType !== 'ALL') {
         params.append('recommendation_filter', recommendationType);
     }
-    const response = await fetch(`${API_BASE}/scan/sp500?${params.toString()}`);
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || `Failed to fetch S&P 500 scan results`);
-    }
-    const data = await response.json();
-    return data;
+    return apiFetch<StockRecommendation[]>(`/analysis/scan/sp500?${params.toString()}`);
 }
 
 export async function scanEurostoxx50(recommendationType: string = 'ALL'): Promise<StockRecommendation[]> {
@@ -243,11 +212,5 @@ export async function scanEurostoxx50(recommendationType: string = 'ALL'): Promi
     if (recommendationType !== 'ALL') {
         params.append('recommendation_filter', recommendationType);
     }
-    const response = await fetch(`${API_BASE}/scan/eurostoxx50?${params.toString()}`);
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || `Failed to fetch EuroSTOXX 50 scan results`);
-    }
-    const data = await response.json();
-    return data;
+    return apiFetch<StockRecommendation[]>(`/analysis/scan/eurostoxx50?${params.toString()}`);
 }

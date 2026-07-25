@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1/reddit';
+import { apiFetch } from './config';
 
 export interface TickerMention {
     ticker: string;
@@ -27,26 +27,14 @@ export interface MarketSentiment {
 }
 
 export async function getMarketSentiment(): Promise<MarketSentiment> {
-    const response = await fetch(`${API_BASE}/market-sentiment`);
-    if (!response.ok) {
-        throw new Error('Failed to fetch market sentiment');
-    }
-    return response.json();
+    return apiFetch<MarketSentiment>('/reddit/market-sentiment');
 }
 
 export async function getTrendingTickers(limit: number = 20): Promise<TickerMention[]> {
-    const response = await fetch(`${API_BASE}/trending?limit=${limit}`);
-    if (!response.ok) {
-        throw new Error('Failed to fetch trending tickers');
-    }
-    const data = await response.json();
+    const data = await apiFetch<{ tickers: TickerMention[] }>(`/reddit/trending?limit=${limit}`);
     return data.tickers;
 }
 
 export async function getTickerSentiment(symbol: string): Promise<RedditSentiment> {
-    const response = await fetch(`${API_BASE}/sentiment/${symbol}`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch sentiment for ${symbol}`);
-    }
-    return response.json();
+    return apiFetch<RedditSentiment>(`/reddit/sentiment/${symbol}`);
 }

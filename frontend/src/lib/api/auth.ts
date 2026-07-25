@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1/auth';
+import { apiFetch } from './config';
 
 export interface User {
     id: number;
@@ -16,54 +16,30 @@ export interface LoginResponse {
 }
 
 export async function login(email: string, password: string): Promise<LoginResponse> {
-    const response = await fetch(`${API_BASE}/login`, {
+    return apiFetch<LoginResponse>('/auth/login', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ email, password }),
     });
-
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || 'Login fallito');
-    }
-
-    return response.json();
 }
 
 export async function register(name: string, email: string, password: string): Promise<LoginResponse> {
-    const response = await fetch(`${API_BASE}/register`, {
+    return apiFetch<LoginResponse>('/auth/register', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ name, email, password }),
     });
-
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || 'Registrazione fallita');
-    }
-
-    return response.json();
 }
 
 export async function getMe(token: string): Promise<User> {
-    const response = await fetch(`${API_BASE}/me`, {
+    return apiFetch<User>('/auth/me', {
         headers: {
             'Authorization': `Bearer ${token}`,
         },
     });
-
-    if (!response.ok) {
-        throw new Error('Sessione non valida');
-    }
-
-    return response.json();
 }
 
 export function logout(): void {
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('user');
+    if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user');
+    }
 }

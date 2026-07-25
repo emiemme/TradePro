@@ -1,6 +1,6 @@
 import asyncpg
 from typing import Optional, List
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import bcrypt
 from jose import jwt
 import logging
@@ -150,10 +150,11 @@ class DatabaseService:
     def create_access_token(self, user_id: int, email: str) -> str:
         """Crea token JWT"""
         payload = {
-            "sub": user_id,
+            "sub": str(user_id),
             "email": email,
-            "exp": datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)
+            "exp": datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
         }
+
         return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
     
     def decode_token(self, token: str) -> Optional[dict]:

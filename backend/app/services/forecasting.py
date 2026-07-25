@@ -59,7 +59,7 @@ def prepare_features(df: pd.DataFrame, lookback_days: int = 30) -> Tuple[np.ndar
         raise
 
 
-def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, float, float]:
+def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8) -> Tuple[Any, Any, float, float]:
     """
     Addestra un modello di regressione lineare.
 
@@ -69,7 +69,7 @@ def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: floa
         test_split: Percentuale per il training set
 
     Returns:
-        Tuple: (modello addestrato, accuracy_score, mae)
+        Tuple: (modello addestrato, scaler, accuracy_score, mae)
     """
     try:
         # Split train/test
@@ -94,14 +94,14 @@ def train_linear_regression_model(X: np.ndarray, y: np.ndarray, test_split: floa
         avg_price = np.mean(y_test) if len(y_test) > 0 else 1
         accuracy = max(0, 1 - (mae / avg_price))
 
-        return model, accuracy, mae
+        return model, scaler, accuracy, mae
 
     except Exception as e:
         logger.error(f"Error training linear regression model: {str(e)}")
         raise
 
 
-def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8, n_estimators: int = 100, max_depth: int = 10) -> Tuple[Any, float, float]:
+def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 0.8, n_estimators: int = 100, max_depth: int = 10) -> Tuple[Any, Any, float, float]:
     """
     Addestra un modello Random Forest.
 
@@ -113,7 +113,7 @@ def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 
         max_depth: Profondità massima degli alberi
 
     Returns:
-        Tuple: (modello addestrato, accuracy_score, mae)
+        Tuple: (modello addestrato, scaler (None), accuracy_score, mae)
     """
     try:
         # Split train/test
@@ -138,7 +138,7 @@ def train_random_forest_model(X: np.ndarray, y: np.ndarray, test_split: float = 
         avg_price = np.mean(y_test) if len(y_test) > 0 else 1
         accuracy = max(0, 1 - (mae / avg_price))
 
-        return model, accuracy, mae
+        return model, None, accuracy, mae
 
     except Exception as e:
         logger.error(f"Error training random forest model: {str(e)}")
@@ -184,31 +184,35 @@ def forecast_prices(
 
         # Scegli e addestra modello
         if model_type == 'rf':
-            model, accuracy, mae = train_random_forest_model(X, y, test_split, n_estimators, max_depth)
+            model, scaler, accuracy, mae = train_random_forest_model(X, y, test_split, n_estimators, max_depth)
         else:  # default linear
-            model, accuracy, mae = train_linear_regression_model(X, y, test_split)
+            model, scaler, accuracy, mae = train_linear_regression_model(X, y, test_split)
 
         # Genera previsioni future
-        last_features = X[-1:]  # Prendi l'ultimo sample
+        last_features = X[-1:].copy()  # Prendi l'ultimo sample (shape: (1, n_features))
 
         predictions = []
         current_features = last_features.copy()
 
+        # Determina quante colonne di feature ci sono per ogni timestep
+        # In prepare_features, abbiamo feature_cols e ognuna ha lookback_days valori
+        num_feature_cols = current_features.shape[1] // lookback_days
+
         for _ in range(days_ahead):
-            if model_type == 'linear':
-                # Per linear regression, dobbiamo scalare le features
-                scaler = StandardScaler()
-                scaler.fit(X)
+            if scaler is not None:
                 scaled_features = scaler.transform(current_features)
-                pred = model.predict(scaled_features)[0]
+                pred = float(model.predict(scaled_features)[0])
             else:
-                pred = model.predict(current_features)[0]
+                pred = float(model.predict(current_features)[0])
 
             predictions.append(pred)
 
-            # Aggiorna features per il prossimo giorno
-            current_features = np.roll(current_features, -1)
-            current_features[0, -1] = pred
+            # Aggiorna la prima serie temporale (corrispondente al prezzo di chiusura 'Close')
+            # I primi 'lookback_days' elementi di current_features appartengono a 'Close'
+            close_window = current_features[0, :lookback_days]
+            new_close_window = np.roll(close_window, -1)
+            new_close_window[-1] = pred
+            current_features[0, :lookback_days] = new_close_window
 
         # Genera date future
         last_date = df.index[-1]

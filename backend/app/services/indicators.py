@@ -127,7 +127,7 @@ def get_indicator_summary(df: pd.DataFrame) -> Dict[str, Any]:
             # Volume additions
             'mfi': latest.get('mfi'),
             'obv': latest.get('obv'),
-            'volume_anomaly': bool(latest.get('volume_anomaly', False)),
+            'volume_anomaly': bool(latest.get('volume_anomaly', False)) if not pd.isna(latest.get('volume_anomaly')) else False,
             'volume_signal': vol_analysis.get('signal', 'neutral').lower()
         }
 

@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1/charts';
+import { apiFetch } from './config';
 
 export interface CandleData {
     date: string;
@@ -17,25 +17,13 @@ export interface ChartData {
 }
 
 export async function getCandlestickData(symbol: string, period: string = '3mo'): Promise<ChartData> {
-    const response = await fetch(`${API_BASE}/${symbol}/candlestick?period=${period}`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch candlestick data for ${symbol}`);
-    }
-    return response.json();
+    return apiFetch<ChartData>(`/charts/${symbol}/candlestick?period=${period}`);
 }
 
 export async function getChartData(symbol: string, period: string = '2y'): Promise<any> {
-    const response = await fetch(`${API_BASE}/${symbol}?period=${period}`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch chart data for ${symbol}`);
-    }
-    return response.json();
+    return apiFetch<any>(`/charts/${symbol}?period=${period}`);
 }
 
 export async function getIndicatorData(symbol: string, indicator: string, period: string = '2y'): Promise<any> {
-    const response = await fetch(`${API_BASE}/${symbol}/indicators/${indicator}?period=${period}`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch ${indicator} data for ${symbol}`);
-    }
-    return response.json();
+    return apiFetch<any>(`/charts/${symbol}/indicators/${indicator}?period=${period}`);
 }

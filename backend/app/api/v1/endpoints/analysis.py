@@ -14,7 +14,14 @@ from app.models.schemas import (
     SwingPrecisionResult
 )
 from app.models.enums import RecommendationType
-from app.services.market_data import get_stock_data, get_latest_price, get_market_info, validate_symbol, get_sp500_symbols, get_eurostoxx50_symbols
+from app.services.market_data import (
+    async_get_stock_data,
+    async_get_latest_price,
+    async_get_market_info,
+    async_validate_symbol,
+    async_get_sp500_symbols,
+    async_get_eurostoxx50_symbols
+)
 from app.services.indicators import compute_indicators, get_indicator_summary, get_technical_signals, calculate_support_resistance, get_volume_analysis
 from app.services.news import get_news_sentiment_summary
 from app.services.valuation import calculate_fundamental_ratios
@@ -22,13 +29,14 @@ from app.services.scoring import get_overall_score
 from app.services.forecasting import forecast_prices, simple_trend_forecast
 from app.services.swing_precision import swing_precision_scan
 from app.core.logging import logger
+from app.core.exceptions import safe_error_response
 from app.services.database import db_service # Import db_service
 
 router = APIRouter()
 
 
 @router.post("/{symbol}", response_model=AnalysisResponse)
-def analyze_stock(
+async def analyze_stock(
     symbol: str,
     start_date: Optional[str] = Query(None, description="Data di inizio (YYYY-MM-DD)"),
     end_date: Optional[str] = Query(None, description="Data di fine (YYYY-MM-DD)"),
@@ -54,19 +62,13 @@ def analyze_stock(
         logger.info(f"Starting comprehensive analysis for symbol: {symbol}")
 
         # Validazione simbolo
-        if not validate_symbol(symbol):
-            raise HTTPException(
-                status_code=400,
-                detail=f"Symbol '{symbol}' not found or invalid"
-            )
+        if not await async_validate_symbol(symbol):
+            raise safe_error_response(400, f"Simbolo '{symbol}' non trovato o non valido")
 
         # 1. Scarica dati di mercato
-        df = get_stock_data(symbol, start_date, end_date, period)
+        df = await async_get_stock_data(symbol, start_date, end_date, period)
         if df.empty:
-            raise HTTPException(
-                status_code=404,
-                detail=f"No data available for symbol '{symbol}'"
-            )
+            raise safe_error_response(404, f"Nessun dato disponibile per il simbolo '{symbol}'")
 
         # 2. Calcola indicatori tecnici
         df_with_indicators = compute_indicators(df)
@@ -74,10 +76,10 @@ def analyze_stock(
         technical_signals = get_technical_signals(df_with_indicators)
 
         # 3. Ottieni prezzo attuale e variazioni
-        current_price, price_change, price_change_percent = get_latest_price(symbol)
+        current_price, price_change, price_change_percent = await async_get_latest_price(symbol)
 
         # 4. Informazioni di mercato aggiuntive
-        market_info = get_market_info(symbol)
+        market_info = await async_get_market_info(symbol)
 
         # 5. Valutazione fondamentale
         fundamentals = calculate_fundamental_ratios(symbol)
@@ -241,9 +243,9 @@ async def scan_sp500(
         
         # 2. If not in cache or force_rescan, perform a new scan
         logger.info("Starting S&P 500 scan...")
-        symbols = get_sp500_symbols()
+        symbols = await async_get_sp500_symbols()
         if not symbols:
-            raise HTTPException(status_code=404, detail="Could not retrieve S&P 500 symbol list.")
+            raise safe_error_response(404, "Impossibile recuperare la lista dei simboli S&P 500.")
 
         scanned_symbols = symbols[:limit]
         
@@ -251,7 +253,7 @@ async def scan_sp500(
 
         for symbol in scanned_symbols:
             try:
-                df = get_stock_data(symbol, period="1y")
+                df = await async_get_stock_data(symbol, period="1y")
                 if df.empty:
                     logger.warning(f"No data for {symbol}, skipping.")
                     continue
@@ -323,9 +325,9 @@ async def scan_eurostoxx50(
         
         # 2. If not in cache or force_rescan, perform a new scan
         logger.info("Starting EuroSTOXX 50 scan...")
-        symbols = get_eurostoxx50_symbols()
+        symbols = await async_get_eurostoxx50_symbols()
         if not symbols:
-            raise HTTPException(status_code=404, detail="Could not retrieve EuroSTOXX 50 symbol list.")
+            raise safe_error_response(404, "Impossibile recuperare la lista dei simboli EuroSTOXX 50.")
 
         scanned_symbols = symbols[:limit]
         
@@ -333,7 +335,7 @@ async def scan_eurostoxx50(
 
         for symbol in scanned_symbols:
             try:
-                df = get_stock_data(symbol, period="1y")
+                df = await async_get_stock_data(symbol, period="1y")
                 if df.empty:
                     logger.warning(f"No data for {symbol}, skipping.")
                     continue
@@ -379,7 +381,7 @@ async def scan_eurostoxx50(
 
 
 @router.get("/{symbol}/indicators")
-def get_stock_indicators(
+async def get_stock_indicators(
     symbol: str,
     start_date: Optional[str] = Query(None),
     end_date: Optional[str] = Query(None),
@@ -391,12 +393,12 @@ def get_stock_indicators(
     try:
         logger.info(f"Getting indicators for symbol: {symbol}")
 
-        if not validate_symbol(symbol):
-            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+        if not await async_validate_symbol(symbol):
+            raise safe_error_response(400, f"Simbolo non valido '{symbol}'")
 
-        df = get_stock_data(symbol, start_date, end_date, period)
+        df = await async_get_stock_data(symbol, start_date, end_date, period)
         if df.empty:
-            raise HTTPException(status_code=404, detail=f"No data for '{symbol}'")
+            raise safe_error_response(404, f"Nessun dato per '{symbol}'")
 
         df_with_indicators = compute_indicators(df)
         indicators = get_indicator_summary(df_with_indicators)
@@ -413,26 +415,22 @@ def get_stock_indicators(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error getting indicators for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get indicators for '{symbol}': {str(e)}"
-        )
+        raise safe_error_response(500, f"Impossibile ottenere gli indicatori per '{symbol}'", e)
 
 
 @router.get("/{symbol}/valuation")
-def get_stock_valuation(symbol: str):
+async def get_stock_valuation(symbol: str):
     """
     Restituisce la valutazione fondamentale per un simbolo.
     """
     try:
         logger.info(f"Getting valuation for symbol: {symbol}")
 
-        if not validate_symbol(symbol):
-            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+        if not await async_validate_symbol(symbol):
+            raise safe_error_response(400, f"Simbolo non valido '{symbol}'")
 
         fundamentals = calculate_fundamental_ratios(symbol)
-        current_price, _, _ = get_latest_price(symbol)
+        current_price, _, _ = await async_get_latest_price(symbol)
 
         return {
             "symbol": symbol.upper(),
@@ -444,15 +442,11 @@ def get_stock_valuation(symbol: str):
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error getting valuation for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get valuation for '{symbol}': {str(e)}"
-        )
+        raise safe_error_response(500, f"Impossibile ottenere la valutazione per '{symbol}'", e)
 
 
 @router.get("/{symbol}/score")
-def get_stock_score(
+async def get_stock_score(
     symbol: str,
     start_date: Optional[str] = Query(None),
     end_date: Optional[str] = Query(None),
@@ -464,13 +458,12 @@ def get_stock_score(
     try:
         logger.info(f"Getting score for symbol: {symbol}")
 
-        if not validate_symbol(symbol):
-            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+        if not await async_validate_symbol(symbol):
+            raise safe_error_response(400, f"Simbolo non valido '{symbol}'")
 
-        # Ottieni dati necessari per lo scoring
-        df = get_stock_data(symbol, start_date, end_date, period)
+        df = await async_get_stock_data(symbol, start_date, end_date, period)
         if df.empty:
-            raise HTTPException(status_code=404, detail=f"No data for '{symbol}'")
+            raise safe_error_response(404, f"Nessun dato per '{symbol}'")
 
         df_with_indicators = compute_indicators(df)
         indicators = get_indicator_summary(df_with_indicators)
@@ -488,15 +481,11 @@ def get_stock_score(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error getting score for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get score for '{symbol}': {str(e)}"
-        )
+        raise safe_error_response(500, f"Impossibile ottenere lo score per '{symbol}'", e)
 
 
 @router.get("/{symbol}/forecast")
-def get_stock_forecast(
+async def get_stock_forecast(
     symbol: str,
     days: int = Query(30, description="Giorni di previsione"),
     model: str = Query("trend", description="Modello (trend, linear, rf)"),
@@ -515,15 +504,12 @@ def get_stock_forecast(
     try:
         logger.info(f"Getting forecast for symbol: {symbol}")
 
-        if not validate_symbol(symbol):
-            raise HTTPException(status_code=400, detail=f"Invalid symbol '{symbol}'")
+        if not await async_validate_symbol(symbol):
+            raise safe_error_response(400, f"Simbolo non valido '{symbol}'")
 
-        df = get_stock_data(symbol, start_date, end_date, period)
+        df = await async_get_stock_data(symbol, start_date, end_date, period)
         if df.empty or len(df) < 30:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Insufficient data for forecasting '{symbol}' (need at least 30 data points)"
-            )
+            raise safe_error_response(400, f"Dati insufficienti per le previsioni su '{symbol}' (necessari almeno 30 punti dato)")
 
         if model == "trend":
             forecast = simple_trend_forecast(df, days, recent_data_days)
@@ -541,8 +527,4 @@ def get_stock_forecast(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error getting forecast for {symbol}: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Failed to get forecast for '{symbol}': {str(e)}"
-        )
+        raise safe_error_response(500, f"Impossibile generare la previsione per '{symbol}'", e)

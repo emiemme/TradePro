@@ -1,3 +1,4 @@
+import asyncio
 import yfinance as yf
 import pandas as pd
 from datetime import datetime, timedelta
@@ -9,6 +10,39 @@ from app.core.config import settings
 
 # Install requests-cache for yfinance
 requests_cache.install_cache('yfinance_cache')
+
+
+async def async_get_stock_data(symbol: str, start_date: Optional[str] = None, end_date: Optional[str] = None, period: str = "2y") -> pd.DataFrame:
+    return await asyncio.to_thread(get_stock_data, symbol, start_date, end_date, period)
+
+
+async def async_get_latest_price(symbol: str) -> Tuple[float, float, float]:
+    return await asyncio.to_thread(get_latest_price, symbol)
+
+
+async def async_get_market_info(symbol: str) -> dict:
+    return await asyncio.to_thread(get_market_info, symbol)
+
+
+async def async_validate_symbol(symbol: str) -> bool:
+    return await asyncio.to_thread(validate_symbol, symbol)
+
+
+async def async_get_sp500_symbols() -> list[str]:
+    return await asyncio.to_thread(get_sp500_symbols)
+
+
+async def async_get_eurostoxx50_symbols() -> list[str]:
+    return await asyncio.to_thread(get_eurostoxx50_symbols)
+
+
+async def async_get_euronext100_symbols() -> list[str]:
+    return await asyncio.to_thread(get_euronext100_symbols)
+
+
+async def async_get_ftsemib_symbols() -> list[str]:
+    return await asyncio.to_thread(get_ftsemib_symbols)
+
 
 
 def get_stock_data(symbol: str, start_date: Optional[str] = None, end_date: Optional[str] = None, period: str = "2y") -> pd.DataFrame:

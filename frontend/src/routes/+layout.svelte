@@ -3,6 +3,7 @@
     import { onMount } from "svelte";
     import { goto } from "$app/navigation";
     import { page } from "$app/stores";
+    import Toast from "$lib/components/Toast.svelte";
 
     let scrolled = false;
     let sidebarOpen = false;
@@ -65,6 +66,8 @@
 <footer>
     <p>© 2025 TradePro. Tutti i diritti riservati.</p>
 </footer>
+
+<Toast />
 
 {#if sidebarOpen}
     <div class="overlay" on:click={toggleSidebar}></div>

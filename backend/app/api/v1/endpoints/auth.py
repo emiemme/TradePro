@@ -1,37 +1,62 @@
-from fastapi import APIRouter, HTTPException, Depends, status, Header
+from fastapi import APIRouter, HTTPException, Depends, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from typing import Optional
 
 from app.services.database import db_service
 from app.models.schemas import UserCreate, UserLogin, TokenResponse, UserResponse
 from app.core.logging import logger
+from app.core.exceptions import safe_error_response
 
 router = APIRouter()
+security_bearer = HTTPBearer(auto_error=False)
+
+
+async def get_current_user(credentials: Optional[HTTPAuthorizationCredentials] = Depends(security_bearer)) -> UserResponse:
+    """
+    Dependency per estrarre e verificare l'utente dal token JWT Bearer.
+    """
+    if not credentials or not credentials.credentials:
+        raise safe_error_response(status.HTTP_401_UNAUTHORIZED, "Token di autenticazione non fornito")
+
+    token = credentials.credentials
+    payload = db_service.decode_token(token)
+
+    if not payload or "sub" not in payload:
+        raise safe_error_response(status.HTTP_401_UNAUTHORIZED, "Token non valido o scaduto")
+
+    user_id = int(payload.get("sub"))
+    user = await db_service.get_user_by_id(user_id)
+
+
+    if not user:
+        raise safe_error_response(status.HTTP_404_NOT_FOUND, "Utente non trovato")
+
+    if not user.is_active:
+        raise safe_error_response(status.HTTP_403_FORBIDDEN, "Account utente disattivato")
+
+    return UserResponse(
+        id=user.id,
+        name=user.name,
+        email=user.email,
+        role=user.role,
+        is_active=user.is_active,
+        created_at=user.created_at
+    )
 
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 async def register(user_data: UserCreate):
     """
     Registra un nuovo utente.
-    
-    - **name**: Nome completo
-    - **email**: Email valida (univoca)
-    - **password**: Password (min 6 caratteri)
     """
     try:
         logger.info(f"Registrazione nuovo utente: {user_data.email}")
         
-        # Verifica se l'utente esiste già
         existing_user = await db_service.get_user_by_email(user_data.email)
         if existing_user:
-            raise HTTPException(
-                status_code=400,
-                detail="Email già registrata"
-            )
+            raise safe_error_response(status.HTTP_400_BAD_REQUEST, "Email già registrata")
         
-        # Crea nuovo utente
         user = await db_service.create_user(user_data)
-        
-        # Genera token
         access_token = db_service.create_access_token(user.id, user.email)
         
         logger.info(f"Utente registrato con successo: {user.id}")
@@ -44,35 +69,21 @@ async def register(user_data: UserCreate):
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Errore registrazione: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Errore durante la registrazione: {str(e)}"
-        )
+        raise safe_error_response(status.HTTP_500_INTERNAL_SERVER_ERROR, "Errore durante la registrazione", e)
 
 
 @router.post("/login", response_model=TokenResponse)
 async def login(login_data: UserLogin):
     """
     Login utente.
-    
-    - **email**: Email dell'account
-    - **password**: Password dell'account
     """
     try:
-        logger.info(f"Login tentativo: {login_data.email}")
+        logger.info(f"Tentativo login: {login_data.email}")
         
-        # Autentica utente
         user_data = await db_service.authenticate_user(login_data)
-        
         if not user_data:
-            logger.warning(f"Login fallito: {login_data.email}")
-            raise HTTPException(
-                status_code=401,
-                detail="Email o password non validi"
-            )
+            raise safe_error_response(status.HTTP_401_UNAUTHORIZED, "Email o password non validi")
         
-        # Genera token
         access_token = db_service.create_access_token(
             user_data["id"], 
             user_data["email"]
@@ -87,7 +98,7 @@ async def login(login_data: UserLogin):
             created_at=user_data["created_at"]
         )
         
-        logger.info(f"Login riuscito: {user_data['id']}")
+        logger.info(f"Login riuscito per utente ID: {user_data['id']}")
         
         return TokenResponse(
             access_token=access_token,
@@ -97,78 +108,20 @@ async def login(login_data: UserLogin):
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Errore login: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Errore durante il login: {str(e)}"
-        )
+        raise safe_error_response(status.HTTP_500_INTERNAL_SERVER_ERROR, "Errore durante il login", e)
 
 
 @router.get("/me", response_model=UserResponse)
-async def get_me(authorization: Optional[str] = Header(None)):
+async def get_me(current_user: UserResponse = Depends(get_current_user)):
     """
     Ottieni informazioni sull'utente corrente.
-    Richiede header: Authorization: Bearer <token>
     """
-    try:
-        if not authorization:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non fornito"
-            )
-
-        if authorization.startswith("Bearer "):
-            token = authorization[7:]
-        else:
-            token = authorization
-
-        # Decodifica token
-        payload = db_service.decode_token(token)
-
-        if not payload:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non valido o scaduto"
-            )
-
-        user_id = payload.get("sub")
-
-        if not user_id:
-            raise HTTPException(
-                status_code=401,
-                detail="Token non valido"
-            )
-
-        # Ottieni utente
-        user = await db_service.get_user_by_id(user_id)
-
-        if not user:
-            raise HTTPException(
-                status_code=404,
-                detail="Utente non trovato"
-            )
-
-        if not user.is_active:
-            raise HTTPException(
-                status_code=403,
-                detail="Account disattivato"
-            )
-
-        return user
-
-    except HTTPException:
-        raise
-    except Exception as e:
-        logger.error(f"Errore get_me: {str(e)}")
-        raise HTTPException(
-            status_code=500,
-            detail=f"Errore: {str(e)}"
-        )
+    return current_user
 
 
 @router.post("/logout")
 async def logout():
     """
-    Logout (il token viene invalidato lato client).
+    Logout (invalidazione lato client).
     """
     return {"message": "Logout effettuato con successo"}
